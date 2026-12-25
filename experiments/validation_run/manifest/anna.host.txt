@@ -1,0 +1,22 @@
+ Static hostname: anna
+       Icon name: computer-desktop
+         Chassis: desktop 🖥️
+      Machine ID: 520f60d1fbb544ab9c2c96b41f413164
+         Boot ID: fecb238c4ed54a5fb147d1aae826a227
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 7.0.0-1027-nvidia
+    Architecture: arm64
+ Hardware Vendor: Lenovo
+  Hardware Model: ThinkStation PGX
+Firmware Version: S0QKT0EA
+   Firmware Date: Mon 2026-07-13
+    Firmware Age: 5month 1w 6d
+
+Linux anna 7.0.0-1027-nvidia #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Dec  3 01:49:45 UTC 2 aarch64 aarch64 aarch64 GNU/Linux
+
+NVIDIA GB10, 580.196.07, [N/A]
+
+3003 MHz, 3003 MHz, [N/A]
+
+               total        used        free      shared  buff/cache   available
+Mem:           121Gi       116Gi       3.5Gi       263Mi       3.2Gi       5.3Gi

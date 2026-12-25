@@ -1,0 +1,5 @@
+[    OK    ] Plan cache.  per GPU: 36.39 GiB loaded · 71.79 GiB cache budget · reserve 8GiB · 186176 KV pages · 3739 shared snapshot slots · MemFree 79.41 GiB / MemAvailable 79.86 GiB / Cached 0.77 GiB  0.0s
+[ PENDING  ] Plan cache.  0.0s
+[    OK    ] Plan cache.  per GPU: 36.07 GiB loaded · 72.00 GiB cache budget · reserve 8GiB · 186926 KV pages · 3754 shared snapshot slots · MemFree 73.25 GiB / MemAvailable 80.07 GiB / Cached 7.13 GiB  0.0s
+[ PENDING  ] Plan cache.  0.0s
+[    OK    ] Plan cache.  per GPU: 36.52 GiB loaded · 71.68 GiB cache budget · reserve 8GiB · 185984 KV pages · 3734 shared snapshot slots · MemFree 79.14 GiB / MemAvailable 79.76 GiB / Cached 1.04 GiB  0.0s

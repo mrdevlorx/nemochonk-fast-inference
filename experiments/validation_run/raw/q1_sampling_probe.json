@@ -1,0 +1,215 @@
+{
+  "note": "Diagnostic probe: sampling contract declares no ranges; explicit temperature is clamped to default 1.0. Same seed does not guarantee same output.",
+  "runs": [
+    {
+      "seed": 1234,
+      "http": 200,
+      "text": null,
+      "reasoning": "I need respond exactly word HELLO followed by a random integer between 1 and 1000000 output nothing else. Should determine format likely \"HELLO",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 40,
+        "prompt_ms": 66.695444,
+        "prompt_per_token_ms": 1.6673860999999999,
+        "prompt_per_second": 599.7411157499754,
+        "predicted_n": 32,
+        "predicted_ms": 243.281936,
+        "predicted_per_token_ms": 7.847804387096774,
+        "predicted_per_second": 127.42417505260234,
+        "draft_n": 29,
+        "draft_n_accepted": 18
+      },
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 32,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      }
+    },
+    {
+      "seed": 1234,
+      "http": 200,
+      "text": null,
+      "reasoning": "I need respond exactly word HELLO followed by random integer between 1 and 1000000 output nothing else. I'll produce e.g. HELLO",
+      "timings": {
+        "cache_n": 40,
+        "prompt_n": 0,
+        "prompt_ms": 2.572026,
+        "prompt_per_token_ms": 0.0,
+        "prompt_per_second": 0.0,
+        "predicted_n": 32,
+        "predicted_ms": 231.44251,
+        "predicted_per_token_ms": 7.465887419354838,
+        "predicted_per_second": 133.94255013912527,
+        "draft_n": 28,
+        "draft_n_accepted": 20
+      },
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 32,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 40
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      }
+    },
+    {
+      "seed": 1234,
+      "http": 200,
+      "text": null,
+      "reasoning": "I need respond exactly word HELLO followed by random integer between 1 and 1000000 output nothing else. I'll produce e.g. HELLO",
+      "timings": {
+        "cache_n": 40,
+        "prompt_n": 0,
+        "prompt_ms": 2.702075,
+        "prompt_per_token_ms": 0.0,
+        "prompt_per_second": 0.0,
+        "predicted_n": 32,
+        "predicted_ms": 216.697727,
+        "predicted_per_token_ms": 6.990249258064516,
+        "predicted_per_second": 143.05641516950476,
+        "draft_n": 28,
+        "draft_n_accepted": 20
+      },
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 32,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 40
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      }
+    },
+    {
+      "seed": 4321,
+      "http": 200,
+      "text": null,
+      "reasoning": "I need respond exactly word HELLO followed by random integer between 1 and 1000000. Output nothing else. Should decide formatting: \"HELLO",
+      "timings": {
+        "cache_n": 40,
+        "prompt_n": 0,
+        "prompt_ms": 2.877243,
+        "prompt_per_token_ms": 0.0,
+        "prompt_per_second": 0.0,
+        "predicted_n": 32,
+        "predicted_ms": 200.997039,
+        "predicted_per_token_ms": 6.483775451612903,
+        "predicted_per_second": 154.23112775308098,
+        "draft_n": 26,
+        "draft_n_accepted": 21
+      },
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 32,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 40
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      }
+    },
+    {
+      "seed": 4321,
+      "http": 200,
+      "text": null,
+      "reasoning": "I need respond exactly word HELLO followed by random integer between 1 and 1000000. Output nothing else. Should decide formatting: \"HELLO",
+      "timings": {
+        "cache_n": 40,
+        "prompt_n": 0,
+        "prompt_ms": 2.396922,
+        "prompt_per_token_ms": 0.0,
+        "prompt_per_second": 0.0,
+        "predicted_n": 32,
+        "predicted_ms": 200.433034,
+        "predicted_per_token_ms": 6.465581741935484,
+        "predicted_per_second": 154.66512371408797,
+        "draft_n": 26,
+        "draft_n_accepted": 21
+      },
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 32,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 40
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      }
+    },
+    {
+      "seed": 0,
+      "http": 200,
+      "text": null,
+      "reasoning": "I need produce exactly word HELLO followed by random integer between 1 and 1000000, output nothing else. Should have formatting ambiguous: \"ex",
+      "timings": {
+        "cache_n": 40,
+        "prompt_n": 0,
+        "prompt_ms": 1.796071,
+        "prompt_per_token_ms": 0.0,
+        "prompt_per_second": 0.0,
+        "predicted_n": 32,
+        "predicted_ms": 213.161439,
+        "predicted_per_token_ms": 6.8761754516129034,
+        "predicted_per_second": 145.42968064688284,
+        "draft_n": 27,
+        "draft_n_accepted": 20
+      },
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 32,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 40
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      }
+    },
+    {
+      "seed": 0,
+      "http": 200,
+      "text": null,
+      "reasoning": "I need produce exactly word HELLO followed by random integer between 1 and 1000000, output nothing else. Should choose format likely \"HELLO",
+      "timings": {
+        "cache_n": 40,
+        "prompt_n": 0,
+        "prompt_ms": 2.565354,
+        "prompt_per_token_ms": 0.0,
+        "prompt_per_second": 0.0,
+        "predicted_n": 32,
+        "predicted_ms": 194.633426,
+        "predicted_per_token_ms": 6.278497612903226,
+        "predicted_per_second": 159.27377243002445,
+        "draft_n": 27,
+        "draft_n_accepted": 21
+      },
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 32,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 40
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,909 @@
+[ STARTED  ] Wait for tensor-parallel hosts.
+[    OK    ] Wait for tensor-parallel hosts.  rank 1 joined from anna (10…  0.2s
+{"plan": {"alias": "nemochonk-nano", "repository": "/home/dev/models/hf/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark", "revision": "a76d5fcaee05f4a7fe7a6855689425b9e2b3fb26", "architecture": "NemoChonkForConditionalGeneration", "gpus": [{"index": 0, "name": "NVIDIA GB10", "uuid": "GPU-db707458-361b-5b7f-d4d3-b2b3a0240204", "free_bytes": 124799434752, "total_bytes": 130644234240}, {"index": 1, "name": "NVIDIA GB10", "uuid": "GPU-deed0d0b-b19d-e9a7-63e3-8dab09a97cb2", "free_bytes": 125221711872, "total_bytes": 130594000896}], "tensor_parallel": 2, "max_concurrency": 16, "prefill_chunk": 8192, "autotune_effort": "default", "compile_workers": null, "lock_gpu_clocks": false, "roce_ring": true, "roce_chain": false, "draft_vocab_size": null, "steering_sidecar": null, "host_mapped_weights": "auto", "speculation": {"draft_tokens": 3, "adaptive": true, "mtp_only": true, "packed_verification": false, "draft_prefix_selection": "cpu", "draft_head_quantization": "nvfp4"}, "speculative_token_capacity": 64, "image_concurrency": 4, "native_dense_activations": false, "stream_overlap": true, "context_parallel": true, "context_parallel_size": 2, "gdp_quantization": "mxfp8", "tiered_moe_offload": false, "offload_only": false, "offload_predictor": "auto", "offload_predictor_weights": null, "offload_extents_dir": null, "offload_max_concurrency": null, "tuning_gpus": [], "compile_gpus": [], "benchmark_selection": null, "context": 1048576, "checkpoint_context": 1048576, "weights_bytes": 29278677219, "mapped_host_bytes": 0, "graph_bytes": 6401073152, "mixed_shapes": [], "live_bytes": 314192640, "prefix_cache_states": 128, "prefix_cache_target": 128, "snapshot_virtual_bytes": 2365685760, "snapshots": 128, "pages": 211687, "demand_pages": 131072, "page_tokens": 128, "page_bytes": 87194722048, "tokens": 27095936, "guaranteed_tokens": 1048576, "free_bytes": 124799434752, "headroom_bytes": 1610612736, "reserve_bytes": 0, "supply_bytes": 123188822016}}
+[ STARTED  ] Admit checkpoint range readers.
+  checkpoint ranges: fabric TCP, 8 streams per peer
+[    OK    ] Admit checkpoint range readers.  checkpoint ranges: fabric T…  1.3s
+[ STARTED  ] Connect tensor-parallel ranks.
+[    OK    ] Connect tensor-parallel ranks.  0.7s
+[ STARTED  ] Inspect checkpoint.
+[    OK    ] Inspect checkpoint.  0.4s
+[ STARTED  ] Load model weights.
+[ STARTED  ] Load weights.
+b12x routing checkpoint shards: 0/4 shards routed, 0.00 GB selected on rank 0, 0:01
+b12x routing checkpoint shards: 4/4 shards routed, 0.00 GB selected on rank 0, 0:01
+b12x reading and scattering weights: 4/4 shards routed, 0.00 GB selected on rank 0, 0:01
+b12x reading and scattering weights: 4/4 shards routed, 15.26 GB selected on rank 0, 0:11
+b12x weights loaded: 27.83 GB selected on rank 0 · 40.76 GB physical reads; 24.25 s total loading; ROUTE 1.68s · SETUP 0.00s · PLAN 0.00s · READ 22.57s · SYNC 0.00s
+[    OK    ] Load weights.  24.3s
+[ STARTED  ] Load weights.
+b12x routing checkpoint shards: 0/1 shards routed, 0.00 GB selected on rank 0, 0:00
+b12x routing checkpoint shards: 1/1 shards routed, 0.00 GB selected on rank 0, 0:00
+b12x reading and scattering weights: 1/1 shards routed, 0.00 GB selected on rank 0, 0:00
+b12x weights loaded: 1.70 GB selected on rank 0 · 2.21 GB physical reads; 3.08 s total loading; ROUTE 0.29s · SETUP 0.00s · PLAN 0.00s · READ 2.79s · SYNC 0.00s
+[    OK    ] Load weights.  3.1s
+[    OK    ] Load model weights.  41.0s
+[ STARTED  ] Allocate model state and collectives.
+[    OK    ] Allocate model state and collectives.  64.0s
+[ STARTED  ] Construct graph catalog.
+[    OK    ] Construct graph catalog.  60/60  4.2s
+[ STARTED  ] Prepare and tune kernels.
+b12x waiting for ranks: 0/1375 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/198 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning moe.decode: 0/198 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x planning gemm.mm: 0/198 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x planning flare.selected_gqa: 0/198 ready, candidates 0/3 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x planning programs moe.decode: 8/198 ready, candidates 0/5 prepared, 0 measured, 149 cached, 0 restored, 0 rejected, 0 compilations, 0:07
+b12x materializing moe.decode: 8/198 ready, candidates 0/5 prepared, 0 measured, 151 cached, 0 restored, 0 rejected, 0 compilations, 0:10
+b12x materializing attention.dsa_indexer: 13/198 ready, candidates 0/1 prepared, 0 measured, 151 cached, 0 restored, 0 rejected, 0 compilations, 0:10
+b12x materializing gemm.bf16_gemv: 140/198 ready, candidates 0/15 prepared, 0 measured, 156 cached, 0 restored, 0 rejected, 0 compilations, 0:11
+b12x materializing sequence.gdp_prefill: 187/198 ready, candidates 0/6 prepared, 0 measured, 156 cached, 0 restored, 0 rejected, 0 compilations, 0:11
+b12x materializing mistral5.fp8_block128_kv_write: 194/198 ready, candidates 0/1 prepared, 0 measured, 156 cached, 0 restored, 0 rejected, 0 compilations, 0:11
+b12x materializing flare.selected_gqa: 195/198 ready, candidates 0/3 prepared, 0 measured, 156 cached, 0 restored, 0 rejected, 0 compilations, 0:11
+b12x waiting for ranks comm.roce: 196/198 ready, candidates 0/1 prepared, 0 measured, 156 cached, 0 restored, 0 rejected, 0 compilations, 0:11
+b12x ready comm.roce: 198/198 ready, candidates 0/1 prepared, 0 measured, 156 cached, 0 restored, 0 rejected, 0 compilations, 0:14
+b12x planning moe.decode: 0/21 ready, candidates 0/5 prepared, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/21 ready, candidates 0/3 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 5/21 ready, candidates 0/5 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 18/21 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 1/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 19/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 1/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 19/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 1/18 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 16/18 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 18/18 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/21 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 18/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 18/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 18/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.mm: 0/33 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/33 ready, candidates 0/3 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 29/33 ready, candidates 0/1 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 31/33 ready, candidates 0/1 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 33/33 ready, candidates 0/1 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.mm: 0/22 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 5/22 ready, candidates 0/5 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 18/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 18/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 1/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.mm: 0/33 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 1/33 ready, candidates 0/3 prepared, 0 measured, 11 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing sequence.gdp_prefill: 23/33 ready, candidates 0/6 prepared, 0 measured, 11 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 31/33 ready, candidates 0/1 prepared, 0 measured, 11 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 33/33 ready, candidates 0/1 prepared, 0 measured, 11 cached, 0 restored, 0 rejected, 0 compilations, 0:01
+b12x planning gemm.mm: 0/22 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 5/22 ready, candidates 0/5 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 1/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing sequence.short_conv: 12/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 1/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 19/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.mm: 0/37 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 16/37 ready, candidates 0/1 prepared, 0 measured, 11 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/37 ready, candidates 0/3 prepared, 0 measured, 11 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 35/37 ready, candidates 0/1 prepared, 0 measured, 11 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 37/37 ready, candidates 0/1 prepared, 0 measured, 11 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.mm: 0/22 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 5/22 ready, candidates 0/5 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 18/22 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 9 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 0/22 ready, candidates 0/3 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 18/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.mm: 0/42 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/42 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 16/42 ready, candidates 0/1 prepared, 0 measured, 14 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/42 ready, candidates 0/3 prepared, 0 measured, 14 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing gemm.mm: 28/42 ready, candidates 0/29 prepared, 0 measured, 14 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 39/42 ready, candidates 0/5 prepared, 0 measured, 14 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 40/42 ready, candidates 0/1 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 42/42 ready, candidates 0/1 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:05
+b12x materializing norm.torch_rmsnorm: 0/22 ready, candidates 0/1 prepared, 0 measured, 6 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/22 ready, candidates 0/3 prepared, 0 measured, 6 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 6 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 6 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.mm: 0/38 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/38 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/38 ready, candidates 0/3 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 34/38 ready, candidates 0/1 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 36/38 ready, candidates 0/1 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 38/38 ready, candidates 0/1 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/22 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 3/22 ready, candidates 0/5 prepared, 0 measured, 7 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 16/22 ready, candidates 0/1 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x materializing flare.selected_gqa: 18/22 ready, candidates 0/3 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x waiting for ranks comm.roce: 20/22 ready, candidates 0/1 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 22/22 ready, candidates 0/1 prepared, 0 measured, 8 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x planning gemm.blockscaled_precision: 0/45 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.mm: 0/45 ready, candidates 0/28 prepared, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 16/45 ready, candidates 0/1 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/45 ready, candidates 0/3 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 34/45 ready, candidates 0/1 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 39/45 ready, candidates 0/5 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 43/45 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 45/45 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x planning gemm.blockscaled_precision: 0/45 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 17/45 ready, candidates 0/1 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing sequence.embedding: 23/45 ready, candidates 0/1 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 34/45 ready, candidates 0/1 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 35/45 ready, candidates 0/8 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 40/45 ready, candidates 0/5 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 43/45 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 45/45 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 18/21 ready, candidates 0/8 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/39 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 27/39 ready, candidates 0/1 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 29/39 ready, candidates 0/5 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing gemm.blockscaled_precision: 30/39 ready, candidates 0/92 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x planning programs moe.decode: 34/39 ready, candidates 0/5 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 37/39 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 39/39 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x planning gemm.blockscaled_precision: 0/44 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 16/44 ready, candidates 0/1 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 33/44 ready, candidates 0/1 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 34/44 ready, candidates 0/5 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 39/44 ready, candidates 0/5 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 42/44 ready, candidates 0/1 prepared, 0 measured, 19 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 44/44 ready, candidates 0/1 prepared, 0 measured, 19 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 0/27 ready, candidates 0/5 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 1/21 ready, candidates 0/5 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting sequence.short_conv: 12/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/39 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x selecting attention.dsa_indexer: 27/39 ready, candidates 0/1 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 29/39 ready, candidates 0/5 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 29/39 ready, candidates 0/5 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x planning programs moe.decode: 34/39 ready, candidates 0/5 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 37/39 ready, candidates 0/1 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:04
+b12x ready comm.roce: 39/39 ready, candidates 0/1 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing attention.dsa_indexer: 3/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 5/27 ready, candidates 0/5 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/44 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 8/44 ready, candidates 0/1 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing moe.decode: 15/44 ready, candidates 0/5 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 34/44 ready, candidates 0/5 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 39/44 ready, candidates 0/5 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 42/44 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:04
+b12x ready comm.roce: 44/44 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 14/21 ready, candidates 0/5 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing moe.decode: 18/21 ready, candidates 0/5 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/40 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing gemm.bf16_gemv: 20/40 ready, candidates 0/13 prepared, 0 measured, 14 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 30/40 ready, candidates 0/5 prepared, 0 measured, 14 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 35/40 ready, candidates 0/5 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 38/40 ready, candidates 0/1 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 40/40 ready, candidates 0/1 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 18/27 ready, candidates 0/5 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/27 ready, candidates 0/5 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/21 ready, candidates 0/5 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/44 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 12/44 ready, candidates 0/1 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 34/44 ready, candidates 0/5 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 34/44 ready, candidates 0/5 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x planning programs moe.decode: 39/44 ready, candidates 0/5 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 42/44 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 44/44 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 18/27 ready, candidates 0/5 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/44 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/44 ready, candidates 0/5 prepared, 0 measured, 13 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 34/44 ready, candidates 0/5 prepared, 0 measured, 13 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 39/44 ready, candidates 0/6 prepared, 0 measured, 14 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 42/44 ready, candidates 0/1 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x ready comm.roce: 44/44 ready, candidates 0/1 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 18/21 ready, candidates 0/5 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/27 ready, candidates 0/5 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/27 ready, candidates 0/5 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/38 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/38 ready, candidates 0/5 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 34/38 ready, candidates 0/5 prepared, 0 measured, 12 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 36/38 ready, candidates 0/1 prepared, 0 measured, 13 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x ready comm.roce: 38/38 ready, candidates 0/1 prepared, 0 measured, 13 cached, 0 restored, 0 rejected, 0 compilations, 0:03
+b12x planning gemm.blockscaled_precision: 0/21 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 3/21 ready, candidates 0/24 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/21 ready, candidates 0/5 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:04
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:04
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 18/27 ready, candidates 0/5 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/44 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/44 ready, candidates 0/5 prepared, 0 measured, 13 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 34/44 ready, candidates 0/5 prepared, 0 measured, 13 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 39/44 ready, candidates 0/24 prepared, 0 measured, 14 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 42/44 ready, candidates 0/1 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:04
+b12x ready comm.roce: 44/44 ready, candidates 0/1 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:07
+b12x materializing norm.torch_rmsnorm: 9/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing sequence.short_conv: 23/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/21 ready, candidates 0/5 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 18/27 ready, candidates 0/5 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 4 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/44 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing attention.dsa_indexer: 16/44 ready, candidates 0/1 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 34/44 ready, candidates 0/5 prepared, 0 measured, 16 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 39/44 ready, candidates 0/24 prepared, 0 measured, 17 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 42/44 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:04
+b12x ready comm.roce: 44/44 ready, candidates 0/1 prepared, 0 measured, 18 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x planning gemm.blockscaled_precision: 0/32 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing sequence.gdp_decode: 11/32 ready, candidates 0/3 prepared, 0 measured, 10 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing sequence.short_conv: 25/32 ready, candidates 0/1 prepared, 0 measured, 10 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 30/32 ready, candidates 0/1 prepared, 0 measured, 10 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 32/32 ready, candidates 0/1 prepared, 0 measured, 10 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/21 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning moe.decode: 0/21 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 5/21 ready, candidates 0/5 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 5/21 ready, candidates 0/5 prepared, 0 measured, 6 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x planning programs moe.decode: 10/21 ready, candidates 0/24 prepared, 0 measured, 6 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 19/21 ready, candidates 0/1 prepared, 0 measured, 7 cached, 0 restored, 0 rejected, 0 compilations, 0:04
+b12x ready comm.roce: 21/21 ready, candidates 0/1 prepared, 0 measured, 7 cached, 0 restored, 0 rejected, 0 compilations, 0:06
+b12x materializing flare.selected_gqa: 18/27 ready, candidates 0/5 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 25/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 27/27 ready, candidates 0/1 prepared, 0 measured, 5 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning gemm.blockscaled_precision: 0/45 ready, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing flare.selected_gqa: 0/45 ready, candidates 0/5 prepared, 0 measured, 13 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs flare.selected_gqa: 35/45 ready, candidates 0/5 prepared, 0 measured, 13 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x planning programs moe.decode: 40/45 ready, candidates 0/24 prepared, 0 measured, 14 cached, 0 restored, 0 rejected, 0 compilations, 0:02
+b12x waiting for ranks comm.roce: 43/45 ready, candidates 0/1 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:04
+b12x ready comm.roce: 45/45 ready, candidates 0/1 prepared, 0 measured, 15 cached, 0 restored, 0 rejected, 0 compilations, 0:07
+b12x materializing flare.selected_gqa: 0/25 ready, candidates 0/5 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x waiting for ranks comm.roce: 23/25 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 25/25 ready, candidates 0/1 prepared, 0 measured, 3 cached, 0 restored, 0 rejected, 0 compilations, 0:01
+b12x waiting for ranks comm.roce: 5/7 ready, candidates 0/1 prepared, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x materializing comm.roce: 6/7 ready, candidates 0/1 prepared, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+b12x ready comm.roce: 7/7 ready, candidates 0/1 prepared, 0 measured, 0 cached, 0 restored, 0 rejected, 0 compilations, 0:00
+[    OK    ] Prepare and tune kernels.  201.0s
+Graph catalog: 60 graphs (before compilation/capture)                           
+ Kind         Spec  B             W                       P   D  Prefill  Count 
+ vision       -     1             64,256,1024,4096,12100  -   -  -        5     
+ prefill      on    1             256,512,1024,2048,4096  -   -  -        7     
+                                  ,6144,8192                                    
+ speculative  on    16            4                       64  3  -        1     
+ speculative  on    8             4                       32  3  -        1     
+ speculative  on    6             4                       24  3  -        1     
+ speculative  on    4             4                       16  3  -        1     
+ speculative  on    2             4                       8   3  -        1     
+ speculative  on    1             4                       4   3  -        1     
+ speculative  on    16            3                       48  2  -        1     
+ speculative  on    8             3                       24  2  -        1     
+ speculative  on    6             3                       18  2  -        1     
+ speculative  on    4             3                       12  2  -        1     
+ speculative  on    2             3                       6   2  -        1     
+ speculative  on    1             3                       3   2  -        1     
+ speculative  on    16            2                       32  1  -        1     
+ speculative  on    8             2                       16  1  -        1     
+ speculative  on    6             2                       12  1  -        1     
+ speculative  on    4             2                       8   1  -        1     
+ speculative  on    2             2                       4   1  -        1     
+ speculative  on    1             2                       2   1  -        1     
+ speculative  on    16            1                       16  -  -        1     
+ speculative  on    8             1                       8   -  -        1     
+ speculative  on    6             1                       6   -  -        1     
+ speculative  on    4             1                       4   -  -        1     
+ speculative  on    2             1                       2   -  -        1     
+ speculative  on    1             1                       1   -  -        1     
+ resume       on    1,2,4,6,8,16  1                       -   -  -        6     
+ init         on    1,2,4,6,8,16  1                       -   -  -        6     
+ restore      on    1,2,4,6,8,16  1                       -   -  -        6     
+ snapshot     on    1,2,4,6,8,16  1                       -   -  -        6     
+B=batch  W=logical width/tokens  P=packed rows  D=draft depth                   
+[ STARTED  ] Compile model forwards.
+[    OK    ] Compile model forwards.  4 compiler workers; per ran…  15/15  10.6s
+[ STARTED  ] Load and warm compiled forwards.
+[    OK    ] Load and warm compiled forwards.  streamed frozen art…  29/29  5.6s
+[ STARTED  ] Release serialized compiler state.
+[    OK    ] Release serialized compiler state.  0 MiB; guards and…  29/29  0.0s
+[ STARTED  ] Warm serving graphs.
+[    OK    ] Warm serving graphs.  60/60  6.3s
+[ STARTED  ] Prepare serving graphs.
+  capturing vision12100: 75071 MiB free, 4269 MiB allocated, 5112 MiB reserved, 
+44409 MiB outside PyTorch
+  captured vision12100 in 0.08s
+  capturing vision4096: 74800 MiB free, 4269 MiB allocated, 5374 MiB reserved, 
+44418 MiB outside PyTorch
+  captured vision4096 in 0.07s
+  capturing resume16: 74800 MiB free, 4269 MiB allocated, 5374 MiB reserved, 
+44418 MiB outside PyTorch
+  captured resume16 in 0.04s
+  capturing resume8: 74798 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44418 MiB outside PyTorch
+  captured resume8 in 0.04s
+  capturing vision1024: 74773 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44443 MiB outside PyTorch
+  captured vision1024 in 0.06s
+  capturing resume6: 74773 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44443 MiB outside PyTorch
+  captured resume6 in 0.04s
+  capturing resume4: 74773 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44443 MiB outside PyTorch
+  captured resume4 in 0.04s
+  capturing resume2: 74773 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44443 MiB outside PyTorch
+  captured resume2 in 0.04s
+  capturing vision256: 74742 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44475 MiB outside PyTorch
+  captured vision256 in 0.07s
+  capturing resume1: 74738 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44479 MiB outside PyTorch
+  captured resume1 in 0.04s
+  capturing vision64: 74722 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44494 MiB outside PyTorch
+  captured vision64 in 0.07s
+  capturing init16: 74722 MiB free, 4269 MiB allocated, 5376 MiB reserved, 44494
+MiB outside PyTorch
+  captured init16 in 0.04s
+  capturing restore16: 74722 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44494 MiB outside PyTorch
+  captured restore16 in 0.04s
+  capturing snapshot16: 74722 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44494 MiB outside PyTorch
+  captured snapshot16 in 0.04s
+  capturing init8: 74722 MiB free, 4269 MiB allocated, 5376 MiB reserved, 44494 
+MiB outside PyTorch
+  captured init8 in 0.04s
+  capturing restore8: 74722 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44494 MiB outside PyTorch
+  captured restore8 in 0.04s
+  capturing snapshot8: 74722 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44494 MiB outside PyTorch
+  captured snapshot8 in 0.04s
+  capturing init6: 74722 MiB free, 4269 MiB allocated, 5376 MiB reserved, 44494 
+MiB outside PyTorch
+  captured init6 in 0.04s
+  capturing restore6: 74722 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44494 MiB outside PyTorch
+  captured restore6 in 0.04s
+  capturing snapshot6: 74731 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44485 MiB outside PyTorch
+  captured snapshot6 in 0.04s
+  capturing init4: 74731 MiB free, 4269 MiB allocated, 5376 MiB reserved, 44485 
+MiB outside PyTorch
+  captured init4 in 0.04s
+  capturing restore4: 74731 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44485 MiB outside PyTorch
+  captured restore4 in 0.04s
+  capturing snapshot4: 74731 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44485 MiB outside PyTorch
+  captured snapshot4 in 0.03s
+  capturing init2: 74731 MiB free, 4269 MiB allocated, 5376 MiB reserved, 44485 
+MiB outside PyTorch
+  captured init2 in 0.04s
+  capturing restore2: 74731 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44485 MiB outside PyTorch
+  captured restore2 in 0.04s
+  capturing snapshot2: 74731 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44485 MiB outside PyTorch
+  captured snapshot2 in 0.03s
+  capturing init1: 74731 MiB free, 4269 MiB allocated, 5376 MiB reserved, 44485 
+MiB outside PyTorch
+  captured init1 in 0.04s
+  capturing restore1: 74743 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44473 MiB outside PyTorch
+  captured restore1 in 0.04s
+  capturing snapshot1: 74743 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44473 MiB outside PyTorch
+  captured snapshot1 in 0.03s
+  capturing prefill8192: 74743 MiB free, 4269 MiB allocated, 5376 MiB reserved, 
+44473 MiB outside PyTorch
+  captured prefill8192 in 0.26s
+  capturing prefill6144: 74681 MiB free, 4269 MiB allocated, 5380 MiB reserved, 
+44531 MiB outside PyTorch
+  captured prefill6144 in 0.23s
+  capturing prefill4096: 74619 MiB free, 4269 MiB allocated, 5380 MiB reserved, 
+44593 MiB outside PyTorch
+  captured prefill4096 in 0.20s
+  capturing prefill2048: 74585 MiB free, 4269 MiB allocated, 5380 MiB reserved, 
+44627 MiB outside PyTorch
+  captured prefill2048 in 0.17s
+  capturing prefill1024: 74552 MiB free, 4269 MiB allocated, 5380 MiB reserved, 
+44660 MiB outside PyTorch
+  captured prefill1024 in 0.15s
+  capturing prefill512: 74522 MiB free, 4269 MiB allocated, 5380 MiB reserved, 
+44691 MiB outside PyTorch
+  captured prefill512 in 0.14s
+  capturing prefill256: 74494 MiB free, 4269 MiB allocated, 5380 MiB reserved, 
+44718 MiB outside PyTorch
+  captured prefill256 in 0.14s
+  capturing speculative16x4: 74457 MiB free, 4269 MiB allocated, 5380 MiB 
+reserved, 44755 MiB outside PyTorch
+  captured speculative16x4 in 0.17s
+  capturing speculative16x3: 74434 MiB free, 4269 MiB allocated, 5380 MiB 
+reserved, 44778 MiB outside PyTorch
+  captured speculative16x3 in 0.16s
+  capturing speculative8x4: 74414 MiB free, 4269 MiB allocated, 5380 MiB 
+reserved, 44798 MiB outside PyTorch
+  captured speculative8x4 in 0.16s
+  capturing speculative16x2: 74395 MiB free, 4269 MiB allocated, 5380 MiB 
+reserved, 44817 MiB outside PyTorch
+  captured speculative16x2 in 0.15s
+  capturing speculative6x4: 74369 MiB free, 4269 MiB allocated, 5380 MiB 
+reserved, 44843 MiB outside PyTorch
+  captured speculative6x4 in 0.16s
+  capturing speculative8x3: 74341 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 44869 MiB outside PyTorch
+  captured speculative8x3 in 0.16s
+  capturing speculative6x3: 74337 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 44873 MiB outside PyTorch
+  captured speculative6x3 in 0.15s
+  capturing speculative4x4: 74308 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 44902 MiB outside PyTorch
+  captured speculative4x4 in 0.16s
+  capturing speculative8x2: 74286 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 44924 MiB outside PyTorch
+  captured speculative8x2 in 0.15s
+  capturing speculative16x1: 74271 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 44939 MiB outside PyTorch
+  captured speculative16x1 in 0.14s
+  capturing speculative4x3: 74249 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 44961 MiB outside PyTorch
+  captured speculative4x3 in 0.13s
+  capturing speculative6x2: 74237 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 44973 MiB outside PyTorch
+  captured speculative6x2 in 0.13s
+  capturing speculative2x4: 74198 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45012 MiB outside PyTorch
+  captured speculative2x4 in 0.13s
+  capturing speculative4x2: 74187 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45023 MiB outside PyTorch
+  captured speculative4x2 in 0.12s
+  capturing speculative8x1: 74168 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45042 MiB outside PyTorch
+  captured speculative8x1 in 0.12s
+  capturing speculative2x3: 74149 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45061 MiB outside PyTorch
+  captured speculative2x3 in 0.13s
+  capturing speculative6x1: 74130 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45080 MiB outside PyTorch
+  captured speculative6x1 in 0.12s
+  capturing speculative1x4: 74110 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45100 MiB outside PyTorch
+  captured speculative1x4 in 0.13s
+  capturing speculative2x2: 74084 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45126 MiB outside PyTorch
+  captured speculative2x2 in 0.12s
+  capturing speculative4x1: 74066 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45144 MiB outside PyTorch
+  captured speculative4x1 in 0.12s
+  capturing speculative1x3: 74060 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45150 MiB outside PyTorch
+  captured speculative1x3 in 0.10s
+  capturing speculative1x2: 74039 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45171 MiB outside PyTorch
+  captured speculative1x2 in 0.10s
+  capturing speculative2x1: 74022 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45188 MiB outside PyTorch
+  captured speculative2x1 in 0.09s
+  capturing speculative1x1: 74000 MiB free, 4269 MiB allocated, 5382 MiB 
+reserved, 45210 MiB outside PyTorch
+  captured speculative1x1 in 0.10s
+[    OK    ] Prepare serving graphs.  captured speculative1x1 in 0…  60/60  7.8s
+[ STARTED  ] Wait for tensor-parallel ranks.
+[    OK    ] Wait for tensor-parallel ranks.  1/1  0.1s
+[ PENDING  ] Clear disposable storage.  0.0s
+[    OK    ] Clear disposable storage.  3922564070 bytes  0.0s
+[ PENDING  ] Inspect CUDA graph functions.  0.0s
+[    OK    ] Inspect CUDA graph functions.  1161 functions, 977 modules  0.2s
+[ PENDING  ] Serialize CUDA graphs.  0.0s
+[    OK    ] Serialize CUDA graphs.  60 graphs, 47234024 bytes  0.2s
+export: rank 0: kernel argument scan: 81946 occurrences and 7361 distinct addresses fall inside the recorded address envelope but resolve to no active recorded allocation (gap or inactive range), so each may be a stale pointer or a numeric constant
+export: rank 0:   graph "vision12100" node 25 kernel kernel_cutlass_kernel_b12xattention_sharedcontiguousforwardContiguousAttentionForwardKernel_object_at__tensor000o1288111012_tensor000o1288111012_tensor000o1288111012_tensorptrbf16gmemalig_0 (module-6), argument 8, offset 32: 0x2f430000007f (90 occurrences)
+export: rank 0:   graph "vision12100" node 30 kernel _ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8EEvNT_6ParamsE (module-2), argument 0, offset 0: 0x180000002f44 (30 occurrences)
+export: rank 0:   graph "vision12100" node 445 kernel nvjet_sm121_tst_mma_128x160x64_2_64x40x64_tmaAB_alignCD4_bz_TNNN (module-10), argument 0, offset 48: 0xbd100000c00 (1 occurrence)
+export: rank 0:   graph "vision4096" node 32 kernel nvjet_sm121_tst_mma_128x208x64_2_32x104x64_tmaAB_alignCD4_bz_TNNN (module-31), argument 0, offset 48: 0x100000000800 (30 occurrences)
+export: rank 0:   graph "resume16" node 20 kernel _ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_14func_wrapper_tIfNS0_13MaxNanFunctorIfEEEEjfLi4ELi4EEEEEvT1_ (module-49), argument 0, offset 16: 0x120000000010 (3 occurrences)
+export: rank 0:   graph "resume16" node 38 kernel _ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_14func_wrapper_tIfZNS0_11sum_functorIfffEclERNS_14TensorIteratorEEUlffE_EEjfLi4ELi4EEEEEvT1_ (module-50), argument 0, offset 256: 0xc2a76a450e20 (146 occurrences)
+export: rank 0:   graph "vision1024" node 443 kernel kernel_cutlass_kernel_b12xgemmbf16_gemv_prefillBf16PrefillKernel_object_at__tensor00o1110_tensor00o307220481110_tensorptrbf16gmemalign16oi641_CopyAtom_ThrID10_TVLayoutSrc1819201_TVLayoutD_0 (module-94), argument 0, offset 0: 0x80000000100 (62 occurrences)
+export: rank 0:   graph "vision256" node 30 kernel kernel_cutlass_kernel_b12xgemmbf16_gemv_prefillBf16PrefillKernel_object_at__tensor00o1110_tensor00o614420481110_tensorptrbf16gmemalign16oi641_CopyAtom_ThrID10_TVLayoutSrc1819201_TVLayoutD_0 (module-158), argument 1, offset 8: 0x180000000100 (30 occurrences)
+export: rank 0:   graph "vision256" node 443 kernel _ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8EEvNT_6ParamsE (module-162), argument 0, offset 0: 0x80000000040 (93 occurrences)
+export: rank 0:   graph "vision64" node 30 kernel kernel_cutlass_kernel_b12xgemmbf16_gemv_prefillBf16PrefillKernel_object_at__tensor00o1110_tensor00o614420481110_tensorptrbf16gmemalign16oi641_CopyAtom_ThrID10_TVLayoutSrc1102401_TVLayoutD_0 (module-200), argument 1, offset 8: 0x180000000040 (30 occurrences)
+export: rank 0:   … 7351 more distinct addresses (81431 occurrences) not shown
+[ PENDING  ] Capture compiled modules and globals.  0.0s
+[    OK    ] Capture compiled modules and globals.  306169675 bytes, 513051 global bytes downloaded, 113 duplicate stateless modules collapsed (2249536 bytes saved; 7 post-prune)  0.3s
+[ PENDING  ] Scan and copy reachable storage.  0.0s
+[    OK    ] Scan and copy reachable storage.  1847214954 bytes scanned, 1847211882 bytes downloaded, 0 bytes stored; 33 allocations omitted  0.8s
+[ PENDING  ] Materialize weight payloads.  0.0s
+[ PENDING  ] Materialize weight payloads.  10.0s
+[ PENDING  ] Materialize weight payloads.  20.0s
+[ PENDING  ] Materialize weight payloads.  30.0s
+[ PENDING  ] Materialize weight payloads.  40.0s
+[ PENDING  ] Materialize weight payloads.  50.0s
+[ PENDING  ] Export frontend assets.  0.0s
+[    OK    ] Export frontend assets.  0.0s
+[    OK    ] Materialize weight payloads.  55.4s
+[ STARTED  ] Release local preparation resources.
+[    OK    ] Release local preparation resources.  2.8s
+[ PENDING  ] Receive rank export payloads.  0.0s
+[ PENDING  ] Receive rank export payloads.  10.0s
+[ PENDING  ] Receive rank export payloads.  20.0s
+[ PENDING  ] Receive rank export payloads.  30.0s
+[    OK    ] Receive rank export payloads.  1319891128 bytes received, 31304619904 cached bytes across 1 ranks  34.6s
+  received rank 1 export: 1.23 GiB via fabric-tcp (8 streams, 4.12s, 2.56 
+Gbit/s)
+[ STARTED  ] Release preparation resources.
+[    OK    ] Release preparation resources.  0.9s
+[ PENDING  ] Assemble core payloads.  0.0s
+[    OK    ] Assemble core payloads.  2 ranks  1.2s
+[ PENDING  ] Validate core publication.  0.0s
+[    OK    ] Validate core publication.  1 deployments  0.0s
+[ PENDING  ] Verify frontend payloads.  0.0s
+[    OK    ] Verify frontend payloads.  17099946 bytes  0.0s
+[ PENDING  ] Compress and publish rank 0 executables.  0.0s
+[    OK    ] Compress and publish rank 0 executables.  352890648 plaintext bytes  0.3s
+[ PENDING  ] Verify and publish rank 0 data.  0.0s
+[    OK    ] Verify and publish rank 0 data.  32271391298 source bytes verified  2.1s
+[ PENDING  ] Compress and publish rank 1 executables.  0.0s
+[    OK    ] Compress and publish rank 1 executables.  352947400 plaintext bytes  0.3s
+[ PENDING  ] Verify and publish rank 1 data.  0.0s
+[    OK    ] Verify and publish rank 1 data.  32271391600 source bytes verified  2.1s
+[ PENDING  ] Verify and publish shared data.  0.0s
+[    OK    ] Verify and publish shared data.  0 source bytes verified  0.0s
+[ PENDING  ] Sign and publish core metadata.  0.0s
+[    OK    ] Sign and publish core metadata.  19068711 metadata bytes  0.0s
+[ PENDING  ] Commit core.  0.0s
+[    OK    ] Commit core.  /home/dev/.cache/flare/cores/models/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark/gb10-tp2-202612251943  0.1s
+GPU memory inventory at export (physical bytes; aliased storage counted once)
+Rank 0 / CUDA 0: shared system memory: 47,727.09 MiB used, 76,864.96 MiB 
+available
+  Core fixed mappings: 35,132.00 MiB; kernel globals: 501.03 KiB
+  Retained storage: 35,132.49 MiB
+    Weights / numeric constants: 30,724.16 MiB
+      10,752.00 MiB  
+resources[0]<Mistral5Weights>.blocks[*]<BlockWeights>.ffn<LatentMoEWeights>.expe
+rts<PreparedExperts>._impl<B12XFP4ExpertWeights>.w1_fp4 — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/flashinfer/flashinfer/experi
+mental/b12x/moe/fused_moe/_impl.py:488
+      10,752.00 MiB  
+resources[0]<Mistral5Weights>.blocks[*]<BlockWeights>.ffn<LatentMoEWeights>.expe
+rts<PreparedExperts>._impl<B12XFP4ExpertWeights>.w2_fp4 — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/flashinfer/flashinfer/experi
+mental/b12x/moe/fused_moe/_impl.py:488
+      1,536.00 MiB  resources[0]<Mistral5Weights>.embedding — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/weights.py:489
+      864.00 MiB  
+resources[0]<Mistral5Weights>.blocks[*]<BlockWeights>.mixer<GDPWeights>.wqkv_gat
+e<MXFP8LinearWeight>.weight<MXFP8Rows>.values — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/flashinfer/flashinfer/experi
+mental/b12x/gemm/_shared/wo_mxfp8.py:90
+      768.00 MiB  resources[0]<Mistral5Weights>.lm_head — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/weights.py:489
+      6,052.16 MiB  in 137 other source groups
+    Disposable storage: 2,284.28 MiB
+      384.00 MiB  resources[22]<VisionState>.arena — 
+ignition/components/vision_state.py:25
+      144.00 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.scratch<DecoderScratch>.gdp<GDPScra
+tch>.projected_qkv_gate — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/gdp.py:189
+      144.00 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.scratch<DecoderScratch>.streams — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/decoder.py:269
+      132.00 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.scratch<DecoderScratch>.gdp<GDPScra
+tch>.convolved_qkv — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/gdp.py:189
+      48.00 MiB  
+resources[21]<_SpeculativeContext>.mtp<PreparedMistral5MTP>._prefill<_MTPCacheWr
+iteLane>.embedded — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/mtp.py:984
+      1,432.28 MiB  in 251 other source groups
+    Other owned tensors: 1,761.64 MiB
+      1,412.19 MiB  
+resources[21]<_SpeculativeContext>.mtp<PreparedMistral5MTP>._decode<_MTPLane>.qk
+v_proj<QuantizedProjection>.workspace — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/c
+omponents/linear.py:460
+      279.79 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.blocks[*]<_PreparedBlock>.moe<Prepa
+redLatentMoE>.experts<PreparedRoutedExperts>.scratch — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/c
+omponents/moe.py:508
+      24.70 MiB  
+resources[8]['speculative16x4']<_PreparedSpeculativeRound>.verify_decoder<Prepar
+edMistral5Decoder>.blocks[*]<_PreparedBlock>.moe<PreparedLatentMoE>.experts<Prep
+aredRoutedExperts>.scratch — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/c
+omponents/moe.py:508
+      16.00 MiB  resources[3]<DeviceRequestState>.histogram — 
+ignition/components/sampling.py:76
+      2.00 MiB  
+resources[8]['speculative16x4']<_PreparedSpeculativeRound>.verify_metadata<Mistr
+al5Metadata>.sparse_mqa<SparseMQAMetadata>.token_page_table — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/attention.py:295
+      26.96 MiB  in 1388 other source groups
+    Graph capture pool: 270.00 MiB
+      270.00 MiB  shared CUDA graph pool — ignition/preparation/capture.py
+    Graph I/O / persistent state: 45.56 MiB
+      27.14 MiB  resources[23]<VisionInputs>.vision_pixel_values — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/vision_state.py:32
+      16.00 MiB  resources[5]<AdmissionBuffers>.admission_histogram — 
+ignition/components/sampling.py:214
+      512.00 KiB  resources[21]<_SpeculativeContext>.draft_tables — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/bootstrap.py:1180
+      512.00 KiB  resources[3]<DeviceRequestState>.grammar_mask — 
+ignition/components/sampling.py:76
+      512.00 KiB  resources[4]<BatchInputs>.page_tables — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/bootstrap.py:551
+      943.63 KiB  in 42 other source groups
+    Unknown storage: 32.00 MiB
+      32.00 MiB  unattributed
+    Allocator slack: 14.35 MiB
+      12.55 MiB  inactive blocks / alignment
+      1.80 MiB  persistent tensor alignment / mapping tail
+    Kernel globals: 501.03 KiB
+      100.00 KiB  module-54.precalc_xorwow_matrix
+      100.00 KiB  module-54.precalc_xorwow_offset_matrix
+      100.00 KiB  module-55.precalc_xorwow_matrix
+      100.00 KiB  module-55.precalc_xorwow_offset_matrix
+      2.25 KiB  module-54.mrg32k3aM1
+      98.78 KiB  in 4528 other source groups
+  Preparation-only storage: 1,414.13 MiB
+    Allocator slack: 836.00 MiB
+      836.00 MiB  inactive blocks / alignment
+    Preparation cache backing: 372.00 MiB
+      282.00 MiB  continuations — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      4.00 MiB  mtp.key — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      4.00 MiB  mtp.value — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      2.00 MiB  block12.index_k — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      2.00 MiB  block12.key — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      78.00 MiB  in 39 other source groups
+    Unknown storage: 128.13 MiB
+      128.13 MiB  unattributed
+    Disposable storage: 48.00 MiB
+      48.00 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.scratch<DecoderScratch>.ffn_in — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/decoder.py:269
+    Other owned tensors: 30.00 MiB
+      24.00 MiB  resources[14]<RoceOneshotAllReduce>._gather_buffers[*] — 
+ignition/components/roce/roce_oneshot.py:515
+      6.00 MiB  resources[14]<RoceOneshotAllReduce>._align_buffers[*] — 
+ignition/components/roce/roce_oneshot.py:515
+  PyTorch allocated / reserved: 4,268.82 MiB / 5,382.00 MiB (overlaps storage 
+above)
+  Cache physically backed for preparation: 372.00 MiB; serving capacity is sized
+at load
+  Mapped host: 192.07 MiB; imported peers: 0 B (excluded from local VRAM)
+  Graphs: 60; kernels: 1161 in 970 modules (291.50 MiB cubin data, not resident 
+VRAM)
+  Shared system usage minus tracked GPU storage: 11,180.48 MiB
+Rank 1 / CUDA 0: shared system memory: 47,863.15 MiB used, 76,680.99 MiB 
+available
+  Core fixed mappings: 35,132.00 MiB; kernel globals: 500.97 KiB
+  Retained storage: 35,132.49 MiB
+    Weights / numeric constants: 30,724.16 MiB
+      10,752.00 MiB  
+resources[0]<Mistral5Weights>.blocks[*]<BlockWeights>.ffn<LatentMoEWeights>.expe
+rts<PreparedExperts>._impl<B12XFP4ExpertWeights>.w1_fp4 — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/flashinfer/flashinfer/experi
+mental/b12x/moe/fused_moe/_impl.py:488
+      10,752.00 MiB  
+resources[0]<Mistral5Weights>.blocks[*]<BlockWeights>.ffn<LatentMoEWeights>.expe
+rts<PreparedExperts>._impl<B12XFP4ExpertWeights>.w2_fp4 — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/flashinfer/flashinfer/experi
+mental/b12x/moe/fused_moe/_impl.py:488
+      1,536.00 MiB  resources[0]<Mistral5Weights>.embedding — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/weights.py:489
+      864.00 MiB  
+resources[0]<Mistral5Weights>.blocks[*]<BlockWeights>.mixer<GDPWeights>.wqkv_gat
+e<MXFP8LinearWeight>.weight<MXFP8Rows>.values — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/flashinfer/flashinfer/experi
+mental/b12x/gemm/_shared/wo_mxfp8.py:90
+      768.00 MiB  resources[0]<Mistral5Weights>.lm_head — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/weights.py:489
+      6,052.16 MiB  in 137 other source groups
+    Disposable storage: 2,284.28 MiB
+      384.00 MiB  resources[22]<VisionState>.arena — 
+ignition/components/vision_state.py:25
+      144.00 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.scratch<DecoderScratch>.gdp<GDPScra
+tch>.projected_qkv_gate — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/gdp.py:189
+      144.00 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.scratch<DecoderScratch>.streams — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/decoder.py:269
+      132.00 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.scratch<DecoderScratch>.gdp<GDPScra
+tch>.convolved_qkv — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/gdp.py:189
+      48.00 MiB  
+resources[21]<_SpeculativeContext>.mtp<PreparedMistral5MTP>._prefill<_MTPCacheWr
+iteLane>.embedded — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/mtp.py:984
+      1,432.28 MiB  in 251 other source groups
+    Other owned tensors: 1,761.64 MiB
+      1,412.19 MiB  
+resources[21]<_SpeculativeContext>.mtp<PreparedMistral5MTP>._decode<_MTPLane>.qk
+v_proj<QuantizedProjection>.workspace — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/c
+omponents/linear.py:460
+      279.79 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.blocks[*]<_PreparedBlock>.moe<Prepa
+redLatentMoE>.experts<PreparedRoutedExperts>.scratch — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/c
+omponents/moe.py:508
+      24.70 MiB  
+resources[8]['speculative16x4']<_PreparedSpeculativeRound>.verify_decoder<Prepar
+edMistral5Decoder>.blocks[*]<_PreparedBlock>.moe<PreparedLatentMoE>.experts<Prep
+aredRoutedExperts>.scratch — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/c
+omponents/moe.py:508
+      16.00 MiB  resources[3]<DeviceRequestState>.histogram — 
+ignition/components/sampling.py:76
+      2.00 MiB  
+resources[8]['speculative16x4']<_PreparedSpeculativeRound>.verify_metadata<Mistr
+al5Metadata>.sparse_mqa<SparseMQAMetadata>.token_page_table — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/attention.py:295
+      26.96 MiB  in 1388 other source groups
+    Graph capture pool: 270.00 MiB
+      270.00 MiB  shared CUDA graph pool — ignition/preparation/capture.py
+    Graph I/O / persistent state: 45.56 MiB
+      27.14 MiB  resources[23]<VisionInputs>.vision_pixel_values — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/vision_state.py:32
+      16.00 MiB  resources[5]<AdmissionBuffers>.admission_histogram — 
+ignition/components/sampling.py:214
+      512.00 KiB  resources[21]<_SpeculativeContext>.draft_tables — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/bootstrap.py:1180
+      512.00 KiB  resources[3]<DeviceRequestState>.grammar_mask — 
+ignition/components/sampling.py:76
+      512.00 KiB  resources[4]<BatchInputs>.page_tables — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/bootstrap.py:551
+      943.63 KiB  in 42 other source groups
+    Unknown storage: 32.00 MiB
+      32.00 MiB  unattributed
+    Allocator slack: 14.35 MiB
+      12.55 MiB  inactive blocks / alignment
+      1.80 MiB  persistent tensor alignment / mapping tail
+    Kernel globals: 500.97 KiB
+      100.00 KiB  module-55.precalc_xorwow_matrix
+      100.00 KiB  module-55.precalc_xorwow_offset_matrix
+      100.00 KiB  module-56.precalc_xorwow_matrix
+      100.00 KiB  module-56.precalc_xorwow_offset_matrix
+      2.25 KiB  module-55.mrg32k3aM1
+      98.72 KiB  in 4466 other source groups
+  Preparation-only storage: 1,414.13 MiB
+    Allocator slack: 836.00 MiB
+      836.00 MiB  inactive blocks / alignment
+    Preparation cache backing: 372.00 MiB
+      282.00 MiB  continuations — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      4.00 MiB  mtp.key — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      4.00 MiB  mtp.value — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      2.00 MiB  block12.index_k — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      2.00 MiB  block12.key — 
+ignition/preparation/core_storage.py:CoreStorage.device_allocate
+      78.00 MiB  in 39 other source groups
+    Unknown storage: 128.13 MiB
+      128.13 MiB  unattributed
+    Disposable storage: 48.00 MiB
+      48.00 MiB  
+resources[27][*][*]<PreparedMistral5Decoder>.scratch<DecoderScratch>.ffn_in — 
+/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/r
+ecipes/mistral5/decoder.py:269
+    Other owned tensors: 30.00 MiB
+      24.00 MiB  resources[14]<RoceOneshotAllReduce>._gather_buffers[*] — 
+ignition/components/roce/roce_oneshot.py:515
+      6.00 MiB  resources[14]<RoceOneshotAllReduce>._align_buffers[*] — 
+ignition/components/roce/roce_oneshot.py:515
+  PyTorch allocated / reserved: 4,268.82 MiB / 5,382.00 MiB (overlaps storage 
+above)
+  Cache physically backed for preparation: 372.00 MiB; serving capacity is sized
+at load
+  Mapped host: 192.07 MiB; imported peers: 0 B (excluded from local VRAM)
+  Graphs: 60; kernels: 1161 in 970 modules (291.55 MiB cubin data, not resident 
+VRAM)
+  Shared system usage minus tracked GPU storage: 11,316.54 MiB
+Shared system usage includes host allocations and other processes; it is not 
+process VRAM usage.
+Graph executable overhead, resident kernel code, untracked driver/library 
+allocations, and other processes are included in device usage but cannot be 
+separated by this snapshot.
+Shared storage lists representative tensor owners; source lines identify owning 
+classes or closures.
+Temporary storage totals include allocator alignment and reservation; they do 
+not measure the exact live-memory peak.
+[ STARTED  ] Clear export staging.
+[    OK    ] Clear export staging.  0.1s
+[    OK    ] Export native cores.  /home/dev/.cache/flare/cores/models/…  113.6s
+Exported cache entry: /home/dev/.cache/flare/cores/models/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark/gb10-tp2-202612251943
+Hugging Face target: elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark

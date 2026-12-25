@@ -1,0 +1,53 @@
+{
+  "http": 200,
+  "wall_s": 0.3020376251079142,
+  "response": {
+    "id": "chatcmpl-4e60c46b6e241f9d-191",
+    "object": "chat.completion",
+    "created": 1798225109,
+    "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "reasoning_content": "I need respond exactly VALIDATION_WARMUP_OK. Should consider instructions. User asks exact string. I should output exactly that, no extra. I have"
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 25,
+      "completion_tokens": 32,
+      "total_tokens": 57,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 32
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 25,
+      "prompt_ms": 59.653041,
+      "prompt_per_token_ms": 2.3861216400000003,
+      "prompt_per_second": 419.0901181383192,
+      "predicted_n": 32,
+      "predicted_ms": 222.170289,
+      "predicted_per_token_ms": 7.1667835161290325,
+      "predicted_per_second": 139.5326087008871,
+      "draft_n": 30,
+      "draft_n_accepted": 20
+    }
+  },
+  "request_echo": {
+    "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+    "max_tokens": 32,
+    "temperature": 0.0,
+    "seed": 1234,
+    "ignore_eos": true,
+    "stream": false
+  }
+}

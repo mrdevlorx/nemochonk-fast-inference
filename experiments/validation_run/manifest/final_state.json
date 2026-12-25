@@ -1,0 +1,17 @@
+{
+  "captured_utc": "2026-12-25T20:19:21Z",
+  "luna": {
+    "ref": "gb10-tp2-202612250036",
+    "service": "nemochonk.service",
+    "active": "active",
+    "weights_sha256": "d53057ba3ad1feb4d75474c527c2c0bfc2d2748ca6152a7110d2821907a4343d"
+  },
+  "anna": {
+    "ref": "gb10-tp2-202612250037",
+    "service": "nemochonk-rank1.service",
+    "active": "active",
+    "weights_sha256": "d53057ba3ad1feb4d75474c527c2c0bfc2d2748ca6152a7110d2821907a4343d"
+  },
+  "health_http": "200",
+  "telemetry_running": 0
+}

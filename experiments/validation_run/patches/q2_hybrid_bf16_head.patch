@@ -1,0 +1,14 @@
+--- a/hyperflare_recipes/recipes/mistral5/weights.py	2026-12-25 20:34:39.035559977 +0100
++++ b/hyperflare_recipes/recipes/mistral5/weights.py	2026-12-25 20:34:39.036054368 +0100
+@@ -606,7 +606,10 @@
+                     draft_head_quantization=draft_head_quantization,
+                     draft_vocab_size=draft_vocab_size,
+                 )
+-            if manifest.config.dense_nvfp4_enabled:
++            if (
++                manifest.config.dense_nvfp4_enabled
++                and __import__("os").environ.get("NEMOCHONK_HYBRID_BF16_LMHEAD") != "1"
++            ):
+                 # The NVFP4-Spark checkpoint stores the 262k vocabulary head in
+                 # group-16 NVFP4. After the NVFP4 draft head has been derived
+                 # from the BF16 shard, quantize the target head to NVFP4 as

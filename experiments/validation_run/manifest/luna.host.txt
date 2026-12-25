@@ -1,0 +1,22 @@
+ Static hostname: luna
+       Icon name: computer-desktop
+         Chassis: desktop 🖥️
+      Machine ID: c0a48c60c8604866b97a474084e3dc97
+         Boot ID: 841bc01a26c247dcb4ce51cc423aca07
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 7.0.0-1027-nvidia
+    Architecture: arm64
+ Hardware Vendor: Lenovo
+  Hardware Model: ThinkStation PGX
+Firmware Version: S0QKT0EA
+   Firmware Date: Mon 2026-07-13
+    Firmware Age: 5month 1w 6d
+
+Linux luna 7.0.0-1027-nvidia #28~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Dec  3 01:49:45 UTC 2 aarch64 aarch64 aarch64 GNU/Linux
+
+NVIDIA GB10, 580.196.07, [N/A]
+
+3003 MHz, 3003 MHz, [N/A]
+
+               total        used        free      shared  buff/cache   available
+Mem:           121Gi       116Gi       4.3Gi       263Mi       2.0Gi       4.9Gi

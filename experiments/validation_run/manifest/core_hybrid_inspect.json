@@ -1,0 +1,419 @@
+{
+  "core": {
+    "signatures_verified": false,
+    "metadata": "unverified",
+    "format": "payload",
+    "format_version": 2,
+    "path": "/home/dev/.cache/flare/cores/models/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark/gb10-tp2-202612251943/model.safetensors",
+    "frontend_settings": null,
+    "publisher": {
+      "namespace": "local-development",
+      "official_source": "local-development",
+      "development": true
+    },
+    "external_repositories": []
+  },
+  "external_repositories": [],
+  "preparation": {
+    "version": 1,
+    "recipe": "mistral5",
+    "source_identity": "0bf6f4504d840ac475923030294e7fae5b3511b5217cb2aa0117fcc2aff7ce9e",
+    "checkpoint_repository": "/home/dev/models/hf/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+    "checkpoint_revision": "",
+    "local_checkpoint": true,
+    "reproduction_args": [
+      "ignition",
+      "export",
+      "NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+      "--no-gpu-kv-codec",
+      "--ranks",
+      "2",
+      "--roce-ring",
+      "--max-concurrency",
+      "16",
+      "--prefill-chunk-size",
+      "8192",
+      "--mtp-draft-tokens",
+      "3",
+      "--speculative-token-capacity",
+      "64",
+      "--image-concurrency",
+      "4",
+      "--draft-head-quantization",
+      "nvfp4",
+      "--gdp-quantization",
+      "mxfp8",
+      "--autotune-effort",
+      "default"
+    ],
+    "parameters": [
+      {
+        "key": "autotune_effort",
+        "scope": "deployment",
+        "value": "default"
+      },
+      {
+        "key": "compiled_forwards",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "context_parallel",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "context_parallel_size",
+        "scope": "deployment",
+        "value": 2
+      },
+      {
+        "key": "gdp_quantization",
+        "scope": "target_weight",
+        "value": "mxfp8"
+      },
+      {
+        "key": "host_mapped_weights",
+        "scope": "target_weight",
+        "value": "auto"
+      },
+      {
+        "key": "image_concurrency",
+        "scope": "deployment",
+        "value": 4
+      },
+      {
+        "key": "lock_gpu_clocks",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "max_concurrency",
+        "scope": "deployment",
+        "value": 16
+      },
+      {
+        "key": "native_dense_activations",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "offload_predictor",
+        "scope": "deployment",
+        "value": "auto"
+      },
+      {
+        "key": "prefill_chunk",
+        "scope": "deployment",
+        "value": 8192
+      },
+      {
+        "key": "reserve_bytes",
+        "scope": "deployment",
+        "value": 0
+      },
+      {
+        "key": "roce_chain",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "roce_ring",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "speculation.adaptive",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "speculation.draft_head_quantization",
+        "scope": "draft_weight",
+        "value": "nvfp4"
+      },
+      {
+        "key": "speculation.draft_prefix_selection",
+        "scope": "deployment",
+        "value": "cpu"
+      },
+      {
+        "key": "speculation.draft_tokens",
+        "scope": "deployment",
+        "value": 3
+      },
+      {
+        "key": "speculation.has_draft",
+        "scope": "draft_weight",
+        "value": true
+      },
+      {
+        "key": "speculation.mtp_only",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "speculation.packed_verification",
+        "scope": "deployment",
+        "value": false
+      },
+      {
+        "key": "speculation.token_capacity",
+        "scope": "deployment",
+        "value": 64
+      },
+      {
+        "key": "stream_overlap",
+        "scope": "deployment",
+        "value": true
+      },
+      {
+        "key": "tensor_parallel",
+        "scope": "deployment",
+        "value": 2
+      },
+      {
+        "key": "tiered_moe_offload",
+        "scope": "deployment",
+        "value": false
+      }
+    ]
+  },
+  "rebuild": null,
+  "model": {
+    "model_id": "NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+    "identity": "NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+    "hardware": "gb10",
+    "max_sequence_tokens": 1048576,
+    "prefill_chunk_size": 8192,
+    "max_active": 16,
+    "vocabulary": 262144
+  },
+  "deployments": [
+    {
+      "id": "gb10-tp2-cluster",
+      "preparation": {
+        "version": 1,
+        "recipe": "mistral5",
+        "source_identity": "0bf6f4504d840ac475923030294e7fae5b3511b5217cb2aa0117fcc2aff7ce9e",
+        "checkpoint_repository": "/home/dev/models/hf/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+        "checkpoint_revision": "",
+        "local_checkpoint": true,
+        "reproduction_args": [
+          "ignition",
+          "export",
+          "NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+          "--no-gpu-kv-codec",
+          "--ranks",
+          "2",
+          "--roce-ring",
+          "--max-concurrency",
+          "16",
+          "--prefill-chunk-size",
+          "8192",
+          "--mtp-draft-tokens",
+          "3",
+          "--speculative-token-capacity",
+          "64",
+          "--image-concurrency",
+          "4",
+          "--draft-head-quantization",
+          "nvfp4",
+          "--gdp-quantization",
+          "mxfp8",
+          "--autotune-effort",
+          "default"
+        ],
+        "parameters": [
+          {
+            "key": "autotune_effort",
+            "scope": "deployment",
+            "value": "default"
+          },
+          {
+            "key": "compiled_forwards",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "context_parallel",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "context_parallel_size",
+            "scope": "deployment",
+            "value": 2
+          },
+          {
+            "key": "gdp_quantization",
+            "scope": "target_weight",
+            "value": "mxfp8"
+          },
+          {
+            "key": "host_mapped_weights",
+            "scope": "target_weight",
+            "value": "auto"
+          },
+          {
+            "key": "image_concurrency",
+            "scope": "deployment",
+            "value": 4
+          },
+          {
+            "key": "lock_gpu_clocks",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "max_concurrency",
+            "scope": "deployment",
+            "value": 16
+          },
+          {
+            "key": "native_dense_activations",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "offload_predictor",
+            "scope": "deployment",
+            "value": "auto"
+          },
+          {
+            "key": "prefill_chunk",
+            "scope": "deployment",
+            "value": 8192
+          },
+          {
+            "key": "reserve_bytes",
+            "scope": "deployment",
+            "value": 0
+          },
+          {
+            "key": "roce_chain",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "roce_ring",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "speculation.adaptive",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "speculation.draft_head_quantization",
+            "scope": "draft_weight",
+            "value": "nvfp4"
+          },
+          {
+            "key": "speculation.draft_prefix_selection",
+            "scope": "deployment",
+            "value": "cpu"
+          },
+          {
+            "key": "speculation.draft_tokens",
+            "scope": "deployment",
+            "value": 3
+          },
+          {
+            "key": "speculation.has_draft",
+            "scope": "draft_weight",
+            "value": true
+          },
+          {
+            "key": "speculation.mtp_only",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "speculation.packed_verification",
+            "scope": "deployment",
+            "value": false
+          },
+          {
+            "key": "speculation.token_capacity",
+            "scope": "deployment",
+            "value": 64
+          },
+          {
+            "key": "stream_overlap",
+            "scope": "deployment",
+            "value": true
+          },
+          {
+            "key": "tensor_parallel",
+            "scope": "deployment",
+            "value": 2
+          },
+          {
+            "key": "tiered_moe_offload",
+            "scope": "deployment",
+            "value": false
+          }
+        ]
+      },
+      "rebuild": null,
+      "frontend": null,
+      "vision": null,
+      "tensor_parallel": 2,
+      "architecture": [
+        12,
+        1
+      ],
+      "has_device_pool": false,
+      "has_async_transfers": false,
+      "has_external_extents": false,
+      "strided_initializers": 0,
+      "pages": 66,
+      "state_rows": 17,
+      "max_sequence_tokens": 1048576,
+      "prefill_chunk_size": 8192,
+      "max_active": 16,
+      "vocabulary": 262144,
+      "ranks": [
+        0,
+        1
+      ]
+    }
+  ],
+  "assets": [],
+  "payloads": 2,
+  "ranks": [
+    {
+      "rank": 0,
+      "deployment": "gb10-tp2-cluster",
+      "rebuild_weights": {
+        "version": 1,
+        "tensors": 1597,
+        "unavailable": 0
+      },
+      "device_pools": [],
+      "async_transfers": [],
+      "tuning_graphs": [],
+      "persistent_workers": [],
+      "external_extents": []
+    },
+    {
+      "rank": 1,
+      "deployment": "gb10-tp2-cluster",
+      "rebuild_weights": {
+        "version": 1,
+        "tensors": 1597,
+        "unavailable": 0
+      },
+      "device_pools": [],
+      "async_transfers": [],
+      "tuning_graphs": [],
+      "persistent_workers": [],
+      "external_extents": []
+    }
+  ],
+  "rank_count": 2,
+  "selected_tensor_parallel": null,
+  "selected_rank": null
+}

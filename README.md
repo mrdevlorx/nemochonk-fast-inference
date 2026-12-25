@@ -19,6 +19,8 @@ Measured **2026-12-25** on two GB10 nodes (luna = rank 0, anna = rank 1), Ubuntu
 
 Full-size poster: [`benchmark/poster-2688x2076.png`](benchmark/poster-2688x2076.png) · source: [`benchmark/poster.html`](benchmark/poster.html) · raw run: [`benchmark/final-dual-nvfp4.json`](benchmark/final-dual-nvfp4.json). The extended lower band shows the quality/long-context recheck and the C1 optimization ladder. The poster compares a fresh-service run against the chunk4096 baseline; the 10-run average is the steadier C1 number.
 
+**Reproducibility:** the setup, checkpoint revision, source commits and measurement procedure are pinned. Exact throughput values are **not** a guarantee: on the same core, ten C1 runs ranged from 104.0 to 128.2 tok/s (mean 118.3). See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for verified hashes, the pinned Python package snapshot (appendix `deploy/requirements.lock`) and remaining gaps.
+
 ## What this repository contains
 
 - **The complete serving recipe:** exact checkpoint revision, pinned engine commits, build notes, export flags, service units and API checks.
@@ -127,6 +129,7 @@ The three non-obvious choices are documented with their measurements:
 | [`docs/ENGINE.md`](docs/ENGINE.md) | How Hyperflare/Ignition/b12x map onto this model |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every accepted and rejected lever, with evidence and limits |
 | [`docs/BENCHMARKING.md`](docs/BENCHMARKING.md) | Measurement protocol, results, variability, gates |
+| [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) | What is pinned by another pair, verified hashes, expected variance, remaining gaps |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Known failure modes and their fixes |
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | Terms: NVFP4/MXFP8, GDP, MTP, core, page, snapshot slot |
 | [`docs/LICENSES.md`](docs/LICENSES.md) | Licenses, attributions, what is not redistributed |

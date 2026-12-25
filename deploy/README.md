@@ -10,6 +10,8 @@ These are systemd **user** units for the two serving ranks plus one **root** uni
 | `nemochonk-rank1.service` | user, rank 1 node | TP2 worker; no HTTP listener |
 | `nemochonk-gpu-clock.service` | root, both nodes | persistent `nvidia-smi -lgc 3003,3003` + `boost-slider --vboost 4` |
 | `flare.env.example` | template | `FLARE_HOST`, `FLARE_SERVE_RENDEZVOUS`, `FLARE_DEV_FINGERPRINT` |
+| `checkpoint-config.json` | model directory | 56-byte architecture metadata shim required because the pinned Hub repo has no root `config.json` |
+| `requirements.lock` | reference | 97-package snapshot of the validated Python venv (four editable packages noted in comments; not a clean-room-tested installer) |
 
 ## Install
 
@@ -37,6 +39,8 @@ The units assume the checkout at `%h/.local/share/eurokitty` (from the lab's eur
 `--memory-limit -8G` reserves 8 GiB, `--max-concurrency 16` sets the request slots, `--mtp-draft-tokens 3` enables MTP depth 3, and `--tensor-parallel 2 --roce-ring` selects the two-host TP2 transport. These are not environment-expanded; edit them in the units for a different target.
 
 ## Environment file
+
+The shared rendezvous token is **not** in this directory: create byte-identical `~/.config/flare/rendezvous.token` files on both nodes (section 4 of `../docs/DEPLOYMENT.md`). Export and serving both consume it; mode must be `0600`.
 
 `FLARE_HOST` is the address rank 0 binds to (`100.64.0.7` is the lab Tailscale address). `FLARE_SERVE_RENDEZVOUS` is `<rank0-ip>:29800` for serving; the export uses a different rendezvous port (29630) and is documented in `../docs/DEPLOYMENT.md`.
 

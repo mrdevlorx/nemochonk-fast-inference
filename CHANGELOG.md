@@ -1,5 +1,13 @@
 # Changelog
 
+### 2026-12-25 — reproducibility audit
+
+- Added [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md): pins, verified hashes, expected variance and remaining gaps.
+- Added [`deploy/checkpoint-config.json`](deploy/checkpoint-config.json): the 56-byte root `config.json` architecture shim that the lab added to the checkpoint (the Hub repo has none). `docs/DEPLOYMENT.md` now copies it after download.
+- Documented how to create the shared `~/.config/flare/rendezvous.token`; the previous text only referenced the path.
+- Added [`deploy/requirements.lock`](deploy/requirements.lock): 97-distribution snapshot of the validated `core/.venv` (four editable local packages listed in comments).
+- Added the 1M-target quality recheck command and raw all-dense-NVFP4 prefill data reference; fixed stale "no 1M needle" and "prefill not in repo" notes.
+
 All dates are 2026, Europe/Berlin. This repo assembles the lab history; the
 version number is for the documentation bundle, not for Hyperflare.
 

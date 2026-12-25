@@ -25,6 +25,8 @@ This is the step-by-step path from two fresh DGX Spark hosts to the running API.
 
 The lab originally installed the engine through [euroKitty](https://github.com/abliter8-ai/euroKitty) (`4df49ea34b946d228d809e1162017d1f1b5d66e4`) and then moved to the commit above. For reproduction, pin the three Git checkouts directly. Follow the upstream build documentation for build prerequisites; on the lab machines the build additionally needed protoc, OpenSSL and Python headers, ninja, uv, Rust, Python 3.12 headers and the liburing development/runtime libraries. FlashInfer's submodules were initialised with `git submodule update --init --recursive`.
 
+The Python packages known to be in the validated `core/.venv` (97 distributions, including four editable packages from the pinned checkouts) are listed in [`deploy/requirements.lock`](../deploy/requirements.lock). It is a reference pin from the live lab venv, not a clean-room-tested installer. Also record the CUDA compiler (`cuda_13.0.r13.0`) and driver separately: they are system packages, not Python distributions.
+
 After using `euroKitty` on the lab nodes, `~/.local/share/eurokitty/engines/hyperflare/core/target/release/flare` is a symlink to `.../core/flare-cli/target/release/flare`. The deployed units call the former path. Create the symlink after a manual build if needed:
 
 ```bash
@@ -99,9 +101,35 @@ hf download elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark \
 
 The repo is about 57.19 GB (53.26 GiB) in four consolidated shards. Keep the pinned revision: a different revision may have different weights/layout. Do not commit the weights or the token file to Git.
 
+### Required local `config.json`
+
+The pinned Hugging Face repository has no root `config.json`. Hyperflare's checkpoint resolver reads the architecture from `config.json` (or `model_index.json`); without it `ignition export` fails with `has no readable config.json architecture`. The lab added this 56-byte metadata file to the downloaded directory:
+
+```bash
+cp deploy/checkpoint-config.json "$MODEL_DIR/config.json"
+cat "$MODEL_DIR/config.json"
+# {"architectures":["NemoChonkForConditionalGeneration"]}
+```
+
+This is a metadata shim, not a weight file. It is included in this repo as [`deploy/checkpoint-config.json`](../deploy/checkpoint-config.json); the lab's four safetensors shards match the Hugging Face revision's LFS SHA-256 values, so the only additional file is this config. Do not change any other checkpoint file.
+
 ## 4. Export a TP2 core
 
 The export is a two-rank operation. It takes several minutes; use the same **checkout state**, same **model revision**, and `FLARE_DEVICE_WINDOW_HIGH=1` on **both** hosts. Stop the serving units first if they are running.
+
+### Shared rendezvous token
+
+Both nodes need byte-identical, private copies of the shared token before the export and service start. The examples use `rendezvous.token` for both preparation (`--checkpoint-token-file`) and serving (`--rendezvous-token-file`); the file name is arbitrary, but the contents and path must be the same on both nodes.
+
+```bash
+install -d -m 700 "$HOME/.config/flare"
+python3 -c 'import secrets; print(secrets.token_hex(32), end="")' > "$HOME/.config/flare/rendezvous.token"
+chmod 600 "$HOME/.config/flare/rendezvous.token"
+# copy the same file to the second node (example rank-1 host name: anna)
+# scp "$HOME/.config/flare/rendezvous.token" anna:~/.config/flare/rendezvous.token
+```
+
+The token must contain 64 hex characters or at least 32 random bytes and be mode `0600` (upstream `docs/multi-host.md`). Do not reuse a Hugging Face token or SSH key and do not commit it. The lab also had an older `prep.token` from an earlier setup; this repo's commands and units use `rendezvous.token` consistently.
 
 Rank 0, on the node that will serve HTTP:
 
@@ -247,5 +275,5 @@ The service exposes the usual OpenAI-style `/v1/chat/completions`, `/v1/models`,
 ## 9. What was not tested
 
 - A clean-room install on bare Spark hosts from these instructions was not repeated after publication; the patch application was tested on clean extracted copies of the pinned commits, and the live unit/config was the working lab state.
-- No 1M-token needle, no long-duration soak, no full perplexity/logit comparison.
+- A 1M-target mid-context needle passed on 25.12. (952,244 prompt tokens); there is no multi-depth 1M sweep, no long-duration soak, and no full perplexity/logit comparison. See `../docs/REPRODUCIBILITY.md` for what is pinned and what varies.
 - The built-in vLLM `spark-recipe` path in the model card was not used or compared.

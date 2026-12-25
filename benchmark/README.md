@@ -47,6 +47,11 @@ python3 scripts/vision_suite.py --base http://<rank0>:8000 \
   --model elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark \
   --out /tmp/vision-dual-nvfp4.json
 
+# extended recheck from 25.12. 10:45: 1M-target needle plus the six smoke tests
+python3 scripts/quality_smoke.py --base http://<rank0>:8000 \
+  --model elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark \
+  --needle-target 1000000 --out /tmp/quality-needle-1m-recheck.json
+
 python3 benchmark/make_poster.py        # rewrites benchmark/poster.html from the two JSONs
 ```
 

@@ -107,7 +107,7 @@ All values in tok/s. `prompt` values are for actual prompt token counts in the o
 | 25.12. dual weights (`…0036`) 2-round series | 114.3 | 193.9 | 280.2 | 399.0 | 554.9 | 5,497 (median) / 6,864 / 7,143 / 6,889 / 6,470 / 5,639 / 4,625 |
 | **25.12. dual weights, fresh-service run** | **122.9** | **194.7** | **286.4** | **400.7** | **558.6** | **4,323 / 6,972 / 7,152 / 7,042 / 6,507 / 5,717 / 4,672** |
 
-The all-dense-NVFP4 core C1 is the mean of its four C1 runs (126.0 / 124.4 / 125.0 / 124.1); its prefill values are recorded in the lab history, not in this repo.
+The all-dense-NVFP4 core C1 is the mean of its four C1 runs (126.0 / 124.4 / 125.0 / 124.1); its raw prefill JSON is `benchmark/prefill-nvfp4-dense.json` in this repo.
 
 ## Quality and vision gates
 
@@ -149,4 +149,4 @@ python3 benchmark/make_poster.py
 
 The poster has two additional lower panels: the quality/long-context recheck (quality 6/6, vision 7/7, 952,244-token 1M-target needle) and a C1 optimization ladder (chunk4096 baseline 94.9 → chunk8192 98.3 → target-head+clock 103.1 → rejected all-dense-NVFP4 124.9 → dual mean 118.3 → dual fresh 122.9). Both panels are computed from the corresponding JSON files.
 
-The generator computes the KPI numbers and deltas from the JSONs; it does not hard-code them (only the layout and labels are fixed). The original benchmark files for historical cores (`final-chunk8192.json`, `final-lmhead-nvfp4-decode.json`, `prefill-lmhead-nvfp4-final.json`) are in `benchmark/` for the comparison.
+The generator computes the KPI numbers and deltas from the JSONs; it does not hard-code them (only the layout and labels are fixed). Exact numbers are not deterministic across hosts or runs; see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). The original benchmark files for historical cores (`final-chunk8192.json`, `final-lmhead-nvfp4-decode.json`, `prefill-lmhead-nvfp4-final.json`) are in `benchmark/` for the comparison.

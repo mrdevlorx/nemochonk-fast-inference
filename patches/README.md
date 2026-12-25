@@ -34,3 +34,8 @@ The combined patch applies with `git apply` and `patch -p1` to clean extracted c
 ## Not included
 
 The earlier standalone patch files from the lab (`nemochonk_recipes_nvfp4.patch`, `nemochonk_lm_head_nvfp4.patch`, `nemochonk_decode_dual_nvfp4.patch`) are not duplicated here because their contents are in the merged patch. They are referenced in `../CHANGELOG.md` for provenance. If upstream code changes, do not port blindly: the steps and rationale are in `../docs/RECIPE.md`.
+
+
+## Lab checkout state versus this bundle
+
+The six Mistral-5 files produced by `0002` match the SHA-256 of the running lab checkout. The live checkout also contained modifications for other models/work from the same lab run: `core/ignition/cli/serve.py` (EXL3 overlay metadata fallback), `core/ignition/preparation/host_memory.py` (`FLARE_HOST_HEADROOM_GIB` from DeepSeek work), generic recipes files `components/paged_schedule.py` / `components/projection_overlap.py` plus `recipes/deepseek41/staged.py` and a test (PR516 work for DeepSeek V4.1). The Mistral-5 recipe does not import the added generic recipe modules, and the extra core code paths target EXL3 and a tight DeepSeek export; the default headroom remains 8 GiB when `FLARE_HOST_HEADROOM_GIB` is unset. They are excluded from the bundled patch. See `../docs/REPRODUCIBILITY.md`. A clean-room export without these unrelated diffs has not been repeated.

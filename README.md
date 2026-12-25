@@ -10,6 +10,7 @@ Measured **2026-12-25** on two GB10 nodes (luna = rank 0, anna = rank 1), Ubuntu
 | 1M context run | **4,672 tok/s**, 952,385 tokens in 203.85 s |
 | Decode wall, fresh run | **C1 122.9 · C2 194.7 · C4 286.4 · C8 400.7 · C16 558.6 tok/s** |
 | C1 across 10 runs | **mean 118.3 · median 119.9 · range 104.0–128.2 tok/s** |
+| Validation C1 series (10 runs, 25.12.) | **mean 121.1 · range 113.2–137.8 tok/s** |
 | Scaling C16/C1 | 4.55× |
 | Versus the 24.12. chunk4096 baseline | Peak +6.8% · 1M +4.6% · C1 +29.5% · C16 +7.0% |
 | Knowledge checks on the winning core | 6/6 quality smoke · 7/7 vision |
@@ -23,6 +24,18 @@ Full-size poster: [`benchmark/poster-2688x2076.png`](benchmark/poster-2688x2076.
 **Reproducibility:** the setup, checkpoint revision, source commits and measurement procedure are pinned. Exact throughput values are **not** a guarantee: on the same core, ten C1 runs ranged from 104.0 to 128.2 tok/s (mean 118.3). A full clean-room source build, export, serve, gate and benchmark test on the same two hosts passed on 25.12. (quality 6/6, vision 7/7, 1M needle PASS; decode and prefill within the documented variance). See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for verified hashes, the pinned Python package snapshot (appendix `deploy/requirements.lock`), the small residual differences and gaps.
 
 **Performance claim scope:** "fast" refers to the measurements in this repository on the described 2× DGX Spark setup. No head-to-head benchmark against vLLM, TensorRT-LLM, llama.cpp or another NemoChonk deployment was run, so this repository does **not** claim "fastest on the market".
+
+## Validation run — 25.12.2026
+
+Five follow-up questions were tested with new A/B runs, host telemetry and a report. Full data, method and limitations: [`experiments/validation_run/REPORT.md`](experiments/validation_run/REPORT.md) and [`summary.json`](experiments/validation_run/summary/summary.json).
+
+- **C1 variance is driven by speculative acceptance, not throttling.** Ten same-prompt runs: 113.2–137.8 tok/s; throughput vs accepted drafts per verify round r=0.93 (acceptance rate r=0.86). No throttle flags, power/thermal counter increments or RoCE error counters were observed. Per-step AllReduce latency is not exposed and remains unmeasured.
+- **NVFP4 target `lm_head` is a net win.** Full dual NVFP4 head: 120.7 ± 5.7 tok/s, acceptance 0.584. Dual with a BF16 head: 103.5 ± 4.4 tok/s, acceptance 0.549. Net gain **+16.6 %**; acceptance difference +3.5 pp (bootstrap 95 % CI −0.2 to +6.9 pp, inconclusive).
+- **Drift is small on the measured slice.** 6 prompts × 64 teacher-forced positions: top-1 agreement 93.75–100 %, top-5 overlap 92.2–95.3 %, top-20 KL proxy 0.0013–0.0177 nats, reference-token PPL delta −3.0 to +0.7 %. Full-vocabulary KL and corpus PPL were not measurable with this API.
+- **No concurrency crossover at 1–16.** Dual weight beats the single-weight MXFP8 core at every allowed concurrency: +20.4 % (C1), +11.0 % (C2), +11.2 % (C4), +5.9 % (C8), +5.9 % (C16). A crossover above 16 requires a new export.
+- **Long context.** Mean steady decode falls from 117.4 tok/s at 4k to 84.0 tok/s at 1M actual prompt tokens; TTFT 0.70 → 221.6 s. Acceptance showed no monotonic trend (0.403–0.684, n=2 per depth). At 1M the request holds 7,818 KV pages (1,000,704 tokens, about 3.0 GiB).
+
+> **Benchmark caveat found by the validation:** a request with `temperature: 0` is accepted but silently clamped to `1.0`, the core's fixed sampling default (`sampling_ranges` are all null). The clamp counter increments on every request. Ten same-prompt, same-seed runs produced ten different outputs. The measurements in this repository therefore describe temperature-1 sampled generation, not greedy decoding; raw target logprobs in the drift test are unaffected. See the report for details.
 
 ## Feature list — every active optimization
 

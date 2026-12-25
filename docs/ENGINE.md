@@ -62,7 +62,7 @@ The exact flags, patches and file names are in [`DEPLOYMENT.md`](DEPLOYMENT.md) 
 
 - `GET /health`
 - `GET /v1/models`
-- `POST /v1/chat/completions` — used for decode and prefill measurements (`temperature=0`, `ignore_eos=true`; benchmark adds the non-standard `ignore_eos` boolean)
+- `POST /v1/chat/completions` — used for decode and prefill measurements (`temperature=0` requested; this core clamps it to 1.0, see the validation report, `ignore_eos=true`; benchmark adds the non-standard `ignore_eos` boolean)
 - `POST /v1/tokenize` — used to compute actual prompt token counts
 - `POST /v1/cache/reset` — empties the prefix cache before each prefill point
 - `GET /metrics` — Prometheus text; relevant counters include `flare_total_kv_pages`, `flare_total_kv_tokens`, `flare_snapshot_capacity`, `flare_speculative_draft_tokens` and `flare_active_requests`

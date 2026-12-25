@@ -2,7 +2,7 @@
 
 Full analysis: [REPORT.md](REPORT.md). Machine-readable aggregates: [summary/summary.json](summary/summary.json).
 
-This directory is an experimental branch artifact, not a change to the serving recipe. The production core was restored at the end: luna ref `gb10-tp2-202612250036`, anna ref `gb10-tp2-202612250037`, `/health` 200. No model code, unit file, patch or README on `main` was modified by this run.
+This directory is a validation artifact, not a change to the serving recipe. It was produced on branch `experiments/validation-run-20261225` (commit `2a18576`) and then merged to `main`. The production core was restored at the end: luna ref `gb10-tp2-202612250036`, anna ref `gb10-tp2-202612250037`, `/health` 200. No model code, unit file, patch or README was modified by the run itself.
 
 ## What was run
 

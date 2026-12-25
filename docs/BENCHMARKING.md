@@ -2,11 +2,13 @@
 
 All numbers here are **own measurements** on the two DGX Spark nodes (luna + anna, TP=2) from 24./25.12.2026. They are not vendor benchmarks. Prompt lengths below are the actual token counts; the nominal targets are slightly larger.
 
+**Sampling caveat (25.12.2026).** Requests contain `temperature: 0`, but this core's `/v1/models` exposes no sampling ranges and its fixed default is `1.0`. The value is silently clamped (the `flare_sampling_parameter_clamped_total{parameter="temperature"}` counter increments). Ten same-prompt, same-seed runs produced ten different outputs. The timing rows in this file are therefore **temperature-1 sampled generation, not greedy decoding**. See [`experiments/validation_run/REPORT.md`](../experiments/validation_run/REPORT.md).
+
 ## Harness
 
 `scripts/nemochonk_bench.py` drives the OpenAI-compatible endpoint. It does a warmup, resets the prefix cache, then:
 
-- **Decode:** for each concurrency C in 1,2,4,8,16, starts C simultaneous `/v1/chat/completions` requests at a barrier. Each request has a fixed ~60-token prompt with unique lane/round labels (prevents prefix-cache reuse), `max_tokens=512`, `temperature=0`, `ignore_eos=true`, `stream=false`. The standard full run uses **2 rounds**; C1 comparisons used 4 rounds per series.
+- **Decode:** for each concurrency C in 1,2,4,8,16, starts C simultaneous `/v1/chat/completions` requests at a barrier. Each request has a fixed ~60-token prompt with unique lane/round labels (prevents prefix-cache reuse), `max_tokens=512`, `temperature=0` (sent; clamped to 1.0 as noted above), `ignore_eos=true`, `stream=false`. The standard full run uses **2 rounds**; C1 comparisons used 4 rounds per series.
 - **Prefill:** one request per nominal size (1k, 8k, 32k, 131k, 262k, 524k, 1M) with `max_tokens=64`, after `/v1/cache/reset`; the actual prompt is sized using `/v1/tokenize`. Each prefill is one request in the full run. The final JSON confirms `cache_n = 0` for all seven points.
 
 Run command:
@@ -90,6 +92,7 @@ The poster intentionally shows the fresh-service run; its 1k bar (4,323) is a fi
 
 Other conditions that change numbers:
 
+- **Sampling:** temperature 0 was requested with a fixed seed, but the core clamps temperature to 1.0; acceptance and output text vary between runs. The 25.12. validation confirmed this clamp and found acceptance-driven variance dominates C1; see [`experiments/validation_run/REPORT.md`](../experiments/validation_run/REPORT.md).
 - Concurrent GPU/memory work and host restores change unified-memory state; keep the hosts quiet during measurement.
 - The benchmark's warmup and `/v1/cache/reset` are part of the protocol. Do not compare numbers obtained with a warm prefix cache.
 - The decode request's short prompt is included in the wall rate; the server predicted rate excludes it. Do not mix the definitions.

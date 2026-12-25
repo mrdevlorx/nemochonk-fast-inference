@@ -84,7 +84,7 @@ Raw results and logs are in [`benchmark/cleanroom-20261225/`](../benchmark/clean
 - **C1 decode:** ten runs on the same Core 0036 gave mean **118.3**, median **119.9**, range **104.0–128.2 tok/s**. The fresh-service run showed 122.9 tok/s. A rerun should be reported as a series, not compared to one peak.
 - **Prefill:** the first 1k point after a restart was 4,323 tok/s, while four repeats gave a median of 5,497 tok/s. An earlier cold 8k check was 5,106 followed by 6,745/6,979/6,862. Run-to-run prefill differences were about ±3–5 %.
 - **Clocks and host state:** the GPU clock unit requests 3,003 MHz, but the GPUs settled around 2,500–2,528 MHz; CPU load, page cache, unified-memory state and background restores can change the numbers. Restart state and warmup/cache-reset order are part of the protocol for this reason.
-- **Quality output text:** temperature 0 and fixed seed were used, but the wording of answers varied between runs while the pass/fail gates stayed green. The stored JSON text is a sample, not a byte-exact expected output.
+- **Quality output text and sampling:** `temperature: 0` was sent with a fixed seed, but the core declares no sampling ranges and silently clamps it to its fixed default 1.0. The wording of answers therefore varied between runs (while the pass/fail gates stayed green); the stored JSON text is a sample, not a byte-exact expected output. Ten validation runs with the same prompt and seed produced ten different outputs. See [`experiments/validation_run/REPORT.md`](../experiments/validation_run/REPORT.md).
 
 ## Remaining gaps
 

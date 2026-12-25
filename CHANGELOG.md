@@ -1,5 +1,11 @@
 # Changelog
 
+### 2026-12-25 — validation run merged, README updated
+
+- Merged `experiments/validation-run-20261225` (`2a18576`) into `main`: `experiments/validation_run/` has the Q1–Q5 validation report, raw measurements, telemetry, harness and summary CSVs.
+- README now has a **Validation run — 25.12.2026** section with the findings: acceptance-driven C1 variance, NVFP4 head +16.6 %, small measured drift, no concurrency crossover at 1–16, and the 4k→1M decode/TTFT numbers.
+- Documented the discovered sampling caveat: requests with `temperature: 0` are silently clamped to 1.0, so the measurements are temperature-1 sampled generation, not greedy. Corrected `docs/BENCHMARKING.md`, `docs/REPRODUCIBILITY.md` and `docs/ENGINE.md`.
+
 ### 2026-12-25 — GitHub release README
 
 - Renamed the project heading to **NemoChonk Fast Inference** and added a GitHub-facing **Feature list** (all active optimizations, rejected levers, measured numbers) and a **Prerequisites** section (2× DGX Spark GB10, 121 GiB unified memory, 20 CPUs, ConnectX-7 RoCE, disk, build tools, signatures, model download).

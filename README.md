@@ -1,6 +1,6 @@
-# NemoChonk NVFP4-Spark · Hyperflare TP2 on two DGX Spark
+# NemoChonk Fast Inference · NVFP4-Spark + Hyperflare TP2 on two DGX Spark
 
-A reproducible serving recipe for `elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark` on two NVIDIA DGX Spark systems with [Hyperflare](https://github.com/abliter8-ai/hyperflare-inference) TP=2. The validated setup serves **1,048,576 tokens of context**, **16 request slots**, Pixtral vision and **MTP-3 speculative decoding**, with a **23.9M-token KV budget per rank** and **3,749 snapshot slots**.
+A high-throughput, reproducible serving recipe for `elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark` on two NVIDIA DGX Spark systems with [Hyperflare](https://github.com/abliter8-ai/hyperflare-inference) TP=2. The validated setup serves **1,048,576 tokens of context**, **16 request slots**, Pixtral vision and **MTP-3 speculative decoding**, with a **23.9M-token KV budget per rank** and **3,749 snapshot slots**.
 
 Measured **2026-12-25** on two GB10 nodes (luna = rank 0, anna = rank 1), Ubuntu 24.04.5, CUDA 13.0, driver 580.196.07:
 
@@ -21,6 +21,43 @@ Measured **2026-12-25** on two GB10 nodes (luna = rank 0, anna = rank 1), Ubuntu
 Full-size poster: [`benchmark/poster-2688x2076.png`](benchmark/poster-2688x2076.png) · source: [`benchmark/poster.html`](benchmark/poster.html) · raw run: [`benchmark/final-dual-nvfp4.json`](benchmark/final-dual-nvfp4.json). The extended lower band shows the quality/long-context recheck and the C1 optimization ladder. The poster compares a fresh-service run against the chunk4096 baseline; the 10-run average is the steadier C1 number.
 
 **Reproducibility:** the setup, checkpoint revision, source commits and measurement procedure are pinned. Exact throughput values are **not** a guarantee: on the same core, ten C1 runs ranged from 104.0 to 128.2 tok/s (mean 118.3). A full clean-room source build, export, serve, gate and benchmark test on the same two hosts passed on 25.12. (quality 6/6, vision 7/7, 1M needle PASS; decode and prefill within the documented variance). See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for verified hashes, the pinned Python package snapshot (appendix `deploy/requirements.lock`), the small residual differences and gaps.
+
+**Performance claim scope:** "fast" refers to the measurements in this repository on the described 2× DGX Spark setup. No head-to-head benchmark against vLLM, TensorRT-LLM, llama.cpp or another NemoChonk deployment was run, so this repository does **not** claim "fastest on the market".
+
+## Feature list — every active optimization
+
+**Throughput and decode**
+- **Dual-weight NVFP4 dense decode (Core 0036):** prefill reads the original MXFP8 dense weights; Decode and Verify read separate NVFP4 copies of the same block projections, so the large decode win does not hit the prefill path. Fresh run C1 **122.9 tok/s** (+29.5 % vs the 4,096-chunk baseline); 10-run C1 mean 118.3, median 119.9. C16 558.6 tok/s.
+- **NVFP4 target `lm_head`:** the draft head is derived from the BF16 shard, then the target head is re-quantised to NVFP4, halving its bytes per decode/verify step (262,144 × 3,072, about 805 MB BF16 to half-width NVFP4). Target logits are NVFP4.
+- **NVFP4 dense-weight loader:** native NVFP4 dense trunk to BF16 decode in 1,024-row chunks, then MXFP8 repack for the prefill kernels. The 512 routed experts stay native MXFP4, embeddings and Pixtral vision stay BF16, MTP layers keep their original mixed formats.
+- **Prefill chunk 8,192** (instead of 4,096): measured 8k prompt prefill +9.3 %, ≥32k +2–3 %, 1M +1.2 %, with no reliable decode loss; peak prefill 7,152 tok/s at 31.2k prompt tokens.
+- **MTP-3 speculative decoding with adaptive verification:** `--mtp-draft-tokens 3`; depths 1, 2 and 4, a fixed width 4, and a throughput scheduler were measured and rejected.
+- **Balanced scheduler** kept as the default; `--scheduler-policy throughput` was slower (C1 88.8 vs 93.8–95.9 baseline).
+- **GPU clock lock:** both hosts run a root unit with `nvidia-smi -lgc 3003,3003` and `boost-slider --vboost 4`; measured clocks under load rose from ~2,184 MHz to ~2,500–2,528 MHz (3,003 is requested, not held). The clock and NVFP4-head changes were not isolated from each other.
+- **No GPU KV codec (`--no-gpu-kv-codec`)**: frees 8 of the 48 GB10 SMs for model work; KV cache still exists, just without the GPU codec kernels.
+- **Tensor-parallel TP=2 across two DGX Spark GB10 hosts** over a direct ConnectX-7 RoCE ring (`--roce-ring`), one rank per host. This is what provides the 1,048,576-token context and 16 request slots.
+- **Ahead-of-time compiled core:** 60 CUDA graphs, 1,164 kernels in 974 modules (validated Core 0036), 36.39 GiB loaded, 71.92 GiB cache budget.
+- **Capacity:** 16 concurrent slots, 1,048,576-token context per request, 186,678 KV pages = 23,894,784 tokens per rank, 3,749 snapshot slots, MTP-3; Pixtral vision (BF16) enabled; `--memory-limit -8G` leaves an 8 GiB reserve.
+- **Validated quantization flags:** `--gdp-quantization mxfp8`, `--draft-head-quantization nvfp4`, plus the three core/recipe patches in `patches/` (export window, publisher fallback, NVFP4 loader/target-head/dual weights).
+- **Rejected on measurement** (not active): all-dense NVFP4 (C1 124.9 but prefill −40.1 % at 8k), `--native-dense-activations`, `--autotune-effort audit`, fixed MTP width 4, adaptive alpha 0.8/1.2, MXFP8 target head, throughput scheduler, MTP-1/2/4. Evidence: [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+## Prerequisites
+
+**Hardware (the validated minimum)**
+- **2× NVIDIA DGX Spark with GB10** (`sm_121`), **121 GiB unified memory each**, **20 CPU cores each**. One rank per host; the single-Spark path from the model card is a different vLLM recipe and was not tested here.
+- Both hosts connected by **direct ConnectX-7 RoCE**, both ports up (`ibdev2netdev`), started with `--roce-ring`.
+- **Free disk:** the checkpoint is 57.19 GB / 53.26 GiB; the validated core took about 61 GiB on rank 0 and 31 GiB on rank 1; add source checkouts, build output, venv and kernel cache. Plan at least **150 GiB free per host** (more is safer).
+- Hosts otherwise idle during export and measurement; no competing GPU/unified-memory workload.
+
+**Software / build**
+- Ubuntu 24.04.5 LTS, kernel `7.0.0-1027-nvidia` (aarch64), NVIDIA driver **580.196.07**, system CUDA compiler **13.0** (`cuda_13.0.r13.0`), Python **3.12.16**, PyTorch **2.14.1+cu132** (CUDA 13.2 wheel; distinct from system nvcc 13.0).
+- Rust/Cargo **1.100.1**, uv **0.14.0**, protoc **37.1** (with includes), ninja 1.13.2, a C/C++/CUDA build toolchain, OpenSSL development headers, liburing development/runtime libraries, Python 3.12 headers, and FlashInfer's submodules (`git submodule update --init --recursive`). Exact package snapshot: `deploy/requirements.lock` (reference only).
+- The three pinned source states in `docs/DEPLOYMENT.md`; the core commit is bundled in `vendor/hyperflare-inference-434b732f.bundle` because GitHub no longer serves it. Use the same checkout state on both hosts, otherwise export rejects `source identity differs`.
+- Systemd user units (with lingering enabled); root access for the optional GPU clock unit. Ports: export rendezvous **29630**, serving rendezvous **29800**, HTTP API **8000** (bind privately; no API authentication by default).
+- **Secrets, not in Git:** byte-identical `~/.config/flare/rendezvous.token` on both hosts (mode 0600); public `development-publisher.json` on both hosts plus signer approval on both (the shipped units pass the approval flags). Never copy the private signing key into a repo.
+- Network access once for the Hugging Face checkpoint, recipes and FlashInfer checkouts; the checkpoint is **public** (not gated at 25.12.) but under the **Mistral 5 Ecosystem Open-Weight License** — review it before use/redistribution.
+- Model download: `hf download elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark --revision 1be4fe548bc73e47a4a1d3182aa0f3bba3c5b465`; then copy `deploy/checkpoint-config.json` to the model directory (the Hub repo has no root `config.json`).
+
 
 ## What this repository contains
 

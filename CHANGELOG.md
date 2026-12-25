@@ -1,5 +1,10 @@
 # Changelog
 
+### 2026-12-25 — GitHub release README
+
+- Renamed the project heading to **NemoChonk Fast Inference** and added a GitHub-facing **Feature list** (all active optimizations, rejected levers, measured numbers) and a **Prerequisites** section (2× DGX Spark GB10, 121 GiB unified memory, 20 CPUs, ConnectX-7 RoCE, disk, build tools, signatures, model download).
+- Added an explicit claim scope: no head-to-head comparison against other engines was performed, so the README does not claim "fastest on the market".
+
 ### 2026-12-25 — full clean-room test and fixes
 
 - Built fresh from the repo on luna+anna: core bundle at `434b732f…`, fresh recipes/FlashInfer clones, fresh venv and caches, all three patches, new token/signer. Export succeeded as `gb10-tp2-202612251206`; serving passed `/health`, quality 6/6, vision 7/7, 1M-target needle (952,244 tokens) and a full benchmark (C1 120.7, C16 563.3 tok/s; prefill within −3.2 % to +0.5 % excluding the cold 1k point).

@@ -1,5 +1,13 @@
 # Changelog
 
+### 2026-12-25 — full clean-room test and fixes
+
+- Built fresh from the repo on luna+anna: core bundle at `434b732f…`, fresh recipes/FlashInfer clones, fresh venv and caches, all three patches, new token/signer. Export succeeded as `gb10-tp2-202612251206`; serving passed `/health`, quality 6/6, vision 7/7, 1M-target needle (952,244 tokens) and a full benchmark (C1 120.7, C16 563.3 tok/s; prefill within −3.2 % to +0.5 % excluding the cold 1k point).
+- Found that `434b732f…` is no longer fetchable from GitHub. Added `vendor/hyperflare-inference-434b732f.bundle` and updated DEPLOYMENT/README/NOTICE/LICENSES.
+- Found a missing required core change: the uncommitted publisher-metadata fallback for the checkpoint's unindexed `mtp_linear.qscale_weight`. Added `patches/0003-core-publisher-checkpoint-fallback.patch` and wired it into `scripts/apply-patches.sh`; without it export fails after graph capture with `index/shard mismatch`.
+- Documented required build env/toolchain versions, the public publisher profile and signer approval on both ranks; added those approval flags to `deploy/nemochonk-rank1.service`.
+- Raw test evidence in `benchmark/cleanroom-20261225/`; test analysis and residual differences in `docs/REPRODUCIBILITY.md`. Fresh uv sync had 3 newer package pins than the live-venv snapshot; documented.
+
 ### 2026-12-25 — reproducibility audit
 
 - Added [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md): pins, verified hashes, expected variance and remaining gaps.

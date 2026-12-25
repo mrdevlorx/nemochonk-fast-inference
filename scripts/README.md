@@ -2,7 +2,7 @@
 
 | Script | Purpose |
 | --- | --- |
-| `apply-patches.sh` | Apply both tested patch bundles to `$HYPERFLARE_ROOT/{core,recipes}`; idempotent, checks pinned commits and Python syntax |
+| `apply-patches.sh` | Apply all three tested patch bundles to `$HYPERFLARE_ROOT/{core,recipes}`; idempotent, checks pinned commits and Python syntax |
 | `nemochonk_bench.py` | Deterministic decode-wave and prefill benchmark against the live OpenAI-compatible endpoint |
 | `quality_smoke.py` | Six smoke tests: arithmetic, logic, Python, tool call, vision shapes and a ~30k-token needle |
 | `vision_suite.py` | Seven synthetic image tests (ordering, OCR, counting, sequence, bar chart, invoice, multi-image) |

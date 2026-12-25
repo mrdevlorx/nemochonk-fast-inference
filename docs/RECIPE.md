@@ -1,6 +1,6 @@
 # Recipe: NVFP4 dense weights for Hyperflare
 
-This is what the two patches change and why. The short version: Hyperflare's existing Mistral-5 recipe expects BF16/MXFP8 dense projections, while `NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark` stores the dense trunk as NVFP4. We add an NVFP4 loader path, a second NVFP4 weight set for decode/verify, and a target-`lm_head` NVFP4 path; the prefill path stays on the existing MXFP8 kernels.
+This is what the three patches change and why. The short version: Hyperflare's existing Mistral-5 recipe expects BF16/MXFP8 dense projections, while `NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark` stores the dense trunk as NVFP4. We add an NVFP4 loader path, a second NVFP4 weight set for decode/verify, and a target-`lm_head` NVFP4 path; the prefill path stays on the existing MXFP8 kernels.
 
 ## Source checkpoint
 
@@ -22,7 +22,11 @@ The checkpoint is a third-party NVFP4 repack of Mistral's base model; its model 
 
 The initial two-host export failed on rank 1 with an external allocation above 16 TiB (`44-bit virtual address limit`, device `external-0`). The environment variable is needed on **both** export ranks. Without it, behaviour is unchanged. The serving units do not set the variable.
 
-## Patch 2: Mistral-5 recipe changes
+## Patch 2: publisher metadata fallback
+
+`patches/0003-core-publisher-checkpoint-fallback.patch` touches `ignition/cli/serve.py`. The generic publisher-license path calls `inspect_indexed_checkpoint(assets)` and accepts only `FileNotFoundError`. The NVFP4-Spark checkpoint contains an unindexed `mtp_linear.qscale_weight` in shard 1, so that generic inspector raises a `CheckpointError` (`ValueError`) during **Export native cores**, after graph capture has already finished. The patch catches that `ValueError` in the *publisher metadata* lookup and uses the assets directory for the license; the recipe loader still exempts exactly that one tensor (patch 3). No other validation is relaxed. This was required in the clean-room test of 25.12.; the earlier lab checkout already had the uncommitted change, which is why the first export attempt succeeded there.
+
+## Patch 3: Mistral-5 recipe changes
 
 `patches/0002-recipes-mistral5-nvfp4-dual.patch` is a merged patch against recipes commit `9c9d48606eda60b89e3028c3be4ac2c8b91a5818`. It touches:
 

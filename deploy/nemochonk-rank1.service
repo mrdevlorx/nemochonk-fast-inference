@@ -17,6 +17,8 @@ EnvironmentFile=%h/.config/nemochonk/flare.env
 ExecStart=%h/.local/share/eurokitty/engines/hyperflare/core/target/release/flare run \
   --rank 1 --rendezvous ${FLARE_SERVE_RENDEZVOUS} \
   --tensor-parallel 2 --roce-ring \
+  --dangerously-approve-key ${FLARE_DEV_FINGERPRINT} \
+  --dangerously-accept-publisher local-development \
   --rendezvous-token-file %h/.config/flare/rendezvous.token \
   --max-concurrency 16 --mtp-draft-tokens 3 --memory-limit -8G
 Restart=on-failure

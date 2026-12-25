@@ -1,0 +1,18 @@
+diff --git a/ignition/cli/serve.py b/ignition/cli/serve.py
+index 7316a73b..136988b9 100644
+--- a/ignition/cli/serve.py
++++ b/ignition/cli/serve.py
+@@ -110,7 +110,12 @@ def _publisher(configuration, args, model=None, hub_cache=None):
+         assets = model.assets(hub_cache)
+         try:
+             metadata = inspect_indexed_checkpoint(assets).metadata_path
+-        except FileNotFoundError:
++        except (FileNotFoundError, ValueError):
++            # Some checkpoint repacks leave an unindexed tensor in a shard.
++            # NemoChonk NVFP4-Spark has mtp_linear.qscale_weight in shard 1 but
++            # omits it from the index; the recipe loader exempts exactly that
++            # name, while the generic inspector rejects it. The publisher
++            # license lookup only needs the assets directory in this case.
+             metadata = assets
+         subpath = "" if model.checkpoint.overlay is None else model.checkpoint.overlay.assets_subdir
+         license = model_license(metadata,

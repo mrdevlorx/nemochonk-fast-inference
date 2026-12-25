@@ -1,0 +1,295 @@
+{
+  "started": "2026-12-25T13:19:00+01:00",
+  "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+  "base": "http://100.64.0.7:8000",
+  "tests": [
+    {
+      "name": "color_shapes_order",
+      "prompt": "Name the three colored shapes from left to right. Include each color and shape.",
+      "image_bytes": 2285,
+      "http": 200,
+      "wall_s": 0.918,
+      "finish_reason": "stop",
+      "content": "From left to right: a red circle, a blue square, and a green triangle.",
+      "reasoning_chars": 315,
+      "reasoning_excerpt": "I need respond image three shapes left right: red circle, blue square, green triangle. Should have concise include each color shape. Should verify no hidden complexity. Image red circle left, blue square middle, green triangle right. Respond \"Red circle, blue square, and green triangle.\" Ensure from left to right.",
+      "usage": {
+        "prompt_tokens": 328,
+        "completion_tokens": 84,
+        "total_tokens": 412,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 286
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 328,
+        "prompt_ms": 274.595096,
+        "prompt_per_token_ms": 0.8371801707317074,
+        "prompt_per_second": 1194.4860078637385,
+        "predicted_n": 84,
+        "predicted_ms": 605.024254,
+        "predicted_per_token_ms": 7.289448843373495,
+        "predicted_per_second": 137.18458301673306,
+        "draft_n": 90,
+        "draft_n_accepted": 54
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "ocr_code",
+      "prompt": "Read the code text in the image. Reply with only the code.",
+      "image_bytes": 12923,
+      "http": 200,
+      "wall_s": 0.744,
+      "finish_reason": "stop",
+      "content": "NEMO-7429",
+      "reasoning_chars": 129,
+      "reasoning_excerpt": "I need respond with code image. I should read: NEMO-7429. Only code. Ensure exact characters. Image says NEMO-7429. Respond only.",
+      "usage": {
+        "prompt_tokens": 403,
+        "completion_tokens": 43,
+        "total_tokens": 446,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 363
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 36
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 403,
+        "prompt_ms": 289.772025,
+        "prompt_per_token_ms": 0.7190372828784118,
+        "prompt_per_second": 1390.7484685590337,
+        "predicted_n": 43,
+        "predicted_ms": 365.738441,
+        "predicted_per_token_ms": 8.70805811904762,
+        "predicted_per_second": 114.83616511615195,
+        "draft_n": 46,
+        "draft_n_accepted": 23
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "count_red_blue",
+      "prompt": "How many red circles and how many blue squares are in the image? Reply with only: red=N, blue=M.",
+      "image_bytes": 3994,
+      "http": 200,
+      "wall_s": 0.998,
+      "finish_reason": "stop",
+      "content": "red=5, blue=3",
+      "reasoning_chars": 197,
+      "reasoning_excerpt": "I need respond count. I should inspect image. Red circles top row 3 (left, middle, right), bottom row 2 =5. Blue squares right 3. I will output exactly red=5, blue=3. Ensure no trick. Respond only.",
+      "usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 65,
+        "total_tokens": 752,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 630
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 687,
+        "prompt_ms": 409.474909,
+        "prompt_per_token_ms": 0.59603334643377,
+        "prompt_per_second": 1677.7584777483887,
+        "predicted_n": 65,
+        "predicted_ms": 544.041729,
+        "predicted_per_token_ms": 8.500652015625,
+        "predicted_per_second": 117.6380350780041,
+        "draft_n": 79,
+        "draft_n_accepted": 38
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "color_sequence",
+      "prompt": "What are the colors of the three circles from left to right? Reply with only three lowercase color words separated by commas.",
+      "image_bytes": 2704,
+      "http": 200,
+      "wall_s": 1.161,
+      "finish_reason": "stop",
+      "content": "yellow, purple, orange",
+      "reasoning_chars": 418,
+      "reasoning_excerpt": "I need respond image three circles left yellow/gold, middle purple, right orange. I'll only three lowercase color words separated by commas. Should decide yellow vs orange. Left appears mustard golden yellow. User expects likely yellow, purple, orange. Should inspect colors: left RGB maybe (238,177,32) golden yellow. Could be yellow. Right (238,126,34) orange. Respond \"yellow, purple, orange\". Should have no extra.",
+      "usage": {
+        "prompt_tokens": 379,
+        "completion_tokens": 102,
+        "total_tokens": 481,
+        "prompt_tokens_details": {
+          "cached_tokens": 13,
+          "multimodal_tokens": {
+            "image": 330
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 95
+        }
+      },
+      "timings": {
+        "cache_n": 13,
+        "prompt_n": 366,
+        "prompt_ms": 294.359684,
+        "prompt_per_token_ms": 0.8042614316939891,
+        "prompt_per_second": 1243.37679340626,
+        "predicted_n": 102,
+        "predicted_ms": 830.494289,
+        "predicted_per_token_ms": 8.222715732673267,
+        "predicted_per_second": 121.6143221425572,
+        "draft_n": 73,
+        "draft_n_accepted": 48
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "bar_chart_tallest",
+      "prompt": "Look at the bar chart. Which category has the tallest bar, and what number is printed above it? Reply with only the category letter, comma, number.",
+      "image_bytes": 12657,
+      "http": 200,
+      "wall_s": 0.764,
+      "finish_reason": "stop",
+      "content": "B, 37",
+      "reasoning_chars": 101,
+      "reasoning_excerpt": "I'll respond with only category letter comma number. Chart A12 B37 C25 tallest B 37. Respond \"B, 37\".",
+      "usage": {
+        "prompt_tokens": 768,
+        "completion_tokens": 37,
+        "total_tokens": 805,
+        "prompt_tokens_details": {
+          "cached_tokens": 13,
+          "multimodal_tokens": {
+            "image": 700
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        }
+      },
+      "timings": {
+        "cache_n": 13,
+        "prompt_n": 755,
+        "prompt_ms": 365.250518,
+        "prompt_per_token_ms": 0.48377552052980133,
+        "prompt_per_second": 2067.074412745939,
+        "predicted_n": 37,
+        "predicted_ms": 348.113423,
+        "predicted_per_token_ms": 9.669817305555556,
+        "predicted_per_second": 103.4145701414105,
+        "draft_n": 38,
+        "draft_n_accepted": 16
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "invoice_fields",
+      "prompt": "Read the invoice. Reply with only the invoice number and total due, separated by a comma.",
+      "image_bytes": 37032,
+      "http": 200,
+      "wall_s": 0.865,
+      "finish_reason": "stop",
+      "content": "INV-58241, $1,279.40",
+      "reasoning_chars": 137,
+      "reasoning_excerpt": "I need respond image read invoice only number and total due separated by comma. Should have exact: INV-58241, $1,279.40. Ensure no extra.",
+      "usage": {
+        "prompt_tokens": 848,
+        "completion_tokens": 50,
+        "total_tokens": 898,
+        "prompt_tokens_details": {
+          "cached_tokens": 13,
+          "multimodal_tokens": {
+            "image": 792
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 36
+        }
+      },
+      "timings": {
+        "cache_n": 13,
+        "prompt_n": 835,
+        "prompt_ms": 372.595638,
+        "prompt_per_token_ms": 0.44622232095808384,
+        "prompt_per_second": 2241.035360698452,
+        "predicted_n": 50,
+        "predicted_ms": 376.794368,
+        "predicted_per_token_ms": 7.689680979591837,
+        "predicted_per_second": 130.04440660854038,
+        "draft_n": 48,
+        "draft_n_accepted": 30
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "multi_image_compare",
+      "prompt": "Compare the two images. Is the second shape the same as the first? Reply with only SAME or DIFFERENT.",
+      "image_bytes": [
+        2368,
+        1417
+      ],
+      "http": 200,
+      "wall_s": 0.6,
+      "finish_reason": "stop",
+      "content": "DIFFERENT",
+      "reasoning_chars": 167,
+      "reasoning_excerpt": "I'll respond only SAME or DIFFERENT. I'll compare the images: first red circle, second blue square. Different shape and color. Respond DIFFERENT. Ensure only the word.",
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 47,
+        "total_tokens": 567,
+        "prompt_tokens_details": {
+          "cached_tokens": 13,
+          "multimodal_tokens": {
+            "image": 450
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 41
+        }
+      },
+      "timings": {
+        "cache_n": 13,
+        "prompt_n": 507,
+        "prompt_ms": 205.985641,
+        "prompt_per_token_ms": 0.40628331558185404,
+        "prompt_per_second": 2461.3366132642227,
+        "predicted_n": 47,
+        "predicted_ms": 325.674506,
+        "predicted_per_token_ms": 7.079880565217391,
+        "predicted_per_second": 141.24532056555879,
+        "draft_n": 46,
+        "draft_n_accepted": 30
+      },
+      "error": null,
+      "pass": true
+    }
+  ],
+  "cache_reset_http": 200,
+  "finished": "2026-12-25T13:19:06+01:00",
+  "all_pass": true,
+  "passed_count": 7,
+  "total_count": 7
+}

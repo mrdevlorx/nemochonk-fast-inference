@@ -1,0 +1,251 @@
+{
+  "started": "2026-12-25T13:19:14+01:00",
+  "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+  "needle_target": 1000000,
+  "tests": [
+    {
+      "name": "math_17x19",
+      "http": 200,
+      "wall_s": 0.311,
+      "finish_reason": "stop",
+      "content": "323",
+      "reasoning_chars": 65,
+      "reasoning_excerpt": "I need respond 323 only number. 17*19=323 yes. I'll respond only.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 25,
+        "total_tokens": 54,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 22
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 29,
+        "prompt_ms": 60.330633,
+        "prompt_per_token_ms": 2.080366655172414,
+        "prompt_per_second": 480.6844973763163,
+        "predicted_n": 25,
+        "predicted_ms": 219.141717,
+        "predicted_per_token_ms": 9.130904875,
+        "predicted_per_second": 109.51817083736731,
+        "draft_n": 21,
+        "draft_n_accepted": 12
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "logic_syllogism",
+      "http": 200,
+      "wall_s": 0.414,
+      "finish_reason": "stop",
+      "content": "Yes",
+      "reasoning_chars": 121,
+      "reasoning_excerpt": "I need respond Yes/No only. Logic: all B are R, all R are L => all B are L. Respond Yes. Make sure no punctuation? \"Yes\".",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 39,
+        "total_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 36
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 51,
+        "prompt_ms": 69.125614,
+        "prompt_per_token_ms": 1.3554041960784313,
+        "prompt_per_second": 737.7872983522432,
+        "predicted_n": 39,
+        "predicted_ms": 307.690047,
+        "predicted_per_token_ms": 8.0971065,
+        "predicted_per_second": 123.50090739204184,
+        "draft_n": 45,
+        "draft_n_accepted": 24
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "python_add",
+      "http": 200,
+      "wall_s": 0.465,
+      "finish_reason": "stop",
+      "content": "def add(a, b):\n    return a + b",
+      "reasoning_chars": 154,
+      "reasoning_excerpt": "I need respond with code only Python function def add(a,b): return a+b. Should obey no extra. Likely:\ndef add(a, b):\n    return a + b\nMake sure only code.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 56,
+        "total_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 38,
+        "prompt_ms": 63.736369,
+        "prompt_per_token_ms": 1.6772728684210527,
+        "prompt_per_second": 596.2059118868224,
+        "predicted_n": 56,
+        "predicted_ms": 365.265682,
+        "predicted_per_token_ms": 6.641194218181819,
+        "predicted_per_second": 150.5753283441503,
+        "draft_n": 54,
+        "draft_n_accepted": 37
+      },
+      "error": null,
+      "code": "def add(a, b):\n    return a + b",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "tool_call_weather_paris",
+      "http": 200,
+      "wall_s": 0.461,
+      "finish_reason": "tool_calls",
+      "content": "",
+      "reasoning_chars": 142,
+      "reasoning_excerpt": "I need respond to user use lookup weather Paris. Should call the tool. I should call with Paris. Then respond based result. Should be concise.",
+      "tool_calls": [
+        {
+          "id": "call_3e4b23c663345a34573a648a7b939a03",
+          "type": "function",
+          "function": {
+            "name": "lookup_weather",
+            "arguments": "{\"city\": \"Paris\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 89,
+        "completion_tokens": 44,
+        "total_tokens": 133,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 89,
+        "prompt_ms": 77.234992,
+        "prompt_per_token_ms": 0.8678088988764046,
+        "prompt_per_second": 1152.3274321048675,
+        "predicted_n": 44,
+        "predicted_ms": 326.723226,
+        "predicted_per_token_ms": 7.598214558139535,
+        "predicted_per_second": 131.60986602158488,
+        "draft_n": 48,
+        "draft_n_accepted": 28
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "vision_three_shapes",
+      "http": 200,
+      "wall_s": 0.874,
+      "finish_reason": "stop",
+      "content": "From left to right: **red circle, blue square, and green triangle**.",
+      "reasoning_chars": 244,
+      "reasoning_excerpt": "I need respond image three shapes left right: red circle, blue square, green triangle. Should have concise include each color shape. Should verify square blue yes. Respond perhaps \"Red circle, blue square, green triangle.\" Should have no extra.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 328,
+        "completion_tokens": 68,
+        "total_tokens": 396,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 286
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 328,
+        "prompt_ms": 275.550484,
+        "prompt_per_token_ms": 0.8400929390243902,
+        "prompt_per_second": 1190.3444887434857,
+        "predicted_n": 68,
+        "predicted_ms": 562.023938,
+        "predicted_per_token_ms": 8.388416985074628,
+        "predicted_per_second": 119.21200409794643,
+        "draft_n": 66,
+        "draft_n_accepted": 35
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "needle_1000000",
+      "http": 200,
+      "wall_s": 205.568,
+      "finish_reason": "stop",
+      "content": "SILVER-OTTER-9137",
+      "reasoning_chars": 151,
+      "reasoning_excerpt": "I need to respond only code. Document note: \"NOTE: The verification code is SILVER-OTTER-9137.\" I'll output exactly SILVER-OTTER-9137. Ensure no extra.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 952244,
+        "completion_tokens": 54,
+        "total_tokens": 952298,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 44
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 952244,
+        "prompt_ms": 204374.729636,
+        "prompt_per_token_ms": 0.21462432909632406,
+        "prompt_per_second": 4659.304023036442,
+        "predicted_n": 54,
+        "predicted_ms": 574.282212,
+        "predicted_per_token_ms": 10.835513433962264,
+        "predicted_per_second": 92.28912003981765,
+        "draft_n": 42,
+        "draft_n_accepted": 30
+      },
+      "error": null,
+      "pass": true,
+      "unit_tokens": 21,
+      "filler_repeats": 47609,
+      "prompt_chars": 4094595
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body": "{\"status\":\"ok\"}"
+  },
+  "finished": "2026-12-25T13:22:42+01:00",
+  "all_pass": true
+}

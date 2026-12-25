@@ -19,6 +19,7 @@ These are the raw JSON files behind the tables in [`../docs/BENCHMARKING.md`](..
 | `final-dual-nvfp4-decode.json`, `prefill-dual-nvfp4-full.json` | earlier full-run pieces on 0036 (2-round decode, prefill with the 4,335 first 1k value) |
 | `tune-lmhead-nvfp4-final-c1x4.json` | Core 2310 best 4-run C1 series (mean 107.0, peak 110.0) |
 | `repeats/` | 1k and 8k prefill repetitions showing first-run effects |
+| `cleanroom-20261225/` | fresh source build/export/serve test from 25.12.: full benchmark, quality, vision and 1M-needle JSONs, logs and a README with the comparison |
 | `poster-1344x1038.png`, `poster-2688x2076.png` | final extended poster images (quality recheck + C1 ladder) |
 | `poster.html` | poster source (generated) |
 | `make_poster.py` | poster generator; reads `final-dual-nvfp4.json` + `baseline-balanced.json` with no hard-coded KPI numbers |

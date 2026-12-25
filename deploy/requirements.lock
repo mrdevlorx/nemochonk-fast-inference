@@ -1,3 +1,9 @@
+# Clean-room note (25.12.2026): a fresh `uv sync` from the pinned source
+# installed 90 of these 93 pins exactly and three newer versions
+# (Pygments 2.21.1, cuda-pathfinder 1.10.2, regex 2026.12.23). A full
+# `uv pip install -r` of this file is not resolvable with current PyPI metadata
+# (nvidia-cublas constraint). This file is a record, not an install recipe.
+#
 # Python package snapshot from the validated Hyperflare core/.venv
 # (luna, 2026-12-25; Python 3.12.16, PyTorch 2.14.1+cu132).
 #

@@ -1,0 +1,37 @@
+[ PENDING  ] Verify core.  0.0s
+[    OK    ] Verify core.  4 signatures · gb10-tp2-cluster (resident)  0.3s
+[ PENDING  ] Verify stored data.  0.0s
+[    OK    ] Verify stored data.  3.3 GiB  3.4s
+[ PENDING  ] Wait for tensor-parallel hosts.  0.0s
+[    OK    ] Wait for tensor-parallel hosts.  1 peer ranks  0.1s
+[ PENDING  ] Distribute rank cores over CX7.  0.0s
+[    OK    ] Distribute rank cores over CX7.  all rank cores verified  1.0s
+[ PENDING  ] Prepare model.  0.0s
+[    OK    ] Prepare model.  1 rank  0.0s
+[ PENDING  ] Initialize GPU.  0.0s
+[    OK    ] Initialize GPU.  GPU 0 · SM121  0.7s
+[ PENDING  ] Allocate model memory.  0.0s
+[    OK    ] Allocate model memory.  34.6 GiB GPU · 0.2 GiB host (overlapping)  1.3s
+[ PENDING  ] Load weights.  0.0s
+[ PENDING  ] Load weights.  29.4 / 30.3 GiB  10.0s
+[    OK    ] Load weights.  30.3 GiB  10.4s
+[ PENDING  ] Prepare kernels.  0.0s
+[    OK    ] Prepare kernels.  1162 kernels · stack 32 B (max 24 B, recorded 1024 B)  0.1s
+[ PENDING  ] Prepare execution.  0.0s
+[    OK    ] Prepare execution.  concurrency 16 · 60 graphs uploaded  0.4s
+[ PENDING  ] Plan cache.  0.0s
+[    OK    ] Plan cache.  per GPU: 36.03 GiB loaded · 72.19 GiB cache budget · reserve 8GiB · 187328 KV pages · 3762 shared snapshot slots · MemFree 59.63 GiB / MemAvailable 80.27 GiB / Cached 20.16 GiB  0.0s
+warning: integrated GPU KV cache is limited by memory while 20.63 GiB is held in reclaimable Linux page cache; CUDA allocations may observe MemFree rather than MemAvailable
+[ PENDING  ] Allocate cache.  0.0s
+[    OK    ] Allocate cache.  72.1 GiB · 23977984 KV tokens · 3762 shared snapshot slots · limited by memory  6.9s
+[ PENDING  ] Read model configuration.  0.0s
+[    OK    ] Read model configuration.  model  0.0s
+[ PENDING  ] Load tokenizer.  0.0s
+[ PENDING  ] Connect RoCE transport.  0.0s
+[    OK    ] Connect RoCE transport.  2 rails per peer (experimental hardware-hairpin ring): rank 1 direct rocep1s0f1,roceP2p1s0f1  0.1s
+[ PENDING  ] Join host prefix stores.  0.0s
+[    OK    ] Join host prefix stores.  none  0.0s
+[    OK    ] Load tokenizer.  262144 token vocabulary  1.0s
+[ PENDING  ] Start server.  0.0s
+[    OK    ] Start server.  http://100.64.0.7:8000 · 1048576 tokens/request  1.4s
+[    OK    ] Startup complete.  27.1s

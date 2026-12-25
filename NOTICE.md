@@ -2,7 +2,9 @@
 
 This repository contains a reproducible recipe for serving
 `elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark` with Hyperflare TP=2 on
-two NVIDIA DGX Spark nodes. It contains no model weights and no engine binaries.
+two NVIDIA DGX Spark nodes. It contains no model weights and no compiled engine
+binaries. It does include an Apache-2.0 source snapshot of the pinned core as
+`vendor/hyperflare-inference-434b732f.bundle` (see `vendor/README.md`).
 
 ## Third-party code and models
 
@@ -12,7 +14,9 @@ The patch files and documentation are based on or are intended to be applied to:
   AFFILIATES and Flare community contributors — Apache License 2.0.
   Upstream: https://github.com/NVIDIA/hyperflare-inference
   · used fork: https://github.com/abliter8-ai/hyperflare-inference
-  · pinned commit `434b732f30e3522d6c27b844be1b2cf6b7d83f1a`.
+  · pinned commit `434b732f30e3522d6c27b844be1b2cf6b7d83f1a` (source snapshot
+  included at `vendor/hyperflare-inference-434b732f.bundle`; the commit was no
+  longer reachable from GitHub on 2026-12-25).
 - **hyperflare-recipes** — Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES —
   Apache License 2.0. Upstream: https://github.com/local-inference-lab/hyperflare-recipes
   · used fork: https://github.com/abliter8-ai/hyperflare-recipes

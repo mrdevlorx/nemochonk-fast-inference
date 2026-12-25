@@ -1,6 +1,6 @@
 # Licenses and attribution
 
-This repository **does not contain model weights or inference-engine binaries**. It contains documentation, measured results, scripts, configuration and patches against a pinned third-party engine checkout. Each upstream component keeps its own license.
+This repository **does not contain model weights or compiled engine binaries**. It contains documentation, measured results, scripts, configuration, patches against a pinned third-party engine checkout and one Apache-2.0 source snapshot (a Git bundle of the pinned Hyperflare core commit, `vendor/hyperflare-inference-434b732f.bundle`). Each upstream component keeps its own license.
 
 ## This repository
 
@@ -32,7 +32,7 @@ The Hyperflare LICENSE/NOTICE also carries third-party notices for components su
 - No `.safetensors`, `.gguf` or other model weights.
 - No engine binaries, CUDA graph cores or compiled `.so` files.
 - No API tokens, signing keys, rendezvous token files or other credentials.
-- No full copy of the Hyperflare/euroKitty/FlashInfer repositories. The two patch files are diffs against pinned commits; obtain the upstream source yourself under its license.
+- No full copy of the euroKitty or FlashInfer repositories. The three patch files are diffs against pinned commits. Exception: the pinned Hyperflare core source is included as a Git bundle under `vendor/` (Apache-2.0, its `LICENSE` is inside the tree) because that exact lab-local commit is no longer fetchable from GitHub. Recipes and FlashInfer are obtained from their pinned public commits.
 
 ## Models and trademarks
 

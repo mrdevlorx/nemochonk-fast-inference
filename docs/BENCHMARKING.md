@@ -136,6 +136,17 @@ After the poster run the same live Core 0036 (uptime about 30,800 s) was checked
 
 **Limits:** the smoke tests are still smoke gates, not statistical quality measurements. There is no perplexity or logit comparison and no multi-depth 1M evaluation; the target head and decode copies use a lower precision than the original. The 1M needle covers one mid-context retrieval point only. A long-duration soak test is still missing.
 
+## Clean-room replication (2026-12-25 13:22–13:30 CET)
+
+A fresh source build and export on the same two hosts (fresh checkouts, fresh venv, empty kernel/core caches, all three patches, new signer/token) produced Core `gb10-tp2-202612251206`. Raw files: [`benchmark/cleanroom-20261225/final.json`](../benchmark/cleanroom-20261225/final.json).
+
+- Graphs 60 (same), kernels **1,162 in 980 modules** versus 1,164 in 974 for Core 0036; `weights_bytes` in the export plan identical at 29,278,677,219.
+- Decode wall means: **C1 120.7 · C2 197.8 · C4 280.7 · C8 394.7 · C16 563.3 tok/s**; changes versus the original fresh run −2.0 % to +1.6 %.
+- Prefill: **5,525 / 6,752 / 7,190 / 6,922 / 6,452 / 5,670 / 4,626 tok/s** at 964 / 7,804 / 31,204 / 124,824 / 249,664 / 499,324 / 952,385 prompt tokens (`cache_n=0`). This benchmark ran after the quality tests, so the 1k point compares with the 5,497 repeat median, not the cold-start 4,323. Excluding 1k, prefill changed by −3.2 % to +0.5 %.
+- Quality smoke 6/6, vision 7/7, 1M-target needle PASS at 952,244 prompt tokens. Fresh service startup was 27.1 s, loaded 36.03 GiB, with 187,328 KV pages and 3,762 snapshot slots (original: 36.39 GiB, 186,678 pages, 3,749 slots); those residual figures differ with free host memory and fresh tuning caches.
+
+This is functional and performance reproduction, not byte-identical: see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for the clean-room procedure, the two failed export attempts that exposed a missing core patch, and package-pin drift.
+
 ## Reproduce the poster
 
 The checked-in poster derives from `benchmark/final-dual-nvfp4.json` and `benchmark/baseline-balanced.json`:

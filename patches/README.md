@@ -1,15 +1,20 @@
 # Patches
 
-Two patches, both generated against exact upstream commits. Apply with `../scripts/apply-patches.sh`; the script uses `git apply` and is idempotent.
+Three patches, all generated against exact upstream commits. Apply with `../scripts/apply-patches.sh`; the script uses `git apply` and is idempotent.
 
 | File | Base commit | SHA-256 |
 | --- | --- | --- |
 | `0001-core-storage-high-window.patch` | hyperflare-inference `434b732f30e3522d6c27b844be1b2cf6b7d83f1a` | `6fcda231bfd24e84e1f5b1b8069ba8f6020e92b9ef7fde013e900ed1e26e4b11` |
 | `0002-recipes-mistral5-nvfp4-dual.patch` | hyperflare-recipes `9c9d48606eda60b89e3028c3be4ac2c8b91a5818` | `fe9c6409a56ac8d9e8de4fb57503bd9cf281e4cfabb26fc1033360935d905f68` |
+| `0003-core-publisher-checkpoint-fallback.patch` | hyperflare-inference `434b732f30e3522d6c27b844be1b2cf6b7d83f1a` | `1dce70f73cc75ac1d80e6e638ec4ba91a4c7646df078d90cccb76528363cea6e` |
 
 ## `0001-core-storage-high-window.patch`
 
 One hunk in `ignition/preparation/core_storage.py`: when `FLARE_DEVICE_WINDOW_HIGH=1`, set the device window to `(1 << 44, 1 << 40)`. Needed for the two-host export (rank 1 failed with an external allocation above 16 TiB / 44-bit VA limit). It affects export; remove the env var to restore old behaviour.
+
+## `0003-core-publisher-checkpoint-fallback.patch`
+
+One hunk in `ignition/cli/serve.py`: during **Export native cores**, the publisher-license lookup calls `inspect_indexed_checkpoint(assets)` and accepts only `FileNotFoundError`. The NVFP4-Spark checkpoint left an unindexed `mtp_linear.qscale_weight` in shard 1, so the generic inspector raises a `CheckpointError` (`ValueError`). Catch that `ValueError` in the publisher metadata path and fall back to the assets directory; the recipe loader still enforces its own exact one-name exemption. The lab checkout already carried this uncommitted change; the clean-room test showed it is required for this checkpoint, not just for EXL3. It does not relax other validation.
 
 ## `0002-recipes-mistral5-nvfp4-dual.patch`
 

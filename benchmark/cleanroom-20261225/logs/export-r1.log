@@ -1,0 +1,177 @@
+     2.7s rank 1: joined rank zero at 10.10.10.2:29630 as rank 1 of 2
+     5.5s rank 1: Inspect checkpoint started
+     5.9s rank 1: Inspect checkpoint complete in 0.41s
+     5.9s rank 1: Load model weights started
+     5.9s rank 1: Load weights started
+b12x routing checkpoint shards: 0/4 shards routed, 0.00 GB selected on rank 0, 0:00
+b12x routing checkpoint shards: 4/4 shards routed, 0.00 GB selected on rank 0, 0:00
+b12x reading and scattering weights: 4/4 shards routed, 0.00 GB selected on rank 0, 0:01
+b12x reading and scattering weights: 4/4 shards routed, 3.27 GB selected on rank 0, 0:11
+b12x reading and scattering weights: 4/4 shards routed, 6.15 GB selected on rank 0, 0:21
+b12x reading and scattering weights: 4/4 shards routed, 9.17 GB selected on rank 0, 0:31
+b12x reading and scattering weights: 4/4 shards routed, 12.37 GB selected on rank 0, 0:41
+b12x reading and scattering weights: 4/4 shards routed, 16.39 GB selected on rank 0, 0:51
+b12x reading and scattering weights: 4/4 shards routed, 20.48 GB selected on rank 0, 1:01
+b12x reading and scattering weights: 4/4 shards routed, 24.38 GB selected on rank 0, 1:11
+b12x weights loaded: 27.83 GB selected on rank 0 · 27.84 GB physical reads; 87.87 s total loading; ROUTE 1.00s · SETUP 0.00s · PLAN 0.00s · READ 86.86s · SYNC 0.00s
+    93.8s rank 1: Load weights complete in 87.87s
+   106.9s rank 1: Load weights started
+b12x routing checkpoint shards: 0/1 shards routed, 0.00 GB selected on rank 0, 0:00
+b12x routing checkpoint shards: 1/1 shards routed, 0.00 GB selected on rank 0, 0:00
+b12x reading and scattering weights: 1/1 shards routed, 0.00 GB selected on rank 0, 0:00
+b12x weights loaded: 1.70 GB selected on rank 0 · 1.83 GB physical reads; 6.76 s total loading; ROUTE 0.09s · SETUP 0.00s · PLAN 0.00s · READ 6.67s · SYNC 0.00s
+   113.6s rank 1: Load weights complete in 6.76s
+   113.6s rank 1: Load model weights complete in 107.71s
+   113.6s rank 1: Allocate model state and collectives started
+   114.5s rank 1: Allocate model state and collectives complete in 0.87s
+   114.5s rank 1: Construct graph catalog started
+   116.8s rank 1: Construct graph catalog complete in 2.29s
+   116.8s rank 1: Prepare and tune kernels started
+   315.4s rank 1: Prepare and tune kernels complete in 198.56s
+   316.2s rank 1: Compile model forwards started
+   317.8s rank 1: Compile model forwards: 0 compiler workers; per rank [0, 0]
+   317.8s rank 1: Compile model forwards complete in 1.65s
+   319.0s rank 1: Load and warm compiled forwards started
+   324.3s rank 1: Load and warm compiled forwards: streamed frozen artifacts to cache; loaded one forward at a time
+   324.3s rank 1: Load and warm compiled forwards complete in 5.31s
+   325.7s rank 1: Release serialized compiler state started
+   325.7s rank 1: Release serialized compiler state: 0 MiB; guards and kernel owners retained
+   325.7s rank 1: Release serialized compiler state complete in 0.00s
+   326.8s rank 1: Warm serving graphs started
+   332.4s rank 1: Warm serving graphs complete in 5.63s
+   332.4s rank 1: Prepare serving graphs started
+   332.6s rank 1: capturing vision12100: 55944 MiB free, 4363 MiB allocated, 5220 MiB reserved, 63380 MiB outside PyTorch
+   332.7s rank 1: captured vision12100 in 0.07s (compiled cache hit)
+   332.9s rank 1: capturing vision4096: 55681 MiB free, 4363 MiB allocated, 5482 MiB reserved, 63381 MiB outside PyTorch
+   332.9s rank 1: captured vision4096 in 0.06s (compiled cache hit)
+   333.0s rank 1: capturing resume16: 55681 MiB free, 4363 MiB allocated, 5482 MiB reserved, 63381 MiB outside PyTorch
+   333.0s rank 1: captured resume16 in 0.04s (compiled cache hit)
+   333.1s rank 1: capturing resume8: 55679 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63381 MiB outside PyTorch
+   333.1s rank 1: captured resume8 in 0.04s (compiled cache hit)
+   333.3s rank 1: capturing vision1024: 55664 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63396 MiB outside PyTorch
+   333.4s rank 1: captured vision1024 in 0.06s (compiled cache hit)
+   333.4s rank 1: capturing resume6: 55664 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63396 MiB outside PyTorch
+   333.4s rank 1: captured resume6 in 0.04s (compiled cache hit)
+   333.5s rank 1: capturing resume4: 55664 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63396 MiB outside PyTorch
+   333.5s rank 1: captured resume4 in 0.04s (compiled cache hit)
+   333.6s rank 1: capturing resume2: 55664 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63396 MiB outside PyTorch
+   333.6s rank 1: captured resume2 in 0.04s (compiled cache hit)
+   333.8s rank 1: capturing vision256: 55657 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63403 MiB outside PyTorch
+   333.9s rank 1: captured vision256 in 0.07s (compiled cache hit)
+   333.9s rank 1: capturing resume1: 55653 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63407 MiB outside PyTorch
+   334.0s rank 1: captured resume1 in 0.04s (compiled cache hit)
+   334.2s rank 1: capturing vision64: 55645 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63415 MiB outside PyTorch
+   334.2s rank 1: captured vision64 in 0.07s (compiled cache hit)
+   334.3s rank 1: capturing init16: 55649 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63411 MiB outside PyTorch
+   334.3s rank 1: captured init16 in 0.04s (compiled cache hit)
+   334.3s rank 1: capturing restore16: 55649 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63411 MiB outside PyTorch
+   334.3s rank 1: captured restore16 in 0.04s (compiled cache hit)
+   334.4s rank 1: capturing snapshot16: 55649 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63411 MiB outside PyTorch
+   334.4s rank 1: captured snapshot16 in 0.04s (compiled cache hit)
+   334.5s rank 1: capturing init8: 55649 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63411 MiB outside PyTorch
+   334.5s rank 1: captured init8 in 0.04s (compiled cache hit)
+   334.5s rank 1: capturing restore8: 55649 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63411 MiB outside PyTorch
+   334.6s rank 1: captured restore8 in 0.04s (compiled cache hit)
+   334.6s rank 1: capturing snapshot8: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   334.6s rank 1: captured snapshot8 in 0.04s (compiled cache hit)
+   334.7s rank 1: capturing init6: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   334.7s rank 1: captured init6 in 0.04s (compiled cache hit)
+   334.7s rank 1: capturing restore6: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   334.8s rank 1: captured restore6 in 0.04s (compiled cache hit)
+   334.8s rank 1: capturing snapshot6: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   334.8s rank 1: captured snapshot6 in 0.03s (compiled cache hit)
+   334.9s rank 1: capturing init4: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   334.9s rank 1: captured init4 in 0.04s (compiled cache hit)
+   334.9s rank 1: capturing restore4: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   335.0s rank 1: captured restore4 in 0.04s (compiled cache hit)
+   335.0s rank 1: capturing snapshot4: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   335.0s rank 1: captured snapshot4 in 0.03s (compiled cache hit)
+   335.1s rank 1: capturing init2: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   335.1s rank 1: captured init2 in 0.04s (compiled cache hit)
+   335.2s rank 1: capturing restore2: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   335.2s rank 1: captured restore2 in 0.04s (compiled cache hit)
+   335.2s rank 1: capturing snapshot2: 55665 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63395 MiB outside PyTorch
+   335.2s rank 1: captured snapshot2 in 0.03s (compiled cache hit)
+   335.3s rank 1: capturing init1: 55666 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63394 MiB outside PyTorch
+   335.3s rank 1: captured init1 in 0.04s (compiled cache hit)
+   335.4s rank 1: capturing restore1: 55689 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63371 MiB outside PyTorch
+   335.4s rank 1: captured restore1 in 0.04s (compiled cache hit)
+   335.4s rank 1: capturing snapshot1: 55689 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63371 MiB outside PyTorch
+   335.4s rank 1: captured snapshot1 in 0.03s (compiled cache hit)
+   335.5s rank 1: capturing prefill8192: 55689 MiB free, 4363 MiB allocated, 5484 MiB reserved, 63371 MiB outside PyTorch
+   335.7s rank 1: captured prefill8192 in 0.26s
+   335.7s rank 1: capturing prefill6144: 55634 MiB free, 4363 MiB allocated, 5488 MiB reserved, 63422 MiB outside PyTorch
+   335.9s rank 1: captured prefill6144 in 0.23s
+   336.0s rank 1: capturing prefill4096: 55582 MiB free, 4363 MiB allocated, 5488 MiB reserved, 63474 MiB outside PyTorch
+   336.2s rank 1: captured prefill4096 in 0.20s
+   336.2s rank 1: capturing prefill2048: 55544 MiB free, 4363 MiB allocated, 5488 MiB reserved, 63512 MiB outside PyTorch
+   336.3s rank 1: captured prefill2048 in 0.17s
+   336.4s rank 1: capturing prefill1024: 55519 MiB free, 4363 MiB allocated, 5488 MiB reserved, 63537 MiB outside PyTorch
+   336.5s rank 1: captured prefill1024 in 0.15s
+   336.5s rank 1: capturing prefill512: 55498 MiB free, 4363 MiB allocated, 5488 MiB reserved, 63558 MiB outside PyTorch
+   336.7s rank 1: captured prefill512 in 0.14s
+   336.7s rank 1: capturing prefill256: 55470 MiB free, 4363 MiB allocated, 5488 MiB reserved, 63586 MiB outside PyTorch
+   336.8s rank 1: captured prefill256 in 0.14s
+   336.9s rank 1: capturing speculative16x4: 55451 MiB free, 4363 MiB allocated, 5488 MiB reserved, 63605 MiB outside PyTorch
+   337.0s rank 1: captured speculative16x4 in 0.17s
+   337.0s rank 1: capturing speculative16x3: 55423 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63631 MiB outside PyTorch
+   337.2s rank 1: captured speculative16x3 in 0.16s
+   337.2s rank 1: capturing speculative8x4: 55396 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63659 MiB outside PyTorch
+   337.3s rank 1: captured speculative8x4 in 0.16s
+   337.4s rank 1: capturing speculative16x2: 55373 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63681 MiB outside PyTorch
+   337.5s rank 1: captured speculative16x2 in 0.16s
+   337.5s rank 1: capturing speculative6x4: 55347 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63707 MiB outside PyTorch
+   337.7s rank 1: captured speculative6x4 in 0.16s
+   337.7s rank 1: capturing speculative8x3: 55329 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63725 MiB outside PyTorch
+   337.8s rank 1: captured speculative8x3 in 0.16s
+   337.9s rank 1: capturing speculative6x3: 55311 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63743 MiB outside PyTorch
+   338.0s rank 1: captured speculative6x3 in 0.16s
+   338.0s rank 1: capturing speculative4x4: 55290 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63764 MiB outside PyTorch
+   338.2s rank 1: captured speculative4x4 in 0.16s
+   338.2s rank 1: capturing speculative8x2: 55264 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63790 MiB outside PyTorch
+   338.3s rank 1: captured speculative8x2 in 0.15s
+   338.4s rank 1: capturing speculative16x1: 55240 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63814 MiB outside PyTorch
+   338.5s rank 1: captured speculative16x1 in 0.15s
+   338.5s rank 1: capturing speculative4x3: 55218 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63836 MiB outside PyTorch
+   338.6s rank 1: captured speculative4x3 in 0.13s
+   338.7s rank 1: capturing speculative6x2: 55200 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63855 MiB outside PyTorch
+   338.8s rank 1: captured speculative6x2 in 0.13s
+   338.8s rank 1: capturing speculative2x4: 55177 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63877 MiB outside PyTorch
+   338.9s rank 1: captured speculative2x4 in 0.13s
+   339.0s rank 1: capturing speculative4x2: 55157 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63897 MiB outside PyTorch
+   339.1s rank 1: captured speculative4x2 in 0.12s
+   339.1s rank 1: capturing speculative8x1: 55138 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63916 MiB outside PyTorch
+   339.2s rank 1: captured speculative8x1 in 0.12s
+   339.2s rank 1: capturing speculative2x3: 55117 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63937 MiB outside PyTorch
+   339.3s rank 1: captured speculative2x3 in 0.13s
+   339.4s rank 1: capturing speculative6x1: 55100 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63954 MiB outside PyTorch
+   339.5s rank 1: captured speculative6x1 in 0.12s
+   339.5s rank 1: capturing speculative1x4: 55083 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63971 MiB outside PyTorch
+   339.6s rank 1: captured speculative1x4 in 0.13s
+   339.6s rank 1: capturing speculative2x2: 55075 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63979 MiB outside PyTorch
+   339.7s rank 1: captured speculative2x2 in 0.13s
+   339.8s rank 1: capturing speculative4x1: 55057 MiB free, 4363 MiB allocated, 5490 MiB reserved, 63997 MiB outside PyTorch
+   339.9s rank 1: captured speculative4x1 in 0.12s
+   339.9s rank 1: capturing speculative1x3: 55038 MiB free, 4363 MiB allocated, 5490 MiB reserved, 64016 MiB outside PyTorch
+   340.0s rank 1: captured speculative1x3 in 0.10s
+   340.0s rank 1: capturing speculative1x2: 55017 MiB free, 4363 MiB allocated, 5490 MiB reserved, 64037 MiB outside PyTorch
+   340.1s rank 1: captured speculative1x2 in 0.09s
+   340.1s rank 1: capturing speculative2x1: 54994 MiB free, 4363 MiB allocated, 5490 MiB reserved, 64060 MiB outside PyTorch
+   340.2s rank 1: captured speculative2x1 in 0.09s
+   340.2s rank 1: capturing speculative1x1: 54976 MiB free, 4363 MiB allocated, 5490 MiB reserved, 64078 MiB outside PyTorch
+   340.3s rank 1: captured speculative1x1 in 0.09s
+   340.3s rank 1: Prepare serving graphs complete in 7.86s
+   345.0s rank 1: received 27.51 GiB of checkpoint ranges via fabric-tcp (8 streams, 107.15s, 2.21 Gbit/s)
+   346.1s rank 1: exporting rank 1
+export: rank 1: kernel argument scan: 79177 occurrences and 7728 distinct addresses fall inside the recorded address envelope but resolve to no active recorded allocation (gap or inactive range), so each may be a stale pointer or a numeric constant
+export: rank 1:   graph "vision12100" node 20 kernel _ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8EEvNT_6ParamsE (module-4), argument 0, offset 0: 0xc0000002f44 (30 occurrences)
+export: rank 1:   graph "vision12100" node 25 kernel kernel_cutlass_kernel_b12xattention_sharedcontiguousforwardContiguousAttentionForwardKernel_object_at__tensor000o1288111012_tensor000o1288111012_tensor000o1288111012_tensorptrbf16gmemalig_0 (module-6), argument 6, offset 8: 0xe07500000002 (240 occurrences)
+export: rank 1:   graph "vision12100" node 445 kernel nvjet_sm121_tst_mma_128x160x64_2_64x40x64_tmaAB_alignCD4_bz_TNNN (module-9), argument 0, offset 48: 0xbd100000c00 (1 occurrence)
+export: rank 1:   graph "vision4096" node 32 kernel nvjet_sm121_tst_mma_128x208x64_2_32x104x64_tmaAB_alignCD4_bz_TNNN (module-31), argument 0, offset 48: 0x100000000800 (30 occurrences)
+export: rank 1:   graph "resume16" node 21 kernel _ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_14func_wrapper_tIfNS0_13MaxNanFunctorIfEEEEjfLi4ELi4EEEEEvT1_ (module-50), argument 0, offset 16: 0x120000000010 (3 occurrences)
+export: rank 1:   graph "resume16" node 39 kernel _ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_14func_wrapper_tIfZNS0_11sum_functorIfffEclERNS_14TensorIteratorEEUlffE_EEjfLi4ELi4EEEEEvT1_ (module-51), argument 0, offset 112: 0xb7ede0ca6490 (374 occurrences)
+export: rank 1:   graph "vision1024" node 443 kernel kernel_cutlass_kernel_b12xgemmbf16_gemv_prefillBf16PrefillKernel_object_at__tensor00o1110_tensor00o307220481110_tensorptrbf16gmemalign16oi641_CopyAtom_ThrID10_TVLayoutSrc1819201_TVLayoutD_0 (module-95), argument 1, offset 8: 0xc0000000100 (35 occurrences)
+export: rank 1:   graph "vision256" node 30 kernel kernel_cutlass_kernel_b12xgemmbf16_gemv_prefillBf16PrefillKernel_object_at__tensor00o1110_tensor00o614420481110_tensorptrbf16gmemalign16oi641_CopyAtom_ThrID10_TVLayoutSrc1819201_TVLayoutD_0 (module-165), argument 1, offset 8: 0x180000000100 (30 occurrences)
+export: rank 1:   graph "vision256" node 444 kernel kernel_cutlass_kernel_b12xgemmbf16_gemv_prefillBf16PrefillKernel_object_at__tensor00o1110_tensor00o307220481110_tensorptrbf16gmemalign16oi641_CopyAtom_ThrID10_TVLayoutSrc1409601_TVLayoutD_0 (module-161), argument 1, offset 8: 0xc0000000040 (35 occurrences)
+export: rank 1:   graph "vision64" node 30 kernel _ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8EEvNT_6ParamsE (module-166), argument 0, offset 0: 0x180000000040 (30 occurrences)
+export: rank 1:   … 7718 more distinct addresses (78369 occurrences) not shown

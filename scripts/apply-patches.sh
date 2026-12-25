@@ -17,6 +17,7 @@ HF_ROOT="${HYPERFLARE_ROOT:-$HOME/.local/share/eurokitty/engines/hyperflare}"
 CORE="$HF_ROOT/core"
 RECIPES="$HF_ROOT/recipes"
 CORE_PATCH="$HERE/patches/0001-core-storage-high-window.patch"
+CORE_PUBLISHER_PATCH="$HERE/patches/0003-core-publisher-checkpoint-fallback.patch"
 RECIPE_PATCH="$HERE/patches/0002-recipes-mistral5-nvfp4-dual.patch"
 
 EXPECTED_CORE="434b732f30e3522d6c27b844be1b2cf6b7d83f1a"
@@ -24,7 +25,7 @@ EXPECTED_RECIPES="9c9d48606eda60b89e3028c3be4ac2c8b91a5818"
 
 [ -d "$CORE/.git" ] || { echo "missing git checkout: $CORE" >&2; exit 1; }
 [ -d "$RECIPES/.git" ] || { echo "missing git checkout: $RECIPES" >&2; exit 1; }
-[ -f "$CORE_PATCH" ] && [ -f "$RECIPE_PATCH" ] || { echo "patch files missing" >&2; exit 1; }
+[ -f "$CORE_PATCH" ] && [ -f "$CORE_PUBLISHER_PATCH" ] && [ -f "$RECIPE_PATCH" ] || { echo "patch files missing" >&2; exit 1; }
 
 check_head() {
     local dir="$1" expected="$2" label="$3" actual
@@ -53,11 +54,13 @@ apply_once() {
 }
 
 apply_once "$CORE" "$CORE_PATCH" "core-storage-high-window"
+apply_once "$CORE" "$CORE_PUBLISHER_PATCH" "core-publisher-checkpoint-fallback"
 apply_once "$RECIPES" "$RECIPE_PATCH" "mistral5-nvfp4-dual"
 
 # Syntax check only; the deployment guide builds and links the real environment.
 python3 -m py_compile \
     "$CORE/ignition/preparation/core_storage.py" \
+    "$CORE/ignition/cli/serve.py" \
     "$RECIPES/hyperflare_recipes/recipes/mistral5/bootstrap.py" \
     "$RECIPES/hyperflare_recipes/recipes/mistral5/config.py" \
     "$RECIPES/hyperflare_recipes/recipes/mistral5/decoder.py" \

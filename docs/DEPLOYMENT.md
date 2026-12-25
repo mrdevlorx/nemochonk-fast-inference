@@ -22,10 +22,11 @@ This is the step-by-step path from two fresh DGX Spark hosts to the running API.
 | Hyperflare | `434b732f30e3522d6c27b844be1b2cf6b7d83f1a` (`v0.7.11-10-g434b732f`) |
 | hyperflare-recipes | `9c9d48606eda60b89e3028c3be4ac2c8b91a5818` |
 | flashinfer fork | `89f68c22b6bbf1ef986ac054f59608c49f16ede2` |
+| Build toolchain (clean-room test) | Rust/Cargo **1.100.1**, uv **0.14.0**, protoc **37.1**, ninja 1.13.2 |
 
-The lab originally installed the engine through [euroKitty](https://github.com/abliter8-ai/euroKitty) (`4df49ea34b946d228d809e1162017d1f1b5d66e4`) and then moved to the commit above. For reproduction, pin the three Git checkouts directly. Follow the upstream build documentation for build prerequisites; on the lab machines the build additionally needed protoc, OpenSSL and Python headers, ninja, uv, Rust, Python 3.12 headers and the liburing development/runtime libraries. FlashInfer's submodules were initialised with `git submodule update --init --recursive`.
+The lab originally installed the engine through [euroKitty](https://github.com/abliter8-ai/euroKitty) (`4df49ea34b946d228d809e1162017d1f1b5d66e4`) and then moved to the commit above; euroKitty itself is not needed for the clean-room rebuild. Build prerequisites beyond distro packages: Rust/Cargo 1.100.1, uv 0.14.0, protoc 37.1, protoc includes, ninja 1.13.2, Python 3.12 headers, OpenSSL headers and liburing development/runtime libraries. On the lab nodes (no sudo) they were installed under `~/.cargo`, `~/.local/bin`, `~/.local/share/protoc`, `~/.local/opt/libssl` and `~/.local/opt/liburing`; a clean-room build on 25.12. needed those two user-local library prefixes and protoc in the environment. FlashInfer's submodules are initialised with `git submodule update --init --recursive`. The exact Python distribution set after `setup_preparation.py` is recorded in [`deploy/requirements.lock`](../deploy/requirements.lock).
 
-The Python packages known to be in the validated `core/.venv` (97 distributions, including four editable packages from the pinned checkouts) are listed in [`deploy/requirements.lock`](../deploy/requirements.lock). It is a reference pin from the live lab venv, not a clean-room-tested installer. Also record the CUDA compiler (`cuda_13.0.r13.0`) and driver separately: they are system packages, not Python distributions.
+The Python packages known to be in the validated `core/.venv` (97 distributions, including four editable packages from the pinned checkouts) are listed in [`deploy/requirements.lock`](../deploy/requirements.lock). It is a reference pin from the live lab venv, not a clean-room-tested installer. Record the CUDA compiler (`cuda_13.0.r13.0`) and driver separately: they are system packages, not Python distributions. Note that PyTorch's wheel is `cu132` (CUDA 13.2) while the system `nvcc` reports `cuda_13.0.r13.0`.
 
 After using `euroKitty` on the lab nodes, `~/.local/share/eurokitty/engines/hyperflare/core/target/release/flare` is a symlink to `.../core/flare-cli/target/release/flare`. The deployed units call the former path. Create the symlink after a manual build if needed:
 
@@ -43,7 +44,11 @@ Run on **both** hosts:
 export HYPERFLARE_ROOT="$HOME/.local/share/eurokitty/engines/hyperflare"
 mkdir -p "$HYPERFLARE_ROOT" && cd "$HYPERFLARE_ROOT"
 
-git clone https://github.com/abliter8-ai/hyperflare-inference.git core
+# The exact core commit is no longer served by GitHub (checked 2026-12-25:
+# git fetch returns "not our ref", GitHub API returns 422). Use the bundled
+# Git snapshot from this repository. From the repo root, set REPO_ROOT first:
+#   export REPO_ROOT=/path/to/nemochonk-hyperflare
+git clone "$REPO_ROOT/vendor/hyperflare-inference-434b732f.bundle" core
 git -C core checkout --detach 434b732f30e3522d6c27b844be1b2cf6b7d83f1a
 
 git clone https://github.com/abliter8-ai/hyperflare-recipes.git recipes
@@ -54,9 +59,22 @@ git -C flashinfer checkout --detach 89f68c22b6bbf1ef986ac054f59608c49f16ede2
 git -C flashinfer submodule update --init --recursive
 ```
 
-Build and link the environment (the two commands with `setup_preparation.py` are the Hyperflare/ignition bootstrap; the last one installs the patched recipe package in editable mode):
+Build and link the environment (the two commands with `setup_preparation.py` are the Hyperflare/ignition bootstrap; the last one installs the patched recipe package in editable mode). The clean-room build used Rust/Cargo 1.100.1 and uv 0.14.0. Export these variables first (adjust the user-local paths if your prerequisites live elsewhere):
 
 ```bash
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/cuda/bin:$PATH"
+export CUDA_HOME=/usr/local/cuda
+export LD_LIBRARY_PATH="$HOME/.local/opt/liburing/usr/lib/aarch64-linux-gnu"
+export PKG_CONFIG_PATH="$HOME/.local/opt/liburing/usr/lib/aarch64-linux-gnu/pkgconfig:$HOME/.local/opt/libssl/usr/lib/aarch64-linux-gnu/pkgconfig"
+export LIBRARY_PATH="$HOME/.local/opt/liburing/usr/lib/aarch64-linux-gnu:$HOME/.local/opt/libssl/usr/lib/aarch64-linux-gnu"
+export OPENSSL_DIR="$HOME/.local/opt/libssl/usr"
+export OPENSSL_LIB_DIR="$HOME/.local/opt/libssl/usr/lib/aarch64-linux-gnu"
+export OPENSSL_INCLUDE_DIR="$HOME/.local/opt/libssl/usr/include"
+export PROTOC="$HOME/.local/share/protoc/bin/protoc"
+export PROTOC_INCLUDE="$HOME/.local/share/protoc/include"
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
 cargo build --release --manifest-path "$HYPERFLARE_ROOT/core/flare-cli/Cargo.toml"
 (cd "$HYPERFLARE_ROOT/core" \
   && python3 scripts/setup_preparation.py \
@@ -83,8 +101,9 @@ The script applies, or skips if already applied:
 | --- | --- | --- |
 | `patches/0001-core-storage-high-window.patch` | `core/ignition/preparation/core_storage.py` | adds the `FLARE_DEVICE_WINDOW_HIGH=1` device window used during this two-host export |
 | `patches/0002-recipes-mistral5-nvfp4-dual.patch` | the six Mistral-5 recipe files | NVFP4 dense loader/schema, BF16→MXFP8 repack, target `lm_head` NVFP4, dual decode/verify weights, strict MXFP8 type checks, accounting and the bootstrap host-allocator fix |
+| `patches/0003-core-publisher-checkpoint-fallback.patch` | `core/ignition/cli/serve.py` | publisher-license metadata lookup falls back to the assets directory when the generic inspector rejects the checkpoint's unindexed `mtp_linear.qscale_weight` |
 
-The recipe patch is the combined result of the earlier `nemochonk_recipes_nvfp4.patch`, `nemochonk_lm_head_nvfp4.patch` and `nemochonk_decode_dual_nvfp4.patch` files. The merged patch was tested with `patch -p1` and `git apply` against the pinned commits; both changed trees pass `python3 -m py_compile` on the touched files.
+The recipe patch is the combined result of the earlier `nemochonk_recipes_nvfp4.patch`, `nemochonk_lm_head_nvfp4.patch` and `nemochonk_decode_dual_nvfp4.patch` files. The merged patch was tested with `patch -p1` and `git apply` against the pinned commits; both changed trees pass `python3 -m py_compile` on the touched files. `0003` is required by the NemoChonk NVFP4-Spark checkpoint even though the same change was originally written for an EXL3 overlay; the clean-room test on 25.12. failed at export without it.
 
 ## 3. Download the checkpoint
 
@@ -201,7 +220,7 @@ The service selects a core through `~/.cache/flare/cores/refs/NemoChonk-Nano-95B
 
 ## 5. Approve the local signer (first use only)
 
-Ignition signs every exported core. Without `[publishing]` settings it creates a local development signer in `~/.config/flare/development-publisher.json` and a private key beside it. A first load requires either interactive namespace/license consent or both `--dangerously-approve-key <fingerprint>` and `--dangerously-accept-publisher local-development`.
+Ignition signs every exported core on rank 0. Without `[publishing]` settings it creates a local development signer in `~/.config/flare/development-publisher.json` and a private key beside it (when `--config` points elsewhere, the two files are created beside that config file; then pass the public JSON explicitly with `--publisher-keys` to `flare run`). **Both ranks verify the core.** Copy only the public `development-publisher.json` to the second node at `~/.config/flare/development-publisher.json`; never copy `development-signing-key.pem`. A first load on each node requires either interactive namespace/license consent or both `--dangerously-approve-key <fingerprint>` and `--dangerously-accept-publisher local-development` (the shipped units pass both flags on rank 0 and rank 1, or copy the approved `trust.toml`).
 
 Compute the fingerprint from the public key (SHA-256 of the raw public-key bytes):
 
@@ -213,7 +232,7 @@ print(hashlib.sha256(bytes(p["public_key"])).hexdigest())
 PY
 ```
 
-Put the 64-character hex value into `FLARE_DEV_FINGERPRINT` in the env file. The generated lab fingerprint is `2206cdcb...`; a new installation will have its own. See upstream `docs/cli-design.md` → “Signing and local development” for production signing.
+Put the 64-character hex value into `FLARE_DEV_FINGERPRINT` in the env file on both nodes. The generated lab fingerprint is `2206cdcb...`; a new installation will have its own. The clean-room test on 25.12. generated `502aa2fa…` because its isolated config directory sat outside `~/.config/flare`; both nodes then needed that public profile and approval. See upstream `docs/cli-design.md` → “Signing and local development” for production signing.
 
 ## 6. Install and start the units
 
@@ -274,6 +293,6 @@ The service exposes the usual OpenAI-style `/v1/chat/completions`, `/v1/models`,
 
 ## 9. What was not tested
 
-- A clean-room install on bare Spark hosts from these instructions was not repeated after publication; the patch application was tested on clean extracted copies of the pinned commits, and the live unit/config was the working lab state.
+- A clean-room **source rebuild, export and serve test** on the same two Spark hosts passed on 25.12. (fresh checkouts, fresh venv, empty kernel/core caches, three patches, new token/signer); see `../docs/REPRODUCIBILITY.md` and `../benchmark/cleanroom-20261225/`. A from-scratch OS install on blank Spark hosts was not repeated; the original lab had installed the system prerequisites manually. Three Python package pins in the fresh source build were newer than the live venv snapshot, and the clean-room core had 1,162 kernels / 980 modules versus 1,164 / 974; performance stayed inside the documented noise.
 - A 1M-target mid-context needle passed on 25.12. (952,244 prompt tokens); there is no multi-depth 1M sweep, no long-duration soak, and no full perplexity/logit comparison. See `../docs/REPRODUCIBILITY.md` for what is pinned and what varies.
 - The built-in vLLM `spark-recipe` path in the model card was not used or compared.

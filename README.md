@@ -14,22 +14,23 @@ Measured **2026-12-25** on two GB10 nodes (luna = rank 0, anna = rank 1), Ubuntu
 | Versus the 24.12. chunk4096 baseline | Peak +6.8% · 1M +4.6% · C1 +29.5% · C16 +7.0% |
 | Knowledge checks on the winning core | 6/6 quality smoke · 7/7 vision |
 | Recheck after 8.5 h uptime (same core) | 6/6 quality · 7/7 vision · **1M-target needle passed** (952,244 actual prompt tokens, mid-context) |
+| Clean-room source rebuild, 25.12. | **Passed**: fresh build/export/serve, 6/6 quality, 7/7 vision, 1M needle, full benchmark; 60 graphs, C1 mean 120.7 tok/s |
 
 ![NemoChonk NVFP4-Spark benchmark](benchmark/poster-1344x1038.png)
 
 Full-size poster: [`benchmark/poster-2688x2076.png`](benchmark/poster-2688x2076.png) · source: [`benchmark/poster.html`](benchmark/poster.html) · raw run: [`benchmark/final-dual-nvfp4.json`](benchmark/final-dual-nvfp4.json). The extended lower band shows the quality/long-context recheck and the C1 optimization ladder. The poster compares a fresh-service run against the chunk4096 baseline; the 10-run average is the steadier C1 number.
 
-**Reproducibility:** the setup, checkpoint revision, source commits and measurement procedure are pinned. Exact throughput values are **not** a guarantee: on the same core, ten C1 runs ranged from 104.0 to 128.2 tok/s (mean 118.3). See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for verified hashes, the pinned Python package snapshot (appendix `deploy/requirements.lock`) and remaining gaps.
+**Reproducibility:** the setup, checkpoint revision, source commits and measurement procedure are pinned. Exact throughput values are **not** a guarantee: on the same core, ten C1 runs ranged from 104.0 to 128.2 tok/s (mean 118.3). A full clean-room source build, export, serve, gate and benchmark test on the same two hosts passed on 25.12. (quality 6/6, vision 7/7, 1M needle PASS; decode and prefill within the documented variance). See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for verified hashes, the pinned Python package snapshot (appendix `deploy/requirements.lock`), the small residual differences and gaps.
 
 ## What this repository contains
 
 - **The complete serving recipe:** exact checkpoint revision, pinned engine commits, build notes, export flags, service units and API checks.
-- **The changes that make the NVFP4 repack work on Hyperflare:** two tested patch bundles (core export window + Mistral-5 recipe changes) covering the dense NVFP4 loader, NVFP4 target head, decode-only dual weights and memory accounting.
+- **The changes that make the NVFP4 repack work on Hyperflare:** three tested patch bundles (core export window, publisher metadata fallback + Mistral-5 recipe changes) covering the dense NVFP4 loader, NVFP4 target head, decode-only dual weights and memory accounting.
 - **The decisions:** what was chosen, what was rejected and which numbers drove each choice, including the rejected all-NVFP4 dense path that broke the prefill budget.
 - **The evidence:** fresh and historical benchmark JSONs, benchmark/quality/vision scripts, poster source and the measured-results notes.
 - **Limits:** no claim of a complete quality audit; the known open points are written down in [`docs/DECISIONS.md`](docs/DECISIONS.md) and [`docs/BENCHMARKING.md`](docs/BENCHMARKING.md).
 
-This repo does **not** redistribute model weights or upstream engine source. It contains patches against pinned upstream commits, configuration, scripts and measurements. The model files are under the Mistral 5 Ecosystem Open-Weight License; see [docs/LICENSES.md](docs/LICENSES.md).
+This repo does **not** redistribute model weights or compiled engine binaries. It contains configuration, scripts, measurements, three patches and a **source snapshot** of the pinned core commit (`vendor/hyperflare-inference-434b732f.bundle`, Apache-2.0) because that lab-local commit is no longer served by GitHub; recipes and FlashInfer are cloned from their pinned upstream commits. The model files are under the Mistral 5 Ecosystem Open-Weight License; see [docs/LICENSES.md](docs/LICENSES.md).
 
 ## The setup at a glance
 
@@ -60,7 +61,8 @@ The checkpoint keeps the 512 routed experts as native **MXFP4**, embeddings and 
    ```bash
    export HYPERFLARE_ROOT="$HOME/.local/share/eurokitty/engines/hyperflare"
    mkdir -p "$HYPERFLARE_ROOT" && cd "$HYPERFLARE_ROOT"
-   git clone https://github.com/abliter8-ai/hyperflare-inference.git core
+   # exact core pin is no longer served by GitHub; use the bundled source snapshot
+   git clone "$(git rev-parse --show-toplevel)/vendor/hyperflare-inference-434b732f.bundle" core
    git -C core checkout --detach 434b732f30e3522d6c27b844be1b2cf6b7d83f1a
    git clone https://github.com/abliter8-ai/hyperflare-recipes.git recipes
    git -C recipes checkout --detach 9c9d48606eda60b89e3028c3be4ac2c8b91a5818
@@ -80,6 +82,7 @@ The checkpoint keeps the 512 routed experts as native **MXFP4**, embeddings and 
    export MODEL_DIR="$HOME/models/hf/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark"
    hf download elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark \
      --revision 1be4fe548bc73e47a4a1d3182aa0f3bba3c5b465 --local-dir "$MODEL_DIR"
+   cp deploy/checkpoint-config.json "$MODEL_DIR/config.json"   # required 56-byte architecture shim
    ```
 
 4. **Export the TP2 core** on the two hosts with the patched recipe. The full command, environment variables and pitfalls are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). In short: run `ignition export` on rank 0, `ignition join` on rank 1 with the same checkout state, and export with `FLARE_DEVICE_WINDOW_HIGH=1` on both hosts.

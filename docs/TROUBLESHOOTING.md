@@ -18,6 +18,10 @@ Apply the full `patches/0002-recipes-mistral5-nvfp4-dual.patch` to the pinned re
 
 The NVFP4-Spark checkpoint left this one tensor as an orphan in shard 1 without indexing it, while `mtp_linear` itself is BF16. The recipe patch allows exactly this named orphan and keeps rejecting other unindexed tensors. If another missing tensor appears, do not add a generic ignore; inspect the checkpoint inventory first.
 
+### `index/shard mismatch for mtp_linear.qscale_weight` after graph capture
+
+This is the same unindexed orphan, but reported by the generic publisher metadata check during **Export native cores**, after capture. Apply `patches/0003-core-publisher-checkpoint-fallback.patch` (included by `scripts/apply-patches.sh`). It makes only the publisher-license lookup fall back to the assets directory on this `ValueError`; the recipe loader continues to exempt exactly that one tensor. Without that patch, attempt 2 of the 25.12. clean-room test failed at this point.
+
 ### Export seems to hang or takes much longer than usual
 
 Export compiles and tunes a new core; it is not a cheap load. Ensure the units are stopped and the host has free memory. Do not add `--reuse-weights` while weight layout or quantisation changed; the dense-NVFP4, target-head and dual-weight exports need a full export. A failed/incomplete previous export may still hold disk or a device window; read the export log and stop the transient unit.

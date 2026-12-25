@@ -54,7 +54,7 @@ print(hashlib.sha256(bytes(p["public_key"])).hexdigest())
 PY
 ```
 
-The fingerprint differs per installation. The rank-0 unit passes it with `--dangerously-approve-key ${FLARE_DEV_FINGERPRINT}` and `--dangerously-accept-publisher local-development`. The rank-1 unit does not need those flags (it obtains the core through rank 0). If you prefer interactive trust approval, omit those two flags and approve once in a foreground `flare run`; otherwise the unit cannot start unattended.
+The fingerprint differs per installation. Both units pass it with `--dangerously-approve-key ${FLARE_DEV_FINGERPRINT}` and `--dangerously-accept-publisher local-development`; **rank 1 verifies the core too**, so both nodes need the public `~/.config/flare/development-publisher.json` (copy only the public JSON from the export node, never `development-signing-key.pem`) and their own trust approval. The clean-room test on 25.12. showed rank 1 failing with `core signer is not a configured publisher` and then `cannot read publisher profile …` until the public profile and trust entry were present on the second node. If you prefer interactive trust approval, omit those two flags and approve once in a foreground `flare run` on each node; otherwise the unit cannot start unattended.
 
 ## GPU clock unit
 

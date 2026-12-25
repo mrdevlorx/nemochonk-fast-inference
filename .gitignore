@@ -1,0 +1,20 @@
+# Secrets and local-only files
+*.token
+rendezvous.token
+.env
+.env.*
+*.pem
+!deploy/flare.env.example
+
+# Python / editor / OS noise
+__pycache__/
+*.py[cod]
+.DS_Store
+.idea/
+.vscode/
+
+# Logs and local model/weight data must not enter the repo
+*.log
+models/
+*.safetensors
+*.gguf

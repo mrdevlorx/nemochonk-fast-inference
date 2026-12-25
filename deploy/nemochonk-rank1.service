@@ -1,0 +1,31 @@
+# User unit for the non-serving rank (rank 1 / anna in the lab).
+# Install on the second node; FLARE_SERVE_RENDEZVOUS must point at rank 0's
+# tailnet/LAN address and the serving rendezvous port.
+[Unit]
+Description=NemoChonk Nano 95B-A7B NVFP4-Spark Hyperflare TP=2 rank 1
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/eurokitty
+Environment=HOME=%h
+Environment=LD_LIBRARY_PATH=%h/.local/opt/liburing/usr/lib/aarch64-linux-gnu
+Environment=CUDA_DEVICE_ORDER=PCI_BUS_ID
+EnvironmentFile=%h/.config/nemochonk/flare.env
+ExecStart=%h/.local/share/eurokitty/engines/hyperflare/core/target/release/flare run \
+  --rank 1 --rendezvous ${FLARE_SERVE_RENDEZVOUS} \
+  --tensor-parallel 2 --roce-ring \
+  --rendezvous-token-file %h/.config/flare/rendezvous.token \
+  --max-concurrency 16 --mtp-draft-tokens 3 --memory-limit -8G
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=524288
+TimeoutStartSec=900
+TimeoutStopSec=60
+StandardOutput=append:%h/nemochonk-rank1-serve.log
+StandardError=append:%h/nemochonk-rank1-serve.log
+
+[Install]
+WantedBy=default.target

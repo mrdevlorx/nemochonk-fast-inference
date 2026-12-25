@@ -1,0 +1,18 @@
+diff --git a/ignition/preparation/core_storage.py b/ignition/preparation/core_storage.py
+index 6da715f7..65f4555d 100644
+--- a/ignition/preparation/core_storage.py
++++ b/ignition/preparation/core_storage.py
+@@ -86,6 +86,13 @@ class CoreStorage:
+         previous_device = torch.cuda.current_device() if torch.cuda.is_initialized() else None
+         properties = torch.cuda.get_device_properties(device)
+         self.integrated = properties.is_integrated
++        if device_window is None and os.environ.get("FLARE_DEVICE_WINDOW_HIGH") == "1":
++            # Local workaround for GB10 two-host export: Linux ASLR can place
++            # retained external allocations above 16 TiB, which the portable
++            # 44-bit WDDM ceiling rejects. An explicit window above 16 TiB
++            # uses the documented Linux exemption while keeping device and
++            # host ranges disjoint.
++            device_window = (1 << 44, 1 << 40)
+         if device_window is None and self.integrated and (properties.major, properties.minor) == (8, 7):
+             # Jetson Orin (GA10B) exposes ~96.5 GiB VMM on 8 GiB Nano and 128 GiB on 64 GiB AGX.
+             # Place EXTERNAL_FLOOR at 0x9_0000_0000 (36 GiB, above cuRAND offset-matrix words in

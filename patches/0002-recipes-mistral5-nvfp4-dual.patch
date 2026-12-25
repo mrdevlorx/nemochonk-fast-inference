@@ -1,0 +1,544 @@
+diff --git a/hyperflare_recipes/recipes/mistral5/bootstrap.py b/hyperflare_recipes/recipes/mistral5/bootstrap.py
+index 152b0cec..91ec6338 100644
+--- a/hyperflare_recipes/recipes/mistral5/bootstrap.py
++++ b/hyperflare_recipes/recipes/mistral5/bootstrap.py
+@@ -2267,6 +2267,11 @@ def prepare_rank(
+                 host_allocator=host_weight_allocator,
+                 progress=progress,
+             )
++            decode_weights = (
++                _nvfp4_decode_weights(weights)
++                if model_cfg.dense_nvfp4_enabled and config.mtp
++                else weights
++            )
+             if config.language_model_only:
+                 vision_weights = None
+             else:
+@@ -2303,6 +2308,8 @@ def prepare_rank(
+             vision_weights=vision_weights,
+             tiered=tiered,
+             cleanup=cleanup,
++            host_mapped_weights=use_host_mapped_weights,
++            decode_weights=decode_weights,
+         )
+     except BaseException:
+         cleanup.close()
+@@ -2342,6 +2349,53 @@ class _RankCleanup:
+             self.tiered.close()
+ 
+ 
++def _nvfp4_decode_weights(weights: Mistral5Weights) -> Mistral5Weights:
++    """Copy block-level MXFP8 projections to NVFP4 for decode/verify only.
++
++    The prefill decoders keep the original MXFP8 weights and scratch sizing.
++    """
++    import dataclasses
++    from b12x.gemm.blockscaled import MXFP8LinearWeight
++    from hyperflare_recipes.components.vocabulary import nvfp4_draft_projection
++    from .mlp import UngatedMLPWeights
++    from .weights import GDPWeights, LatentMoEWeights, SparseMQAWeights
++
++    converted = {}
++
++    def conv(weight):
++        if not isinstance(weight, MXFP8LinearWeight):
++            return weight
++        key = id(weight)
++        if key not in converted:
++            converted[key] = nvfp4_draft_projection(weight, rows_per_chunk=1024)
++        return converted[key]
++
++    def conv_mlp(mlp):
++        if not isinstance(mlp, UngatedMLPWeights):
++            return mlp
++        return dataclasses.replace(mlp, w1=conv(mlp.w1), w2=conv(mlp.w2))
++
++    blocks = []
++    for block in weights.blocks:
++        mixer = block.mixer
++        if isinstance(mixer, GDPWeights):
++            mixer = dataclasses.replace(mixer, wqkv_gate=conv(mixer.wqkv_gate), wo=conv(mixer.wo))
++        elif isinstance(mixer, SparseMQAWeights):
++            indexer = mixer.indexer
++            if indexer is not None:
++                indexer = dataclasses.replace(indexer, wq_b=conv(indexer.wq_b))
++            mixer = dataclasses.replace(
++                mixer, qkv_proj=conv(mixer.qkv_proj), wo=conv(mixer.wo), indexer=indexer
++            )
++        ffn = block.ffn
++        if isinstance(ffn, UngatedMLPWeights):
++            ffn = conv_mlp(ffn)
++        elif isinstance(ffn, LatentMoEWeights):
++            ffn = dataclasses.replace(ffn, shared_experts=conv_mlp(ffn.shared_experts))
++        blocks.append(dataclasses.replace(block, mixer=mixer, ffn=ffn))
++    return dataclasses.replace(weights, blocks=tuple(blocks))
++
++
+ def _prepare_rank_body(
+     snapshot: Path,
+     config: PreparationConfig,
+@@ -2359,7 +2413,11 @@ def _prepare_rank_body(
+     vision_weights,
+     tiered: TieredMoeAttachment,
+     cleanup: _RankCleanup,
++    host_mapped_weights: bool = False,
++    decode_weights: Mistral5Weights | None = None,
+ ) -> PreparedModel:
++    if decode_weights is None:
++        decode_weights = weights
+     with phase(progress, "Allocate model state and collectives"):
+         layout = continuation_layout(
+             model_cfg,
+@@ -2482,7 +2540,7 @@ def _prepare_rank_body(
+             shard.world_size,
+             steering_sidecar_sha256=None if weights.steering is None else weights.steering.sha256.hex(),
+             tiered_identity=tiered.identity_fields(),
+-            host_mapped_weights=(host_weight_allocator is not None),
++            host_mapped_weights=host_mapped_weights,
+         )
+         session = RecordedPreparationSession(
+             compile_workers=config.compile_workers,
+@@ -2557,7 +2615,7 @@ def _prepare_rank_body(
+         spec_ctx: _SpeculativeContext | None = None
+         if config.mtp:
+             spec_ctx = _SpeculativeContext(
+-                weights,
++                decode_weights,
+                 pool,
+                 requests,
+                 inputs,
+@@ -2794,7 +2852,7 @@ def _prepare_rank_body(
+                         steering=has_steering,
+                     )
+                     decoder = PreparedMistral5Decoder(
+-                        weights,
++                        decode_weights,
+                         pool,
+                         meta,
+                         mode="decode",
+diff --git a/hyperflare_recipes/recipes/mistral5/config.py b/hyperflare_recipes/recipes/mistral5/config.py
+index bb74b57f..fbf777c4 100644
+--- a/hyperflare_recipes/recipes/mistral5/config.py
++++ b/hyperflare_recipes/recipes/mistral5/config.py
+@@ -318,6 +318,9 @@ class QuantizationConfig:
+     quantize_attn_projections: bool
+     quantize_indexer_q_projection: bool
+     pack_mxfp4_routed_experts: bool
++    dense_nvfp4: bool = False
++    dense_nvfp4_group_size: int = 16
++    dense_nvfp4_exclude_prefixes: tuple[str, ...] = ()
+ 
+     @classmethod
+     def from_dict(
+@@ -339,6 +342,15 @@ class QuantizationConfig:
+             quantize_attn_projections=_require_bool(raw, "quantize_attn_projections", default=True),
+             quantize_indexer_q_projection=_require_bool(raw, "quantize_indexer_q_projection", default=True),
+             pack_mxfp4_routed_experts=bool((converted or {}).get("PackMxfp4RoutedExperts", False)),
++            dense_nvfp4=_require_bool(raw, "dense_nvfp4", default=False),
++            dense_nvfp4_group_size=(
++                16
++                if "dense_nvfp4_group_size" not in raw
++                else _require_nonneg_int(raw, "dense_nvfp4_group_size")
++            ),
++            dense_nvfp4_exclude_prefixes=tuple(
++                str(prefix) for prefix in raw.get("dense_nvfp4_exclude_prefixes", ())
++            ),
+         )
+         if (
+             cfg.qscheme_weight != "BLOCK"
+@@ -348,6 +360,10 @@ class QuantizationConfig:
+             or cfg.block_size_in != 32
+         ):
+             raise ValueError(f"Unsupported Mistral 5 linear quantization configuration: {cfg!r}")
++        if cfg.dense_nvfp4_group_size != 16:
++            raise ValueError(
++                f"Unsupported Mistral 5 dense_nvfp4_group_size={cfg.dense_nvfp4_group_size}; expected 16"
++            )
+         return cfg
+ 
+ 
+@@ -757,10 +773,56 @@ class Mistral5Config:
+         out_dim: int,
+         in_dim: int,
+     ) -> None:
++        if self.uses_dense_nvfp4(prefix):
++            self._add_nvfp4_linear_spec(specs, prefix, out_dim, in_dim)
++            return
++        if prefix == "mtp_linear" and self.dense_nvfp4_enabled:
++            # The NVFP4 Spark repack keeps the MTP input projection in BF16
++            # without its original qscale_weight in the indexed inventory.
++            specs[f"{prefix}.weight"] = ("BF16", (out_dim, in_dim))
++            return
+         specs[f"{prefix}.weight"] = ("BF16", (out_dim, in_dim))
+         if self.quantization is not None:
+             specs[f"{prefix}.qscale_weight"] = ("F32", (out_dim, in_dim // self.quantization.block_size_in))
+ 
++    def _add_nvfp4_linear_spec(
++        self,
++        specs: dict[str, tuple[str, tuple[int, ...]]],
++        prefix: str,
++        out_dim: int,
++        in_dim: int,
++    ) -> None:
++        """Expected tensors for a dense NVFP4 group-16 E2M1/E4M3 projection."""
++        specs[f"{prefix}.weight"] = ("U8", (out_dim, in_dim // 2))
++        specs[f"{prefix}.weight_scale"] = ("F8_E4M3", (out_dim, in_dim // 16))
++        specs[f"{prefix}.weight_global_scale"] = ("F32", (1,))
++
++    @property
++    def dense_nvfp4_enabled(self) -> bool:
++        return bool(self.quantization is not None and self.quantization.dense_nvfp4)
++
++    def uses_dense_nvfp4(self, prefix: str) -> bool:
++        """Return whether ``prefix`` is stored as dense NVFP4 in this checkpoint.
++
++        The optimized Spark repack keeps the vision tower, MTP drafter (including
++        ``mtp_linear``), and embeddings in their original precision.
++        """
++        if not self.dense_nvfp4_enabled:
++            return False
++        assert self.quantization is not None
++        excluded = (
++            "vision_encoder.",
++            "vision_language_adapter.",
++            "patch_merger.",
++            "pre_mm_projector_norm.",
++            "mm_embeddings.",
++            "mtp_layers.",
++            "mtp_linear",
++            "tok_embeddings.",
++            *self.quantization.dense_nvfp4_exclude_prefixes,
++        )
++        return not prefix.startswith(excluded)
++
+     def _add_sparse_mqa_spec(
+         self,
+         specs: dict[str, tuple[str, tuple[int, ...]]],
+@@ -818,10 +880,20 @@ class Mistral5Config:
+         specs[f"{prefix}.gate.weight"] = ("BF16", (moe.num_experts, self.dim))
+         if moe.use_load_balancing_bias:
+             specs[f"{prefix}.router_biases"] = ("F32", (moe.num_experts,))
+-        specs[f"{prefix}.routed_expert_down_proj.weight"] = ("BF16", (moe.expert_latent_dim, self.dim))
++        if self.uses_dense_nvfp4(f"{prefix}.routed_expert_down_proj"):
++            self._add_nvfp4_linear_spec(
++                specs, f"{prefix}.routed_expert_down_proj", moe.expert_latent_dim, self.dim
++            )
++        else:
++            specs[f"{prefix}.routed_expert_down_proj.weight"] = ("BF16", (moe.expert_latent_dim, self.dim))
+         if moe.expert_latent_rms_norm:
+             specs[f"{prefix}.routed_expert_norm.weight"] = ("BF16", (moe.expert_latent_dim,))
+-        specs[f"{prefix}.routed_expert_up_proj.weight"] = ("BF16", (self.dim, moe.expert_latent_dim))
++        if self.uses_dense_nvfp4(f"{prefix}.routed_expert_up_proj"):
++            self._add_nvfp4_linear_spec(
++                specs, f"{prefix}.routed_expert_up_proj", self.dim, moe.expert_latent_dim
++            )
++        else:
++            specs[f"{prefix}.routed_expert_up_proj.weight"] = ("BF16", (self.dim, moe.expert_latent_dim))
+         self._add_mxfp8_linear_spec(
+             specs, f"{prefix}.shared_experts.w1", moe.shared_intermediate_dim, self.dim
+         )
+@@ -848,9 +920,12 @@ class Mistral5Config:
+         specs: dict[str, tuple[str, tuple[int, ...]]] = {
+             "tok_embeddings.weight": ("BF16", (self.vocab_size, self.dim)),
+             "norm.weight": ("BF16", (self.dim,)),
+-            "output.weight": ("BF16", (self.vocab_size, self.dim)),
+             "wide_residual_readout.read_logit": ("BF16", (n_res,)),
+         }
++        if self.uses_dense_nvfp4("output"):
++            self._add_nvfp4_linear_spec(specs, "output", self.vocab_size, self.dim)
++        else:
++            specs["output.weight"] = ("BF16", (self.vocab_size, self.dim))
+         gdp = self.gdp
+         for block in self.blocks:
+             mp = block.mixer_prefix
+@@ -860,13 +935,20 @@ class Mistral5Config:
+             specs[f"{mp}.attention_connection.writer.discount.retention_logit"] = ("BF16", (n_res,))
+ 
+             if block.is_gdp:
+-                specs[f"{mp}.attention.wq.weight"] = ("BF16", (gdp.q_dim, self.dim))
+-                specs[f"{mp}.attention.wk.weight"] = ("BF16", (gdp.k_dim, self.dim))
+-                specs[f"{mp}.attention.wv.weight"] = ("BF16", (gdp.v_dim, self.dim))
+-                specs[f"{mp}.attention.wo_gate.weight"] = ("BF16", (gdp.output_dim, self.dim))
++                if self.uses_dense_nvfp4(f"{mp}.attention.wq"):
++                    self._add_nvfp4_linear_spec(specs, f"{mp}.attention.wq", gdp.q_dim, self.dim)
++                    self._add_nvfp4_linear_spec(specs, f"{mp}.attention.wk", gdp.k_dim, self.dim)
++                    self._add_nvfp4_linear_spec(specs, f"{mp}.attention.wv", gdp.v_dim, self.dim)
++                    self._add_nvfp4_linear_spec(specs, f"{mp}.attention.wo_gate", gdp.output_dim, self.dim)
++                    self._add_nvfp4_linear_spec(specs, f"{mp}.attention.wo", self.dim, gdp.output_dim)
++                else:
++                    specs[f"{mp}.attention.wq.weight"] = ("BF16", (gdp.q_dim, self.dim))
++                    specs[f"{mp}.attention.wk.weight"] = ("BF16", (gdp.k_dim, self.dim))
++                    specs[f"{mp}.attention.wv.weight"] = ("BF16", (gdp.v_dim, self.dim))
++                    specs[f"{mp}.attention.wo_gate.weight"] = ("BF16", (gdp.output_dim, self.dim))
++                    specs[f"{mp}.attention.wo.weight"] = ("BF16", (self.dim, gdp.output_dim))
+                 specs[f"{mp}.attention.w_decay.weight"] = ("BF16", (gdp.decay_dim, self.dim))
+                 specs[f"{mp}.attention.w_beta.weight"] = ("BF16", (gdp.beta_dim, self.dim))
+-                specs[f"{mp}.attention.wo.weight"] = ("BF16", (self.dim, gdp.output_dim))
+                 specs[f"{mp}.attention.q_conv1d.weight"] = ("BF16", (gdp.q_dim, gdp.conv_kernel_size))
+                 specs[f"{mp}.attention.k_conv1d.weight"] = ("BF16", (gdp.k_dim, gdp.conv_kernel_size))
+                 specs[f"{mp}.attention.v_conv1d.weight"] = ("BF16", (gdp.v_dim, gdp.conv_kernel_size))
+diff --git a/hyperflare_recipes/recipes/mistral5/decoder.py b/hyperflare_recipes/recipes/mistral5/decoder.py
+index 5a572513..40df02e4 100644
+--- a/hyperflare_recipes/recipes/mistral5/decoder.py
++++ b/hyperflare_recipes/recipes/mistral5/decoder.py
+@@ -622,7 +622,9 @@ def decoder_needs_tiered_prefill_acc(
+ 
+ 
+ def _is_mxfp8_weight(weight) -> bool:
+-    return not isinstance(weight, torch.Tensor)
++    from b12x.gemm.blockscaled import MXFP8LinearWeight
++
++    return isinstance(weight, MXFP8LinearWeight)
+ 
+ 
+ def _steer_residual_update(
+diff --git a/hyperflare_recipes/recipes/mistral5/gdp.py b/hyperflare_recipes/recipes/mistral5/gdp.py
+index 43a3b070..47a2134f 100644
+--- a/hyperflare_recipes/recipes/mistral5/gdp.py
++++ b/hyperflare_recipes/recipes/mistral5/gdp.py
+@@ -733,7 +733,9 @@ class PreparedGDP:
+             )
+ 
+         self.o_norm_weight = weights.o_norm.view(self.local_heads, self.v_head_dim)
+-        wo_is_quantized = not isinstance(weights.wo, torch.Tensor)
++        from b12x.gemm.blockscaled import MXFP8LinearWeight
++
++        wo_is_quantized = isinstance(weights.wo, MXFP8LinearWeight)
+         use_gated_mx = (
+             wo_is_quantized
+             and scratch.gated_mx is not None
+diff --git a/hyperflare_recipes/recipes/mistral5/recipe.py b/hyperflare_recipes/recipes/mistral5/recipe.py
+index 94704a65..e128adc4 100644
+--- a/hyperflare_recipes/recipes/mistral5/recipe.py
++++ b/hyperflare_recipes/recipes/mistral5/recipe.py
+@@ -726,6 +726,25 @@ def _inspect_exl3_replacement(metadata: Path, replacement: Checkpoint) -> Checkp
+ 
+     from .exl3 import estimate_mistral5_exl3_bytes, is_exl3_quantization
+ 
++    params_path = metadata / "params.json"
++    if params_path.is_file():
++        params = json.loads(params_path.read_text(encoding="utf-8"))
++        quantization = params.get("quantization") or {}
++        if (
++            isinstance(quantization, dict)
++            and quantization.get("dense_nvfp4") is True
++            and params.get("dim") == _NANO_HIDDEN_SIZE
++        ):
++            # The NVFP4 Spark repack has smaller stored bytes, but the loader
++            # decodes backbone projections back to the same BF16 / MXFP8 runtime
++            # layout as the qualified Nano checkpoint. Keep its resident-weight
++            # accounting instead of scaling it down with stored size.
++            return replace(
++                replacement,
++                device_bytes=_NANO_DEVICE_BYTES,
++                draft_bytes=_NANO_DRAFT_BYTES,
++            )
++
+     config_path = metadata / "config.json"
+     if not config_path.is_file():
+         return None
+diff --git a/hyperflare_recipes/recipes/mistral5/weights.py b/hyperflare_recipes/recipes/mistral5/weights.py
+index e3c57c51..796d74fe 100644
+--- a/hyperflare_recipes/recipes/mistral5/weights.py
++++ b/hyperflare_recipes/recipes/mistral5/weights.py
+@@ -57,6 +57,11 @@ _VISION_PREFIXES = (
+     "model.multi_modal_projector.",
+ )
+ 
++_NVFP4_E2M1_TABLE = (
++    0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0,
++    -0.0, -0.5, -1.0, -1.5, -2.0, -3.0, -4.0, -6.0,
++)
++
+ 
+ @dataclass(frozen=True)
+ class Mistral5Checkpoint(IndexedCheckpoint):
+@@ -100,6 +105,17 @@ def inspect_mistral5_checkpoint(snapshot: str | Path) -> Mistral5Checkpoint:
+                     active_entries = {
+                         name: entry for name, entry in entries.items() if weight_map.get(name) == shard
+                     }
++                elif config.dense_nvfp4_enabled:
++                    # The NVFP4 Spark repack left the original
++                    # ``mtp_linear.qscale_weight`` bytes in shard 1 but omitted
++                    # that tensor from the index (its draft linear is plain
++                    # BF16). Ignore only that known orphan; keep rejecting any
++                    # other unindexed tensor.
++                    active_entries = {
++                        name: entry
++                        for name, entry in entries.items()
++                        if name in weight_map or name != "mtp_linear.qscale_weight"
++                    }
+                 else:
+                     active_entries = entries
+                 for name in active_entries:
+@@ -590,6 +606,15 @@ class Mistral5Weights:
+                     draft_head_quantization=draft_head_quantization,
+                     draft_vocab_size=draft_vocab_size,
+                 )
++            if manifest.config.dense_nvfp4_enabled:
++                # The NVFP4-Spark checkpoint stores the 262k vocabulary head in
++                # group-16 NVFP4. After the NVFP4 draft head has been derived
++                # from the BF16 shard, quantize the target head to NVFP4 as
++                # well: the verification projection then streams half the
++                # MXFP8 bytes (~805 MB/rank of BF16 before the first repack).
++                from hyperflare_recipes.components.vocabulary import nvfp4_draft_head
++
++                lm_head = nvfp4_draft_head(lm_head.contiguous(), rows_per_chunk=1024)
+         steering = (
+             SteeringSidecarV2.load(
+                 steering_sidecar,
+@@ -724,6 +749,114 @@ class Mistral5WeightLoader(DirectWeightLoader):
+     def _has_qscale(self, prefix: str) -> bool:
+         return f"{prefix}.qscale_weight" in self._sources
+ 
++    def _has_dense_nvfp4(self, prefix: str) -> bool:
++        return (
++            f"{prefix}.weight_global_scale" in self._sources
++            and f"{prefix}.weight_scale" in self._sources
++        )
++
++    def _load_dense_nvfp4_as_bf16_group(
++        self,
++        prefixes: Sequence[str],
++        *,
++        row_ranges: Sequence[tuple[int, int] | None],
++        column_range: tuple[int, int] | None,
++        temporary: bool,
++    ) -> torch.Tensor:
++        """Decode dense NVFP4 group-16 weights into a BF16 projection group.
++
++        The Spark checkpoint stores dense weights as uint8 E2M1 pairs with low
++        nibble first, one E4M3 scale per 16 input values, and a per-prefix FP32
++        reciprocal global scale. The decode is ``value * block_scale / global``.
++        Chunking keeps raw and FP32 temporaries bounded for the 262k-row head.
++        """
++        self._require_open()
++        parts: list[tuple[str, int, int, int, int, float]] = []
++        logical_k: int | None = None
++        for prefix, row_range in zip(prefixes, row_ranges, strict=True):
++            weight = self._sources[f"{prefix}.weight"]
++            scale = self._sources[f"{prefix}.weight_scale"]
++            global_scale = self._sources[f"{prefix}.weight_global_scale"]
++            if weight.ndim != 2 or weight.dtype != torch.uint8:
++                raise ValueError(
++                    f"{prefix}.weight: expected packed 2D uint8 NVFP4 weight, "
++                    f"got {weight.dtype} {tuple(weight.shape)}"
++                )
++            n, packed_k = (int(d) for d in weight.shape)
++            k = packed_k * 2
++            if (
++                k % 16
++                or scale.ndim != 2
++                or scale.dtype != torch.float8_e4m3fn
++                or tuple(scale.shape) != (n, k // 16)
++            ):
++                raise ValueError(
++                    f"{prefix}.weight_scale: expected (F8_E4M3) {(n, k // 16)}, "
++                    f"got {scale.dtype} {tuple(scale.shape)}"
++                )
++            if global_scale.dtype != torch.float32 or global_scale.numel() != 1:
++                raise ValueError(
++                    f"{prefix}.weight_global_scale: expected FP32 scalar, "
++                    f"got {global_scale.dtype} {tuple(global_scale.shape)}"
++                )
++            gs = float(global_scale.reshape(()).item())
++            if not (gs > 0.0 and torch.isfinite(torch.tensor(gs)).item()):
++                raise ValueError(f"{prefix}.weight_global_scale must be finite and positive, got {gs!r}")
++            r0, r1 = _aligned_range(row_range, n, 1)
++            c0, c1 = _aligned_range(column_range, k, 16)
++            local_k = c1 - c0
++            if local_k <= 0:
++                raise ValueError(f"{prefix}: empty NVFP4 column range")
++            if logical_k is None:
++                logical_k = local_k
++            elif local_k != logical_k:
++                raise ValueError("Fused NVFP4 linear group projections must share input width")
++            parts.append((prefix, n, r0, r1, c0, gs))
++        assert logical_k is not None
++        total_rows = sum(r1 - r0 for _, _, r0, r1, _, _ in parts)
++        alloc = torch.empty if temporary else persistent_empty
++        out = alloc((total_rows, logical_k), dtype=torch.bfloat16, device=self.device)
++        lut = torch.tensor(_NVFP4_E2M1_TABLE, dtype=torch.float32, device=self.device)
++        chunk_rows = 1024
++        offset = 0
++        for prefix, n, r0, r1, c0, gs in parts:
++            weight = self._sources[f"{prefix}.weight"]
++            scale = self._sources[f"{prefix}.weight_scale"]
++            c1 = c0 + logical_k
++            rows = r1 - r0
++            with torch.no_grad():
++                for rel in range(0, rows, chunk_rows):
++                    count = min(chunk_rows, rows - rel)
++                    start = r0 + rel
++                    stop = start + count
++                    raw = torch.empty(
++                        (count, logical_k // 2), dtype=torch.uint8, device=self.device
++                    )
++                    block_scales = torch.empty(
++                        (count, logical_k // 16), dtype=torch.float8_e4m3fn, device=self.device
++                    )
++                    self._copy(raw, weight[start:stop, c0 // 2 : c1 // 2], numeric=False)
++                    self._copy(
++                        block_scales,
++                        scale[start:stop, c0 // 16 : c1 // 16],
++                        numeric=False,
++                    )
++                    self._session.flush()
++                    low = lut[(raw & 0x0F).long()]
++                    high = lut[(raw >> 4).long()]
++                    unpacked = torch.stack((low, high), dim=-1).flatten(-2)
++                    decoded = (
++                        unpacked
++                        * block_scales.float().repeat_interleave(16, dim=-1)
++                        / gs
++                    ).to(torch.bfloat16)
++                    out[offset : offset + count].copy_(decoded)
++                    offset += count
++                    del raw, block_scales, low, high, unpacked, decoded
++        if not temporary:
++            record_numeric_tensor(out)
++        return out
++
+     def load_bf16_linear(
+         self,
+         prefix: str,
+@@ -747,6 +880,13 @@ class Mistral5WeightLoader(DirectWeightLoader):
+         ranges = (None,) * len(prefixes) if row_ranges is None else tuple(row_ranges)
+         if not prefixes or len(prefixes) != len(ranges):
+             raise ValueError("BF16 linear group requires matching prefixes and row_ranges")
++        nvfp4 = [self._has_dense_nvfp4(prefix) for prefix in prefixes]
++        if any(nvfp4):
++            if not all(nvfp4):
++                raise ValueError(f"Mixed dense NVFP4 presence in BF16 linear group: {prefixes}")
++            return self._load_dense_nvfp4_as_bf16_group(
++                prefixes, row_ranges=ranges, column_range=column_range, temporary=temporary
++            )
+         slices = []
+         for prefix, row_range in zip(prefixes, ranges, strict=True):
+             source = self._sources[f"{prefix}.weight"]
+@@ -793,6 +933,25 @@ class Mistral5WeightLoader(DirectWeightLoader):
+         ranges = (None,) * len(prefixes) if row_ranges is None else tuple(row_ranges)
+         if not prefixes or len(prefixes) != len(ranges):
+             raise ValueError("MXFP8 linear group requires matching prefixes and row_ranges")
++        nvfp4 = [self._has_dense_nvfp4(prefix) for prefix in prefixes]
++        if any(nvfp4):
++            if not all(nvfp4):
++                raise ValueError(f"Mixed dense NVFP4 presence in MXFP8 linear group: {prefixes}")
++            # The NVFP4 Spark repack replaces the original BF16 (or BF16 + qscale)
++            # dense projections. Decode to BF16, then use Hyperflare's qualified
++            # MXFP8 packing so the rest of the Mistral 5 core stays unchanged.
++            bf16_stage = self._load_dense_nvfp4_as_bf16_group(
++                prefixes, row_ranges=ranges, column_range=column_range, temporary=True
++            )
++            rows, cols = (int(d) for d in bf16_stage.shape)
++            allocate = None if temporary else persistent_empty
++            rows_per_chunk = 1024 if rows % 64 == 0 and cols % 128 == 0 else None
++            return quantize_bf16_linear_as_mxfp8(
++                bf16_stage,
++                allocate=allocate,
++                retain_scale_rows=True,
++                rows_per_chunk=rows_per_chunk,
++            )
+         has_scales = [self._has_qscale(p) for p in prefixes]
+         if not any(has_scales):
+             return self.load_bf16_linear_group(prefixes, row_ranges=ranges, column_range=column_range, temporary=temporary)

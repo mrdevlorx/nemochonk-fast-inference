@@ -1,0 +1,295 @@
+{
+  "started": "2026-12-25T01:46:02+01:00",
+  "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+  "base": "http://100.64.0.7:8000",
+  "tests": [
+    {
+      "name": "color_shapes_order",
+      "prompt": "Name the three colored shapes from left to right. Include each color and shape.",
+      "image_bytes": 2285,
+      "http": 200,
+      "wall_s": 0.808,
+      "finish_reason": "stop",
+      "content": "From left to right: a **red circle**, a **blue square**, and a **green triangle**.",
+      "reasoning_chars": 198,
+      "reasoning_excerpt": "I need respond to image three shapes left-right: red circle, blue square, green triangle. Should have concise exactly. Ensure square appears blue yes. Respond in sentence/list. Should have no extra.",
+      "usage": {
+        "prompt_tokens": 328,
+        "completion_tokens": 64,
+        "total_tokens": 392,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 286
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 41
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 328,
+        "prompt_ms": 276.882003,
+        "prompt_per_token_ms": 0.8441524481707317,
+        "prompt_per_second": 1184.6201502666825,
+        "predicted_n": 64,
+        "predicted_ms": 487.328023,
+        "predicted_per_token_ms": 7.735365444444444,
+        "predicted_per_second": 129.27637448831874,
+        "draft_n": 56,
+        "draft_n_accepted": 39
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "ocr_code",
+      "prompt": "Read the code text in the image. Reply with only the code.",
+      "image_bytes": 12923,
+      "http": 200,
+      "wall_s": 0.852,
+      "finish_reason": "stop",
+      "content": "NEMO-7429",
+      "reasoning_chars": 204,
+      "reasoning_excerpt": "I need respond with code image. I'll read: NEMO-7429? Image shows NEMO-7429. Should inspect digits: after 7, looks 4, then 2, then 9. Yes NEMO-7429. Only code. Ensure exact capitalization hyphen. Respond.",
+      "usage": {
+        "prompt_tokens": 403,
+        "completion_tokens": 72,
+        "total_tokens": 475,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 363
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 65
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 403,
+        "prompt_ms": 287.707977,
+        "prompt_per_token_ms": 0.7139155756823822,
+        "prompt_per_second": 1400.7258477925343,
+        "predicted_n": 72,
+        "predicted_ms": 514.863129,
+        "predicted_per_token_ms": 7.2515933661971825,
+        "predicted_per_second": 137.90072739895112,
+        "draft_n": 75,
+        "draft_n_accepted": 47
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "count_red_blue",
+      "prompt": "How many red circles and how many blue squares are in the image? Reply with only: red=N, blue=M.",
+      "image_bytes": 3994,
+      "http": 200,
+      "wall_s": 0.976,
+      "finish_reason": "stop",
+      "content": "red=5, blue=3",
+      "reasoning_chars": 188,
+      "reasoning_excerpt": "I need respond count. I should inspect image. Red circles top row 3 (left, middle, right), bottom row 2 =5. Blue squares right 3. I will output exactly red=5, blue=3. Ensure no trick. Yes.",
+      "usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 64,
+        "total_tokens": 751,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 630
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 55
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 687,
+        "prompt_ms": 349.008502,
+        "prompt_per_token_ms": 0.5080181979621543,
+        "prompt_per_second": 1968.4334222895234,
+        "predicted_n": 64,
+        "predicted_ms": 575.331505,
+        "predicted_per_token_ms": 9.132246111111112,
+        "predicted_per_second": 109.50208610599206,
+        "draft_n": 79,
+        "draft_n_accepted": 35
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "color_sequence",
+      "prompt": "What are the colors of the three circles from left to right? Reply with only three lowercase color words separated by commas.",
+      "image_bytes": 2704,
+      "http": 200,
+      "wall_s": 1.066,
+      "finish_reason": "stop",
+      "content": "yellow, purple, orange",
+      "reasoning_chars": 360,
+      "reasoning_excerpt": "I need respond image three circles left to right colors lowercase words separated commas only. Should inspect: left yellow/gold, middle purple, right orange. I'll output \"yellow, purple, orange\". Ensure only three lowercase color words separated by commas. Could left be yellow? It appears golden yellow (#e6ad00 perhaps). User expects yellow. Respond concise.",
+      "usage": {
+        "prompt_tokens": 379,
+        "completion_tokens": 81,
+        "total_tokens": 460,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 330
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 74
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 379,
+        "prompt_ms": 281.645315,
+        "prompt_per_token_ms": 0.7431274802110818,
+        "prompt_per_second": 1345.6641378891745,
+        "predicted_n": 81,
+        "predicted_ms": 744.490527,
+        "predicted_per_token_ms": 9.306131587500001,
+        "predicted_per_second": 107.4560348301114,
+        "draft_n": 60,
+        "draft_n_accepted": 33
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "bar_chart_tallest",
+      "prompt": "Look at the bar chart. Which category has the tallest bar, and what number is printed above it? Reply with only the category letter, comma, number.",
+      "image_bytes": 12657,
+      "http": 200,
+      "wall_s": 0.708,
+      "finish_reason": "stop",
+      "content": "B, 37",
+      "reasoning_chars": 105,
+      "reasoning_excerpt": "I'll respond with only category letter comma number. Chart B 37 tallest. Format \"B, 37\". Ensure no extra.",
+      "usage": {
+        "prompt_tokens": 768,
+        "completion_tokens": 35,
+        "total_tokens": 803,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 700
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 29
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 768,
+        "prompt_ms": 360.24582,
+        "prompt_per_token_ms": 0.46907007812499996,
+        "prompt_per_second": 2131.8776162343815,
+        "predicted_n": 35,
+        "predicted_ms": 296.176214,
+        "predicted_per_token_ms": 8.71106511764706,
+        "predicted_per_second": 114.79652447714791,
+        "draft_n": 34,
+        "draft_n_accepted": 19
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "invoice_fields",
+      "prompt": "Read the invoice. Reply with only the invoice number and total due, separated by a comma.",
+      "image_bytes": 37032,
+      "http": 200,
+      "wall_s": 0.992,
+      "finish_reason": "stop",
+      "content": "INV-58241, $1,279.40",
+      "reasoning_chars": 182,
+      "reasoning_excerpt": "I'll respond with only invoice number and total due separated comma. Read image: Invoice number: INV-58241. Total due: $1,279.40. I'll output \"INV-58241, $1,279.40\". Ensure no extra.",
+      "usage": {
+        "prompt_tokens": 848,
+        "completion_tokens": 70,
+        "total_tokens": 918,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 792
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 848,
+        "prompt_ms": 373.591675,
+        "prompt_per_token_ms": 0.44055622051886795,
+        "prompt_per_second": 2269.8578601892027,
+        "predicted_n": 70,
+        "predicted_ms": 542.705305,
+        "predicted_per_token_ms": 7.865294275362318,
+        "predicted_per_second": 127.14082461382979,
+        "draft_n": 43,
+        "draft_n_accepted": 35
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "multi_image_compare",
+      "prompt": "Compare the two images. Is the second shape the same as the first? Reply with only SAME or DIFFERENT.",
+      "image_bytes": [
+        2368,
+        1417
+      ],
+      "http": 200,
+      "wall_s": 0.693,
+      "finish_reason": "stop",
+      "content": "DIFFERENT",
+      "reasoning_chars": 148,
+      "reasoning_excerpt": "I'll respond only SAME or DIFFERENT. Should compare images: first red circle, second blue square. Different. I'll output DIFFERENT. Ensure no extra.",
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 43,
+        "total_tokens": 563,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 450
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 520,
+        "prompt_ms": 295.22453,
+        "prompt_per_token_ms": 0.5677394807692308,
+        "prompt_per_second": 1761.3712519078274,
+        "predicted_n": 43,
+        "predicted_ms": 313.424659,
+        "predicted_per_token_ms": 7.462491880952381,
+        "predicted_per_second": 134.0034958768193,
+        "draft_n": 45,
+        "draft_n_accepted": 27
+      },
+      "error": null,
+      "pass": true
+    }
+  ],
+  "cache_reset_http": 200,
+  "finished": "2026-12-25T01:46:08+01:00",
+  "all_pass": true,
+  "passed_count": 7,
+  "total_count": 7
+}

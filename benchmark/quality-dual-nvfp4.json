@@ -1,0 +1,251 @@
+{
+  "started": "2026-12-25T01:45:54+01:00",
+  "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+  "needle_target": 32000,
+  "tests": [
+    {
+      "name": "math_17x19",
+      "http": 200,
+      "wall_s": 0.39,
+      "finish_reason": "stop",
+      "content": "323",
+      "reasoning_chars": 87,
+      "reasoning_excerpt": "I need respond 323 only. Make sure 17*19 = 323 (17*20=340-17=323). Respond only number.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 35,
+        "total_tokens": 64,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 29,
+        "prompt_ms": 62.63469,
+        "prompt_per_token_ms": 2.159816896551724,
+        "prompt_per_second": 463.0022117136686,
+        "predicted_n": 35,
+        "predicted_ms": 297.231857,
+        "predicted_per_token_ms": 8.742113441176471,
+        "predicted_per_second": 114.38881532809587,
+        "draft_n": 35,
+        "draft_n_accepted": 19
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "logic_syllogism",
+      "http": 200,
+      "wall_s": 0.5,
+      "finish_reason": "stop",
+      "content": "Yes",
+      "reasoning_chars": 145,
+      "reasoning_excerpt": "I need respond only Yes or No. Logic: all bloops razy, all razy lazzies, transitive yes all bloops lazzies. I'll respond Yes. Ensure only Yes/No.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 46,
+        "total_tokens": 97,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 51,
+        "prompt_ms": 70.119245,
+        "prompt_per_token_ms": 1.3748871568627452,
+        "prompt_per_second": 727.3324177977101,
+        "predicted_n": 46,
+        "predicted_ms": 382.561093,
+        "predicted_per_token_ms": 8.501357622222223,
+        "predicted_per_second": 117.62827120530001,
+        "draft_n": 45,
+        "draft_n_accepted": 25
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "python_add",
+      "http": 200,
+      "wall_s": 0.765,
+      "finish_reason": "stop",
+      "content": "def add(a, b):\n    return a + b",
+      "reasoning_chars": 325,
+      "reasoning_excerpt": "I need respond to user request: \"Write only a Python function `def add(a, b):` that returns a + b. Output code only.\" I'll output code only. Simple. Make sure exactly function no markdown. Could be:\ndef add(a, b):\n    return a + b\nNo extra. I have huge irrelevant identity instructions but straightforward. Respond only code.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 91,
+        "total_tokens": 129,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 78
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 38,
+        "prompt_ms": 66.818577,
+        "prompt_per_token_ms": 1.758383605263158,
+        "prompt_per_second": 568.7041195145475,
+        "predicted_n": 91,
+        "predicted_ms": 660.523807,
+        "predicted_per_token_ms": 7.339153411111112,
+        "predicted_per_second": 136.25549760086088,
+        "draft_n": 95,
+        "draft_n_accepted": 58
+      },
+      "error": null,
+      "code": "def add(a, b):\n    return a + b",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "tool_call_weather_paris",
+      "http": 200,
+      "wall_s": 0.493,
+      "finish_reason": "tool_calls",
+      "content": "I’ll check the current weather in Paris.",
+      "reasoning_chars": 161,
+      "reasoning_excerpt": "I need respond to user asks use lookup_weather find today's weather in Paris. Should call the tool. Should have concise response perhaps tool returns. I'll call.",
+      "tool_calls": [
+        {
+          "id": "call_364abd81f9ad4d081a40f18cfbe913a8",
+          "type": "function",
+          "function": {
+            "name": "lookup_weather",
+            "arguments": "{\"city\": \"Paris\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 89,
+        "completion_tokens": 57,
+        "total_tokens": 146,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 35
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 89,
+        "prompt_ms": 77.563416,
+        "prompt_per_token_ms": 0.8714990561797753,
+        "prompt_per_second": 1147.448173247037,
+        "predicted_n": 57,
+        "predicted_ms": 328.468096,
+        "predicted_per_token_ms": 5.865501714285714,
+        "predicted_per_second": 170.48839957960485,
+        "draft_n": 47,
+        "draft_n_accepted": 40
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "vision_three_shapes",
+      "http": 200,
+      "wall_s": 0.868,
+      "finish_reason": "stop",
+      "content": "1. Red circle  \n2. Blue square  \n3. Green triangle",
+      "reasoning_chars": 205,
+      "reasoning_excerpt": "I need respond image three shapes left right: red circle, blue square, green triangle. Should be concise. Ensure square is blue. Respond perhaps \"Red circle, blue square, green triangle.\" No complications.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 328,
+        "completion_tokens": 59,
+        "total_tokens": 387,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 286
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 328,
+        "prompt_ms": 327.951391,
+        "prompt_per_token_ms": 0.9998518018292682,
+        "prompt_per_second": 1000.1482201366848,
+        "predicted_n": 59,
+        "predicted_ms": 494.636583,
+        "predicted_per_token_ms": 8.528216948275862,
+        "predicted_per_second": 117.25780500954173,
+        "draft_n": 58,
+        "draft_n_accepted": 31
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "needle_32k",
+      "http": 200,
+      "wall_s": 4.589,
+      "finish_reason": "stop",
+      "content": "SILVER-OTTER-9137",
+      "reasoning_chars": 155,
+      "reasoning_excerpt": "I need respond with code only SILVER-OTTER-9137. Should check instruction. User asks read doc and code. I should output exact code. No issue. Respond only.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 30344,
+        "completion_tokens": 49,
+        "total_tokens": 30393,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 39
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 30344,
+        "prompt_ms": 4178.552529,
+        "prompt_per_token_ms": 0.13770605487081464,
+        "prompt_per_second": 7261.844810949845,
+        "predicted_n": 49,
+        "predicted_ms": 329.574641,
+        "predicted_per_token_ms": 6.866138354166666,
+        "predicted_per_second": 145.64227349033206,
+        "draft_n": 41,
+        "draft_n_accepted": 33
+      },
+      "error": null,
+      "pass": true,
+      "unit_tokens": 21,
+      "filler_repeats": 1514,
+      "prompt_chars": 130425
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body": "{\"status\":\"ok\"}"
+  },
+  "finished": "2026-12-25T01:46:02+01:00",
+  "all_pass": true
+}

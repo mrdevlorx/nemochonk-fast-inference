@@ -1,0 +1,40 @@
+# User unit for the HTTP-serving rank (rank 0 / luna in the lab).
+# Install: cp deploy/nemochonk.service ~/.config/systemd/user/
+#          cp deploy/nemochonk-rank1.service ~/.config/systemd/user/   # on node B
+#          cp deploy/flare.env.example ~/.config/nemochonk/flare.env   # then edit
+#          systemctl --user daemon-reload
+# Prerequisite: a fresh export has been done with the patched recipe.
+[Unit]
+Description=NemoChonk Nano 95B-A7B NVFP4-Spark Hyperflare TP=2 rank 0
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/eurokitty
+Environment=HOME=%h
+# liburing from the lab's user-local build; adjust or remove for your host.
+Environment=LD_LIBRARY_PATH=%h/.local/opt/liburing/usr/lib/aarch64-linux-gnu
+Environment=CUDA_DEVICE_ORDER=PCI_BUS_ID
+EnvironmentFile=%h/.config/nemochonk/flare.env
+ExecStart=%h/.local/share/eurokitty/engines/hyperflare/core/target/release/flare run \
+  NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark \
+  --served-model-name elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark \
+  --host ${FLARE_HOST} --port 8000 --no-advertise --offline \
+  --dangerously-approve-key ${FLARE_DEV_FINGERPRINT} \
+  --dangerously-accept-publisher local-development \
+  --rank 0 --rendezvous ${FLARE_SERVE_RENDEZVOUS} \
+  --tensor-parallel 2 --roce-ring \
+  --rendezvous-token-file %h/.config/flare/rendezvous.token \
+  --max-concurrency 16 --mtp-draft-tokens 3 --memory-limit -8G
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=524288
+TimeoutStartSec=900
+TimeoutStopSec=60
+StandardOutput=append:%h/nemochonk-serve.log
+StandardError=append:%h/nemochonk-serve.log
+
+[Install]
+WantedBy=default.target

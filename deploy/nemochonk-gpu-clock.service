@@ -1,0 +1,13 @@
+[Unit]
+Description=Lock GB10 SM clock for NemoChonk decode performance
+After=local-fs.target
+Wants=nvidia-persistenced.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-smi -lgc 3003,3003
+ExecStart=/usr/bin/nvidia-smi boost-slider --vboost 4
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

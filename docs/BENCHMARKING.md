@@ -126,7 +126,15 @@ The all-dense-NVFP4 core C1 is the mean of its four C1 runs (126.0 / 124.4 / 125
 
 Core 1550 (chunk8192), 2310 (target head + clock) and 0036 (dual) passed the quality gates 6/6 and vision 7/7. The weight-level smoke from 24.12. showed an NVFP4 decode of `layers.12.attention.indexer.wq_b` numerically equal to the b12x reference (maxdiff 0.0) and cos 0.99552 / relL2 0.0946 versus the original BF16 sample.
 
-**Limits:** these are smoke gates, not statistical quality measurements. No perplexity or logit comparison; no 1M-token needle; no long-duration load. The target head and the decode copies use a lower precision than the original.
+### Recheck 2026-12-25 10:44–10:49 (same core, 8.5 h uptime)
+
+After the poster run the same live Core 0036 (uptime about 30,800 s) was checked again without changing its configuration:
+
+- quality smoke **6/6**, vision **7/7** (`benchmark/quality-recheck-20261225-1045.json`, `benchmark/vision-recheck-20261225-1045.json`);
+- an extended needle with target 1,000,000 passed: **952,244 actual prompt tokens**, needle in the middle, answer `SILVER-OTTER-9137` (`benchmark/quality-needle-1m-recheck-20261225.json`). That request took 205.7 s wall and 114 completion tokens; `/health` was still 200 afterwards.
+- The same 1M run also repeated the six smoke tests: 6/6. The earlier 30,344-token needle test passed again before it.
+
+**Limits:** the smoke tests are still smoke gates, not statistical quality measurements. There is no perplexity or logit comparison and no multi-depth 1M evaluation; the target head and decode copies use a lower precision than the original. The 1M needle covers one mid-context retrieval point only. A long-duration soak test is still missing.
 
 ## Reproduce the poster
 

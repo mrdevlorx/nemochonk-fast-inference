@@ -92,7 +92,7 @@ No rejected candidate was folded into the active core. `--native-dense-activatio
 ## Open questions (do not hide)
 
 1. No perplexity or logit comparison for the target-head NVFP4 change or the MXFP8→NVFP4 dual copies. The six smoke tests and seven vision tests are minimum gates, not a quality proof.
-2. Needle testing stops at ~30,344 prompt tokens; no 1M needle, no long-context comparison.
+2. A 1M-target needle passed on 25.12. 10:45 (952,244 actual prompt tokens, needle mid-context). There is no multi-depth 1M sweep and no general long-context qualitative evaluation beyond that.
 3. No long soak or 16-slot stress test; no long-running reliability data.
 4. Head NVFP4 and GPU clock lock were not isolated; a new run with one change at a time would be needed for attribution.
 5. The clock unit is enabled but a reboot persistence test was not recorded.

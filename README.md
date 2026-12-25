@@ -138,7 +138,7 @@ The three non-obvious choices are documented with their measurements:
 ## Known limits
 
 - Only quality smoke tests (6) and vision tests (7) were run. There is **no** perplexity or logits comparison against the BF16 model or the official checkpoint.
-- The longest needle test is ~30,344 tokens; no 1M-token needle, no long-running soak test.
+- A 1M-target needle passed in the 25.12. recheck (952,244 actual prompt tokens, needle mid-context); the earlier ~30,344-token needle also passes. No long-running soak test yet.
 - The 10-run C1 mean is 118.3 tok/s; a single fresh-service run reached 122.9 tok/s. The first 1k prefill after a restart was 4,323 tok/s while four repeats gave a median of 5,497 tok/s. Report medians/series, not peaks.
 - The target head NVFP4 and GPU clock lock were introduced in the same core; their individual contributions were not isolated.
 - The dual-weight decode copies are a second quantization (MXFP8 → NVFP4), not the native checkpoint weights.

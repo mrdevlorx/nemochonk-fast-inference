@@ -11,6 +11,8 @@ These are the raw JSON files behind the tables in [`../docs/BENCHMARKING.md`](..
 | `prefill-lmhead-nvfp4-final.json` | Core 2310 prefill curve |
 | `quality-dual-nvfp4.json` | 6 quality smoke tests on Core 0036 (6/6) |
 | `vision-dual-nvfp4.json` | 7 vision tests on Core 0036 (7/7) |
+| `quality-recheck-20261225-1045.json`, `vision-recheck-20261225-1045.json` | repeat after 8.5 h uptime: 6/6 and 7/7 |
+| `quality-needle-1m-recheck-20261225.json` | extended 1M-target needle: pass at 952,244 actual prompt tokens (plus 6/6 smoke) |
 | `c1-series-dual.json` | 10 C1 wall values from three series on 0036 (mean 118.3, median 119.9) |
 | `tune-dual-nvfp4-c1x4.json`, `tune-dual-nvfp4-c1x4b.json` | two 4-round C1 series on 0036 |
 | `final-dual-nvfp4-decode.json`, `prefill-dual-nvfp4-full.json` | earlier full-run pieces on 0036 (2-round decode, prefill with the 4,335 first 1k value) |

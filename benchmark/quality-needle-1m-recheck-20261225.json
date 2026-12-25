@@ -1,0 +1,251 @@
+{
+  "started": "2026-12-25T10:45:30+01:00",
+  "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+  "needle_target": 1000000,
+  "tests": [
+    {
+      "name": "math_17x19",
+      "http": 200,
+      "wall_s": 0.412,
+      "finish_reason": "stop",
+      "content": "323",
+      "reasoning_chars": 87,
+      "reasoning_excerpt": "I need respond 323 only. Make sure 17*19 = 323 (17*20=340-17=323). Respond only number.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 35,
+        "total_tokens": 64,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 29,
+        "prompt_ms": 63.278218,
+        "prompt_per_token_ms": 2.1820075172413795,
+        "prompt_per_second": 458.2935631973707,
+        "predicted_n": 35,
+        "predicted_ms": 311.919723,
+        "predicted_per_token_ms": 9.1741095,
+        "predicted_per_second": 109.00240508356697,
+        "draft_n": 35,
+        "draft_n_accepted": 18
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "logic_syllogism",
+      "http": 200,
+      "wall_s": 0.535,
+      "finish_reason": "stop",
+      "content": "Yes",
+      "reasoning_chars": 190,
+      "reasoning_excerpt": "I need respond only Yes or No. Logic: all bloops razy, all razy lazzies => all bloops lazzies by transitivity. Even if empty sets, universal conditional holds. Respond Yes. Respond only Yes.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 53,
+        "total_tokens": 104,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 51,
+        "prompt_ms": 70.893895,
+        "prompt_per_token_ms": 1.3900763725490197,
+        "prompt_per_second": 719.3849343444876,
+        "predicted_n": 53,
+        "predicted_ms": 425.529785,
+        "predicted_per_token_ms": 8.183265096153846,
+        "predicted_per_second": 122.20061164461143,
+        "draft_n": 48,
+        "draft_n_accepted": 29
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "python_add",
+      "http": 200,
+      "wall_s": 0.689,
+      "finish_reason": "stop",
+      "content": "def add(a, b):\n    return a + b",
+      "reasoning_chars": 324,
+      "reasoning_excerpt": "I need respond to user request: \"Write only a Python function `def add(a, b):` that returns a + b. Output code only.\" I'll output code only, likely:\ndef add(a, b):\n    return a + b\nNo markdown fences? User says output code only. Could output plain text code without fences. Should comply. Ensure only function. Respond code.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 95,
+        "total_tokens": 133,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 82
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 38,
+        "prompt_ms": 67.872897,
+        "prompt_per_token_ms": 1.7861288684210526,
+        "prompt_per_second": 559.8700170408226,
+        "predicted_n": 95,
+        "predicted_ms": 582.727922,
+        "predicted_per_token_ms": 6.199233212765958,
+        "predicted_per_second": 161.31027268674453,
+        "draft_n": 79,
+        "draft_n_accepted": 65
+      },
+      "error": null,
+      "code": "def add(a, b):\n    return a + b",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "tool_call_weather_paris",
+      "http": 200,
+      "wall_s": 0.595,
+      "finish_reason": "tool_calls",
+      "content": "",
+      "reasoning_chars": 189,
+      "reasoning_excerpt": "I need respond to user use lookup weather Paris. Should call the tool. Should have current weather. I should call lookup_weather city Paris. Then respond based result. Should not overthink.",
+      "tool_calls": [
+        {
+          "id": "call_e45b3b71739b7f5f44bbb8e858d81f3c",
+          "type": "function",
+          "function": {
+            "name": "lookup_weather",
+            "arguments": "{\"city\": \"Paris\"}"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 89,
+        "completion_tokens": 53,
+        "total_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 40
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 89,
+        "prompt_ms": 78.475795,
+        "prompt_per_token_ms": 0.8817505056179776,
+        "prompt_per_second": 1134.1076570170458,
+        "predicted_n": 53,
+        "predicted_ms": 408.389261,
+        "predicted_per_token_ms": 7.8536396346153845,
+        "predicted_per_second": 127.32949899973008,
+        "draft_n": 49,
+        "draft_n_accepted": 30
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "vision_three_shapes",
+      "http": 200,
+      "wall_s": 0.734,
+      "finish_reason": "stop",
+      "content": "Red circle, blue square, green triangle.",
+      "reasoning_chars": 205,
+      "reasoning_excerpt": "I need respond image three shapes left to right colors: red circle, blue square, green triangle. Should have concise no extra. Ensure left circle red. Square blue. Triangle green. Respond list or sentence.",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 328,
+        "completion_tokens": 54,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": {
+            "image": 286
+          }
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 328,
+        "prompt_ms": 279.479109,
+        "prompt_per_token_ms": 0.8520704542682926,
+        "prompt_per_second": 1173.6118709323637,
+        "predicted_n": 54,
+        "predicted_ms": 411.913634,
+        "predicted_per_token_ms": 7.771955358490566,
+        "predicted_per_second": 128.66774883202822,
+        "draft_n": 47,
+        "draft_n_accepted": 32
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "name": "needle_1000000",
+      "http": 200,
+      "wall_s": 205.695,
+      "finish_reason": "stop",
+      "content": "SILVER-OTTER-9137",
+      "reasoning_chars": 412,
+      "reasoning_excerpt": "The user is asking for the verification code stated in the note within the document. I need to find the note that says \"NOTE: The verification code is SILVER-OTTER-9137.\"\n\nLooking through the document, I can see this note appears in the middle of the text. The exact text is: \"NOTE: The verification code is SILVER-OTTER-9137.\"\n\nThe user wants me to reply with only the code.\n\nSo the answer is: SILVER-OTTER-9137",
+      "tool_calls": null,
+      "usage": {
+        "prompt_tokens": 952244,
+        "completion_tokens": 114,
+        "total_tokens": 952358,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 104
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 952244,
+        "prompt_ms": 203466.085047,
+        "prompt_per_token_ms": 0.2136701150618959,
+        "prompt_per_second": 4680.111674533055,
+        "predicted_n": 114,
+        "predicted_ms": 1216.698812,
+        "predicted_per_token_ms": 10.767246123893806,
+        "predicted_per_second": 92.87425851452215,
+        "draft_n": 65,
+        "draft_n_accepted": 52
+      },
+      "error": null,
+      "pass": true,
+      "unit_tokens": 21,
+      "filler_repeats": 47609,
+      "prompt_chars": 4094595
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body": "{\"status\":\"ok\"}"
+  },
+  "finished": "2026-12-25T10:48:59+01:00",
+  "all_pass": true
+}

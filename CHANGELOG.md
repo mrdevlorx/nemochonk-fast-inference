@@ -16,6 +16,8 @@ version number is for the documentation bundle, not for Hyperflare.
 
 ### 2026-12-25 — target-head NVFP4, GPU clock, dual weights
 
+- 10:45 quality recheck on the same Core 0036 after 8.5 h uptime: quality 6/6, vision 7/7; extended 1M-target needle passed at 952,244 actual prompt tokens. Data in `benchmark/*recheck-20261225*.json`.
+
 - Proved that all dense weights in NVFP4 (`gb10-tp2-202612250008`) gave C1 124.9 tok/s but lost up to 40.1 % prefill at 8k; rejected.
 - Built dual weights (`gb10-tp2-202612250036`): prefill MXFP8, decode/verify NVFP4 copies. C1 mean over 10 runs 118.3 (median 119.9, range 104.0–128.2), prefill max −2.9 % vs 2310. Quality 6/6, vision 7/7.
 - Target `lm_head` NVFP4 after draft-head derivation (Core `gb10-tp2-202612242310`) plus persistent GPU clock lock; combined C1 103.1, C16 535.2 tok/s.

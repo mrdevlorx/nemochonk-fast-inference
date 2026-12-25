@@ -38,6 +38,8 @@ Full-size poster: [`benchmark/poster-2688x2076.png`](benchmark/poster-2688x2076.
 - **Tensor-parallel TP=2 across two DGX Spark GB10 hosts** over a direct ConnectX-7 RoCE ring (`--roce-ring`), one rank per host. This is what provides the 1,048,576-token context and 16 request slots.
 - **Ahead-of-time compiled core:** 60 CUDA graphs, 1,164 kernels in 974 modules (validated Core 0036), 36.39 GiB loaded, 71.92 GiB cache budget.
 - **Capacity:** 16 concurrent slots, 1,048,576-token context per request, 186,678 KV pages = 23,894,784 tokens per rank, 3,749 snapshot slots, MTP-3; Pixtral vision (BF16) enabled; `--memory-limit -8G` leaves an 8 GiB reserve.
+- **Engine defaults active in the validated export plan:** stream overlap on, context-parallel size 2, 128 prefix-cache states, image concurrency 4, autotune effort `default` (kernels selected and cached during export). These were not separately ablated; switching them is not part of the measured recipe.
+- **Operational surface:** signed development core, `--offline --no-advertise` serving, OpenAI-compatible `/v1/chat/completions`, `/v1/models`, `/v1/tokenize`, `/metrics` and `/v1/cache/reset`; tool calling and Pixtral image inputs passed the smoke suite.
 - **Validated quantization flags:** `--gdp-quantization mxfp8`, `--draft-head-quantization nvfp4`, plus the three core/recipe patches in `patches/` (export window, publisher fallback, NVFP4 loader/target-head/dual weights).
 - **Rejected on measurement** (not active): all-dense NVFP4 (C1 124.9 but prefill −40.1 % at 8k), `--native-dense-activations`, `--autotune-effort audit`, fixed MTP width 4, adaptive alpha 0.8/1.2, MXFP8 target head, throughput scheduler, MTP-1/2/4. Evidence: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 

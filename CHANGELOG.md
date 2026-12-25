@@ -4,6 +4,7 @@
 
 - Renamed the project heading to **NemoChonk Fast Inference** and added a GitHub-facing **Feature list** (all active optimizations, rejected levers, measured numbers) and a **Prerequisites** section (2× DGX Spark GB10, 121 GiB unified memory, 20 CPUs, ConnectX-7 RoCE, disk, build tools, signatures, model download).
 - Added an explicit claim scope: no head-to-head comparison against other engines was performed, so the README does not claim "fastest on the market".
+- December 25 follow-up: added the active engine defaults (stream overlap, context-parallel 2, prefix-cache states, image concurrency, autotune default) and the operational surface to the feature list. Public repo: `mrdevlorx/nemochonk-fast-inference`.
 
 ### 2026-12-25 — full clean-room test and fixes
 

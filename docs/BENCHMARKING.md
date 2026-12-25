@@ -143,8 +143,10 @@ The checked-in poster derives from `benchmark/final-dual-nvfp4.json` and `benchm
 ```bash
 python3 benchmark/make_poster.py
 # writes benchmark/poster.html
-# render HTML at 1344×756 (and with device scale factor 2 for 2688×1512):
-# Chrome --headless=new --hide-scrollbars --window-size=1344,756 --screenshot=...
+# render HTML at 1344×1038 (and with device scale factor 2 for 2688×2076):
+# Chrome --headless=new --hide-scrollbars --window-size=1344,1038 --screenshot=...
 ```
+
+The poster has two additional lower panels: the quality/long-context recheck (quality 6/6, vision 7/7, 952,244-token 1M-target needle) and a C1 optimization ladder (chunk4096 baseline 94.9 → chunk8192 98.3 → target-head+clock 103.1 → rejected all-dense-NVFP4 124.9 → dual mean 118.3 → dual fresh 122.9). Both panels are computed from the corresponding JSON files.
 
 The generator computes the KPI numbers and deltas from the JSONs; it does not hard-code them (only the layout and labels are fixed). The original benchmark files for historical cores (`final-chunk8192.json`, `final-lmhead-nvfp4-decode.json`, `prefill-lmhead-nvfp4-final.json`) are in `benchmark/` for the comparison.

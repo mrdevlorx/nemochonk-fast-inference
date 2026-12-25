@@ -11,14 +11,15 @@ These are the raw JSON files behind the tables in [`../docs/BENCHMARKING.md`](..
 | `prefill-lmhead-nvfp4-final.json` | Core 2310 prefill curve |
 | `quality-dual-nvfp4.json` | 6 quality smoke tests on Core 0036 (6/6) |
 | `vision-dual-nvfp4.json` | 7 vision tests on Core 0036 (7/7) |
-| `quality-recheck-20261225-1045.json`, `vision-recheck-20261225-1045.json` | repeat after 8.5 h uptime: 6/6 and 7/7 |
+| `quality-recheck-20261225-1045.json`, `vision-recheck-20261225-1045.json` | repeat after 8.5 h uptime: 6/6 and 7/7 (source for poster gate band) |
 | `quality-needle-1m-recheck-20261225.json` | extended 1M-target needle: pass at 952,244 actual prompt tokens (plus 6/6 smoke) |
+| `tune-nvfp4-dense-c1x4.json`, `prefill-nvfp4-dense.json` | rejected all-dense-NVFP4 experiment (C1 124.9, prefill −40.1 % at 8k) used for the poster ladder |
 | `c1-series-dual.json` | 10 C1 wall values from three series on 0036 (mean 118.3, median 119.9) |
 | `tune-dual-nvfp4-c1x4.json`, `tune-dual-nvfp4-c1x4b.json` | two 4-round C1 series on 0036 |
 | `final-dual-nvfp4-decode.json`, `prefill-dual-nvfp4-full.json` | earlier full-run pieces on 0036 (2-round decode, prefill with the 4,335 first 1k value) |
 | `tune-lmhead-nvfp4-final-c1x4.json` | Core 2310 best 4-run C1 series (mean 107.0, peak 110.0) |
 | `repeats/` | 1k and 8k prefill repetitions showing first-run effects |
-| `poster-1344x756.png`, `poster-2688x1512.png` | final poster images |
+| `poster-1344x1038.png`, `poster-2688x2076.png` | final extended poster images (quality recheck + C1 ladder) |
 | `poster.html` | poster source (generated) |
 | `make_poster.py` | poster generator; reads `final-dual-nvfp4.json` + `baseline-balanced.json` with no hard-coded KPI numbers |
 

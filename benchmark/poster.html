@@ -9,7 +9,7 @@
   --cyan:#06d8ee; --green:#12d494; --violet:#9366ff; --amber:#ffa630;
 }
 * { box-sizing:border-box; }
-html,body { margin:0; padding:0; width:1344px; height:756px; overflow:hidden; background:var(--bg0); }
+html,body { margin:0; padding:0; width:1344px; height:1038px; overflow:hidden; background:var(--bg0); }
 body {
   position:relative; color:var(--text); font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
   background:
@@ -87,12 +87,47 @@ svg text { font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif
 .good { color:#50d7ad; font-weight:700; }
 .finalnote { position:absolute; left:66px; right:52px; top:728px; padding-top:6px; border-top:1px solid rgba(111,158,181,.19); color:#71879a; font-size:9.75px; letter-spacing:.06px; z-index:2; white-space:nowrap; }
 .tag { display:inline-block; padding:1px 6px 2px; margin-right:6px; border-radius:3px; color:#05202a; background:#4bdad4; font-size:10px; font-weight:800; letter-spacing:.5px; vertical-align:1px; }
+
+.section-break { position:absolute; left:66px; right:52px; top:756px; border-top:1px solid rgba(111,158,181,.24); z-index:2; }
+.ext-title { position:absolute; top:770px; z-index:2; color:#edf6ff; font-size:18.2px; line-height:1.3; font-weight:800; letter-spacing:.05px; }
+.ext-title.left { left:66px; }
+.ext-title.right { left:704px; }
+.grades { position:absolute; left:66px; right:52px; top:801px; display:grid; grid-template-columns:618px 1fr; gap:20px; z-index:2; }
+.grade-card { height:193px; border-radius:9px; padding:13px 16px 10px; background:linear-gradient(180deg,rgba(14,34,51,.92),rgba(9,24,38,.92)); border:1px solid rgba(78,142,166,.26); box-shadow:0 10px 25px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.025); overflow:hidden; }
+.gate-grid { display:grid; grid-template-columns:.8fr .92fr 1.28fr; gap:14px; }
+.gate-item { border-right:1px solid rgba(109,148,172,.22); padding-right:12px; }
+.gate-item:last-child { border-right:0; padding-right:0; }
+.gate-label { color:#a7c2d1; font-size:10.2px; font-weight:800; letter-spacing:1.35px; }
+.gate-value { margin-top:4px; color:#f6fbff; font-size:30px; font-weight:800; line-height:1.05; letter-spacing:-.45px; white-space:nowrap; }
+.gate-value .of { color:#7c96aa; font-size:17px; font-weight:700; letter-spacing:0; }
+.gate-value .unit { color:#14cd8e; font-size:12px; font-weight:700; letter-spacing:.2px; }
+.gate-value .pass { display:inline-block; margin-left:5px; padding:2px 5px 2px; border-radius:3px; background:rgba(20,205,142,.16); color:#42dfb4; font-size:9.5px; font-weight:800; letter-spacing:.7px; vertical-align:middle; }
+.gate-sub { margin-top:4px; color:#93adbf; font-size:9.7px; line-height:1.3; }
+.gate-sub b { color:#c4e7db; font-weight:700; }
+.gate-foot { margin-top:9px; padding-top:7px; border-top:1px solid rgba(111,158,181,.18); color:#8299ac; font-size:9.8px; line-height:1.42; }
+.gate-foot .pass { color:#42dfb4; font-weight:700; }
+.ladder { display:flex; flex-direction:column; gap:5.5px; }
+.ladder-row { display:grid; grid-template-columns:192px 1fr 43px; gap:9px; align-items:center; color:#a9bfce; font-size:10.2px; }
+.ladder-row .name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.0px; }
+.ladder-row .track { height:12px; border-radius:3px; background:rgba(72,108,132,.26); overflow:hidden; }
+.ladder-row .fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#0d84bb,#0bdfe9); }
+.ladder-row.bad .name { color:#f28772; }
+.ladder-row.bad .fill { background:linear-gradient(90deg,#8a302c,#e25e48); }
+.ladder-row.mid .fill { background:linear-gradient(90deg,#3d79c9,#32c9ec); }
+.ladder-row.good .fill { background:linear-gradient(90deg,#5b43bb,#9366ff); }
+.ladder-row.final .name { color:#a7f1d6; font-weight:700; }
+.ladder-row.final .fill { background:linear-gradient(90deg,#0aa67c,#2ae2a2); }
+.ladder-row .val { text-align:right; color:#edf6ff; font-weight:800; font-size:11.2px; }
+.ladder-foot { margin-top:8px; padding-top:7px; border-top:1px solid rgba(111,158,181,.18); color:#8299ac; font-size:9.6px; line-height:1.42; }
+.ladder-foot .good { color:#42dfb4; font-weight:700; }
+.ladder-foot .bad { color:#f28772; font-weight:700; }
+.ext-note { position:absolute; left:66px; right:52px; top:1007px; color:#71879a; font-size:9.75px; letter-spacing:.06px; z-index:2; white-space:nowrap; }
 </style>
 </head>
 <body>
 <header>
   <h1>LLM INFERENCE BENCHMARK</h1>
-  <div class="subtitle">Prefill Optimization up to 1M Context &amp; Multi-Concurrency Decode Scaling</div>
+  <div class="subtitle">Prefill up to 1M Context · Multi-Concurrency Decode Scaling · Quality &amp; Long-Context Gates</div>
   <div class="spec"><b>NVFP4-SPARK · 25.12.2026</b> &nbsp; NemoChonk-Nano-95B-A7B · 6.7B active · DGX Spark TP=2 · Hyperflare · chunk8192 + <b>dual NVFP4 decode</b></div>
   <div class="method">Prefill: 1 run, max_tokens=64, ignore_eos, Temp 0, cache_n=0 &nbsp; | &nbsp; Decode: 512 comp. tok/req, 2 runs, short prompt, ignore_eos &nbsp; | &nbsp; fresh-service final run</div>
 </header>
@@ -284,5 +319,38 @@ svg text { font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif
   <div>Per-request = predicted tok/s · MTP acceptance below bars · nominal targets, actual 1M prompt = 952,385 tok</div>
 </div>
 <div class="finalnote"><span class="tag">FINAL RUN</span>25.12.2026 02:11–02:19 CET · dual-NVFP4 core gb10-tp2-202612250036 · 60 graphs / 1,164 kernels · /v1 200 · 48 SM · vs chunk4096: Peak +6.8% · 1M +4.6% · C1 +29.5% · C2 +25.6% · C4 +22.1% · C8 +14.6% · C16 +7.0%</div>
+
+<div class="section-break"></div>
+<div class="ext-title left">QUALITY &amp; LONG-CONTEXT RECHECK</div>
+<div class="ext-title right">C1 OPTIMIZATION LADDER (wall tok/s)</div>
+<section class="grades">
+  <div class="grade-card gate-card">
+    <div class="gate-grid">
+      <div class="gate-item">
+        <div class="gate-label">QUALITY SMOKE</div>
+        <div class="gate-value">6<span class="of">/6</span></div>
+        <div class="gate-sub">math · logic · Python · tool · RGB · needle</div>
+      </div>
+      <div class="gate-item">
+        <div class="gate-label">VISION SUITE</div>
+        <div class="gate-value">7<span class="of">/7</span></div>
+        <div class="gate-sub">shapes · OCR · counting · chart · invoice</div>
+      </div>
+      <div class="gate-item">
+        <div class="gate-label">1M-TARGET NEEDLE</div>
+        <div class="gate-value">952,244 <span class="unit">tok</span><span class="pass">PASS</span></div>
+        <div class="gate-sub"><b>mid-context found</b> · 205.7 s · 114 completion tok</div>
+      </div>
+    </div>
+    <div class="gate-foot">30,344-token needle PASS too · recheck 10:44–10:48 CET · same Core 0036 · ~8.5 h uptime · /health 200 after 1M</div>
+  </div>
+  <div class="grade-card ladder-card">
+    <div class="ladder">
+      <div class="ladder-row base"><div class="name">chunk4096 · baseline</div><div class="track"><div class="fill" style="width:73.0%"></div></div><div class="val">94.9</div></div><div class="ladder-row base"><div class="name">chunk8192</div><div class="track"><div class="fill" style="width:75.6%"></div></div><div class="val">98.3</div></div><div class="ladder-row mid"><div class="name">target head NVFP4 + clock</div><div class="track"><div class="fill" style="width:79.3%"></div></div><div class="val">103.1</div></div><div class="ladder-row bad"><div class="name">all dense NVFP4 · rejected</div><div class="track"><div class="fill" style="width:96.1%"></div></div><div class="val">124.9</div></div><div class="ladder-row good"><div class="name">dual NVFP4 · 10-run mean</div><div class="track"><div class="fill" style="width:91.0%"></div></div><div class="val">118.3</div></div><div class="ladder-row final"><div class="name">dual NVFP4 · fresh run</div><div class="track"><div class="fill" style="width:94.5%"></div></div><div class="val">122.9</div></div>
+    </div>
+    <div class="ladder-foot"><span class="good">accepted dual NVFP4</span>: C1 +29.5% vs chunk4096 · worst prefill −3.0% vs 2310 (5 % gate). <span class="bad">rejected all dense NVFP4</span>: prefill −40.1%. Mean from 10 C1 runs.</div>
+  </div>
+</section>
+<div class="ext-note">GATES ARE NOT A FULL AUDIT · no perplexity/logit baseline · one mid-context 1M needle · no long soak · quality 6/6 + vision 7/7 each repeated on the same core after 8.5 h</div>
 </body>
 </html>

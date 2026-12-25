@@ -13,10 +13,11 @@ Measured **2026-12-25** on two GB10 nodes (luna = rank 0, anna = rank 1), Ubuntu
 | Scaling C16/C1 | 4.55× |
 | Versus the 24.12. chunk4096 baseline | Peak +6.8% · 1M +4.6% · C1 +29.5% · C16 +7.0% |
 | Knowledge checks on the winning core | 6/6 quality smoke · 7/7 vision |
+| Recheck after 8.5 h uptime (same core) | 6/6 quality · 7/7 vision · **1M-target needle passed** (952,244 actual prompt tokens, mid-context) |
 
-![NemoChonk NVFP4-Spark benchmark](benchmark/poster-1344x756.png)
+![NemoChonk NVFP4-Spark benchmark](benchmark/poster-1344x1038.png)
 
-Full-size poster: [`benchmark/poster-2688x1512.png`](benchmark/poster-2688x1512.png) · source: [`benchmark/poster.html`](benchmark/poster.html) · raw run: [`benchmark/final-dual-nvfp4.json`](benchmark/final-dual-nvfp4.json). The poster compares a fresh-service run against the chunk4096 baseline; the 10-run average is the steadier C1 number.
+Full-size poster: [`benchmark/poster-2688x2076.png`](benchmark/poster-2688x2076.png) · source: [`benchmark/poster.html`](benchmark/poster.html) · raw run: [`benchmark/final-dual-nvfp4.json`](benchmark/final-dual-nvfp4.json). The extended lower band shows the quality/long-context recheck and the C1 optimization ladder. The poster compares a fresh-service run against the chunk4096 baseline; the 10-run average is the steadier C1 number.
 
 ## What this repository contains
 

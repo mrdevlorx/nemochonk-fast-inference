@@ -11,6 +11,8 @@ version number is for the documentation bundle, not for Hyperflare.
 - Added deployment guide, architecture/data-path description, recipe details, engine notes, decisions and troubleshooting.
 - Added benchmark/quality/vision scripts, raw benchmark files, C1 variance data and poster source.
 - Documented the active Core `gb10-tp2-202612250036`: 60 graphs, 1,164 kernels, 36.39 GiB loaded, 71.92 GiB cache budget, 186,678 KV pages (23,894,784 tokens), 3,749 snapshot slots, 16 slots, 1M context, MTP-3.
+- Extended poster (`poster-1344x1038.png`, `poster-2688x2076.png`): added quality/long-context recheck band (6/6 quality, 7/7 vision, 952,244-token 1M needle) and C1 optimization ladder including the rejected all-dense-NVFP4 stage.
+- Added quality recheck raw JSONs and 1M-needle result to `benchmark/`.
 
 ## Lab history before this repo
 

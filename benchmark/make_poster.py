@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the NemoChonk NVFP4-Spark TP2 benchmark poster (1344x756 CSS px)."""
+"""Generate the NemoChonk NVFP4-Spark TP2 benchmark poster (1344x1038 CSS px)."""
 from __future__ import annotations
 
 import json
@@ -83,6 +83,64 @@ FINAL_DELTAS = " · ".join(
     f"{name} {pct(decode[c]['agg'], base_decode[c])}"
     for name, c in (("C1", "1"), ("C2", "2"), ("C4", "4"), ("C8", "8"), ("C16", "16"))
 )
+
+
+# --- extension: quality recheck (25.12. 10:44-10:49) and C1 ladder ---
+quality = json.loads((BENCH / "quality-recheck-20261225-1045.json").read_text())
+vision = json.loads((BENCH / "vision-recheck-20261225-1045.json").read_text())
+needle = json.loads((BENCH / "quality-needle-1m-recheck-20261225.json").read_text())
+c1_series = json.loads((BENCH / "c1-series-dual.json").read_text())
+run_1550 = json.loads((BENCH / "final-chunk8192.json").read_text())
+run_2310 = json.loads((BENCH / "final-lmhead-nvfp4-decode.json").read_text())
+run_dense = json.loads((BENCH / "tune-nvfp4-dense-c1x4.json").read_text())
+prefill_2310 = json.loads((BENCH / "prefill-lmhead-nvfp4-final.json").read_text())["prefill"]
+prefill_dense = json.loads((BENCH / "prefill-nvfp4-dense.json").read_text())["prefill"]
+repeat_1k = [
+    json.loads((BENCH / "repeats" / f"prefill-dual-1k-rep{i}.json").read_text())["prefill"][0]["prompt_tokens_per_s"]
+    for i in range(1, 5)
+]
+
+
+def c1_mean(r: dict) -> float:
+    return statistics_mean([w["wall_completion_tokens_per_s"] for w in r["decode"]["1"]])
+
+
+def median(xs):
+    ordered = sorted(xs)
+    mid = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2
+
+
+quality_passed = sum(1 for t in quality["tests"] if t.get("pass"))
+quality_total = len(quality["tests"])
+vision_passed = sum(1 for t in vision["tests"] if t.get("pass"))
+vision_total = len(vision["tests"])
+needle_tests = [t for t in needle["tests"] if "needle" in t["name"] and t.get("usage")]
+needle_test = needle_tests[-1]
+needle_tokens = needle_test["usage"]["prompt_tokens"]
+needle_wall = needle_test["wall_s"]
+needle_out = needle_test["usage"]["completion_tokens"]
+needle_pass = "PASS" if needle_test.get("pass") else "FAIL"
+RECHECK_START = quality["started"][11:16]
+RECHECK_END = needle["finished"][11:16]
+
+# Worst prefill loss uses the 1k median (first runs are cold) plus the six direct points.
+worst_prefill_delta = min(
+    [median(repeat_1k) / prefill_2310[0]["prompt_tokens_per_s"] - 1.0]
+    + [a["prompt_tokens_per_s"] / b["prompt_tokens_per_s"] - 1.0 for a, b in zip(prefill[1:], prefill_2310[1:])]
+)
+rejected_prefill_delta = prefill_dense[1]["prompt_tokens_per_s"] / prefill_2310[1]["prompt_tokens_per_s"] - 1.0
+ladder = [
+    ("chunk4096 · baseline", c1_mean(base_run), "base"),
+    ("chunk8192", c1_mean(run_1550), "base"),
+    ("target head NVFP4 + clock", c1_mean(run_2310), "mid"),
+    ("all dense NVFP4 · rejected", c1_mean(run_dense), "bad"),
+    ("dual NVFP4 · 10-run mean", c1_series["summary"]["mean"], "good"),
+    ("dual NVFP4 · fresh run", c1, "final"),
+]
+LADDER_MAX = 130.0
 
 
 def svg_prefill() -> str:
@@ -243,7 +301,7 @@ def build() -> str:
   --cyan:#06d8ee; --green:#12d494; --violet:#9366ff; --amber:#ffa630;
 }}
 * {{ box-sizing:border-box; }}
-html,body {{ margin:0; padding:0; width:1344px; height:756px; overflow:hidden; background:var(--bg0); }}
+html,body {{ margin:0; padding:0; width:1344px; height:1038px; overflow:hidden; background:var(--bg0); }}
 body {{
   position:relative; color:var(--text); font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
   background:
@@ -321,12 +379,47 @@ svg text {{ font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-seri
 .good {{ color:#50d7ad; font-weight:700; }}
 .finalnote {{ position:absolute; left:66px; right:52px; top:728px; padding-top:6px; border-top:1px solid rgba(111,158,181,.19); color:#71879a; font-size:9.75px; letter-spacing:.06px; z-index:2; white-space:nowrap; }}
 .tag {{ display:inline-block; padding:1px 6px 2px; margin-right:6px; border-radius:3px; color:#05202a; background:#4bdad4; font-size:10px; font-weight:800; letter-spacing:.5px; vertical-align:1px; }}
+
+.section-break {{ position:absolute; left:66px; right:52px; top:756px; border-top:1px solid rgba(111,158,181,.24); z-index:2; }}
+.ext-title {{ position:absolute; top:770px; z-index:2; color:#edf6ff; font-size:18.2px; line-height:1.3; font-weight:800; letter-spacing:.05px; }}
+.ext-title.left {{ left:66px; }}
+.ext-title.right {{ left:704px; }}
+.grades {{ position:absolute; left:66px; right:52px; top:801px; display:grid; grid-template-columns:618px 1fr; gap:20px; z-index:2; }}
+.grade-card {{ height:193px; border-radius:9px; padding:13px 16px 10px; background:linear-gradient(180deg,rgba(14,34,51,.92),rgba(9,24,38,.92)); border:1px solid rgba(78,142,166,.26); box-shadow:0 10px 25px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.025); overflow:hidden; }}
+.gate-grid {{ display:grid; grid-template-columns:.8fr .92fr 1.28fr; gap:14px; }}
+.gate-item {{ border-right:1px solid rgba(109,148,172,.22); padding-right:12px; }}
+.gate-item:last-child {{ border-right:0; padding-right:0; }}
+.gate-label {{ color:#a7c2d1; font-size:10.2px; font-weight:800; letter-spacing:1.35px; }}
+.gate-value {{ margin-top:4px; color:#f6fbff; font-size:30px; font-weight:800; line-height:1.05; letter-spacing:-.45px; white-space:nowrap; }}
+.gate-value .of {{ color:#7c96aa; font-size:17px; font-weight:700; letter-spacing:0; }}
+.gate-value .unit {{ color:#14cd8e; font-size:12px; font-weight:700; letter-spacing:.2px; }}
+.gate-value .pass {{ display:inline-block; margin-left:5px; padding:2px 5px 2px; border-radius:3px; background:rgba(20,205,142,.16); color:#42dfb4; font-size:9.5px; font-weight:800; letter-spacing:.7px; vertical-align:middle; }}
+.gate-sub {{ margin-top:4px; color:#93adbf; font-size:9.7px; line-height:1.3; }}
+.gate-sub b {{ color:#c4e7db; font-weight:700; }}
+.gate-foot {{ margin-top:9px; padding-top:7px; border-top:1px solid rgba(111,158,181,.18); color:#8299ac; font-size:9.8px; line-height:1.42; }}
+.gate-foot .pass {{ color:#42dfb4; font-weight:700; }}
+.ladder {{ display:flex; flex-direction:column; gap:5.5px; }}
+.ladder-row {{ display:grid; grid-template-columns:192px 1fr 43px; gap:9px; align-items:center; color:#a9bfce; font-size:10.2px; }}
+.ladder-row .name {{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.0px; }}
+.ladder-row .track {{ height:12px; border-radius:3px; background:rgba(72,108,132,.26); overflow:hidden; }}
+.ladder-row .fill {{ height:100%; border-radius:3px; background:linear-gradient(90deg,#0d84bb,#0bdfe9); }}
+.ladder-row.bad .name {{ color:#f28772; }}
+.ladder-row.bad .fill {{ background:linear-gradient(90deg,#8a302c,#e25e48); }}
+.ladder-row.mid .fill {{ background:linear-gradient(90deg,#3d79c9,#32c9ec); }}
+.ladder-row.good .fill {{ background:linear-gradient(90deg,#5b43bb,#9366ff); }}
+.ladder-row.final .name {{ color:#a7f1d6; font-weight:700; }}
+.ladder-row.final .fill {{ background:linear-gradient(90deg,#0aa67c,#2ae2a2); }}
+.ladder-row .val {{ text-align:right; color:#edf6ff; font-weight:800; font-size:11.2px; }}
+.ladder-foot {{ margin-top:8px; padding-top:7px; border-top:1px solid rgba(111,158,181,.18); color:#8299ac; font-size:9.6px; line-height:1.42; }}
+.ladder-foot .good {{ color:#42dfb4; font-weight:700; }}
+.ladder-foot .bad {{ color:#f28772; font-weight:700; }}
+.ext-note {{ position:absolute; left:66px; right:52px; top:1007px; color:#71879a; font-size:9.75px; letter-spacing:.06px; z-index:2; white-space:nowrap; }}
 </style>
 </head>
 <body>
 <header>
   <h1>LLM INFERENCE BENCHMARK</h1>
-  <div class="subtitle">Prefill Optimization up to 1M Context &amp; Multi-Concurrency Decode Scaling</div>
+  <div class="subtitle">Prefill up to 1M Context · Multi-Concurrency Decode Scaling · Quality &amp; Long-Context Gates</div>
   <div class="spec"><b>NVFP4-SPARK · {RUN_DATE}</b> &nbsp; NemoChonk-Nano-95B-A7B · 6.7B active · DGX Spark TP=2 · Hyperflare · chunk8192 + <b>dual NVFP4 decode</b></div>
   <div class="method">Prefill: 1 run, max_tokens=64, ignore_eos, Temp 0, cache_n=0 &nbsp; | &nbsp; Decode: 512 comp. tok/req, 2 runs, short prompt, ignore_eos &nbsp; | &nbsp; fresh-service final run</div>
 </header>
@@ -350,6 +443,39 @@ svg text {{ font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-seri
   <div>Per-request = predicted tok/s · MTP acceptance below bars · nominal targets, actual 1M prompt = {tokens[-1]:,} tok</div>
 </div>
 <div class="finalnote"><span class="tag">FINAL RUN</span>{RUN_DATE} {START_HM}–{END_HM} CET · dual-NVFP4 core gb10-tp2-202612250036 · 60 graphs / 1,164 kernels · /v1 200 · 48 SM · vs chunk4096: Peak {pct(rates[peak_i], base_prefill[peak_i])} · 1M {pct(one_m, base_prefill[-1])} · {FINAL_DELTAS}</div>
+
+<div class="section-break"></div>
+<div class="ext-title left">QUALITY &amp; LONG-CONTEXT RECHECK</div>
+<div class="ext-title right">C1 OPTIMIZATION LADDER (wall tok/s)</div>
+<section class="grades">
+  <div class="grade-card gate-card">
+    <div class="gate-grid">
+      <div class="gate-item">
+        <div class="gate-label">QUALITY SMOKE</div>
+        <div class="gate-value">{quality_passed}<span class="of">/{quality_total}</span></div>
+        <div class="gate-sub">math · logic · Python · tool · RGB · needle</div>
+      </div>
+      <div class="gate-item">
+        <div class="gate-label">VISION SUITE</div>
+        <div class="gate-value">{vision_passed}<span class="of">/{vision_total}</span></div>
+        <div class="gate-sub">shapes · OCR · counting · chart · invoice</div>
+      </div>
+      <div class="gate-item">
+        <div class="gate-label">1M-TARGET NEEDLE</div>
+        <div class="gate-value">{needle_tokens:,} <span class="unit">tok</span><span class="pass">{needle_pass}</span></div>
+        <div class="gate-sub"><b>mid-context found</b> · {needle_wall:.1f} s · {needle_out} completion tok</div>
+      </div>
+    </div>
+    <div class="gate-foot">30,344-token needle PASS too · recheck {RECHECK_START}–{RECHECK_END} CET · same Core 0036 · ~8.5 h uptime · /health 200 after 1M</div>
+  </div>
+  <div class="grade-card ladder-card">
+    <div class="ladder">
+      {''.join(f'<div class="ladder-row {kind}"><div class="name">{name}</div><div class="track"><div class="fill" style="width:{value/LADDER_MAX*100:.1f}%"></div></div><div class="val">{value:.1f}</div></div>' for name, value, kind in ladder)}
+    </div>
+    <div class="ladder-foot"><span class="good">accepted dual NVFP4</span>: C1 {pct(c1, c1_mean(base_run))} vs chunk4096 · worst prefill {pct(1.0 + worst_prefill_delta, 1.0)} vs 2310 (5 % gate). <span class="bad">rejected all dense NVFP4</span>: prefill {pct(1.0 + rejected_prefill_delta, 1.0)}. Mean from 10 C1 runs.</div>
+  </div>
+</section>
+<div class="ext-note">GATES ARE NOT A FULL AUDIT · no perplexity/logit baseline · one mid-context 1M needle · no long soak · quality 6/6 + vision 7/7 each repeated on the same core after 8.5 h</div>
 </body>
 </html>
 """

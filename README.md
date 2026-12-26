@@ -31,11 +31,23 @@ Five follow-up questions were tested with new A/B runs, host telemetry and a rep
 
 - **C1 variance is driven by speculative acceptance, not throttling.** Ten same-prompt runs: 113.2–137.8 tok/s; throughput vs accepted drafts per verify round r=0.93 (acceptance rate r=0.86). No throttle flags, power/thermal counter increments or RoCE error counters were observed. Per-step AllReduce latency is not exposed and remains unmeasured.
 - **NVFP4 target `lm_head` is a net win.** Full dual NVFP4 head: 120.7 ± 5.7 tok/s, acceptance 0.584. Dual with a BF16 head: 103.5 ± 4.4 tok/s, acceptance 0.549. Net gain **+16.6 %**; acceptance difference +3.5 pp (bootstrap 95 % CI −0.2 to +6.9 pp, inconclusive).
-- **Drift is small on the measured slice.** 6 prompts × 64 teacher-forced positions: top-1 agreement 93.75–100 %, top-5 overlap 92.2–95.3 %, top-20 KL proxy 0.0013–0.0177 nats, reference-token PPL delta −3.0 to +0.7 %. Full-vocabulary KL and corpus PPL were not measurable with this API.
+- **Drift was small for the two Spark cores compared in Q3.** 6 prompts × 64 teacher-forced positions: top-1 agreement 93.75–100 %, top-5 overlap 92.2–95.3 %, top-20 KL proxy 0.0013–0.0177 nats for `2310` vs `0036`. This was **not** a comparison against the official base. The 26.12. quality study adds that comparison and finds a larger gap: see below.
 - **No concurrency crossover at 1–16.** Dual weight beats the single-weight MXFP8 core at every allowed concurrency: +20.4 % (C1), +11.0 % (C2), +11.2 % (C4), +5.9 % (C8), +5.9 % (C16). A crossover above 16 requires a new export.
 - **Long context.** Mean steady decode falls from 117.4 tok/s at 4k to 84.0 tok/s at 1M actual prompt tokens; TTFT 0.70 → 221.6 s. Acceptance showed no monotonic trend (0.403–0.684, n=2 per depth). At 1M the request holds 7,818 KV pages (1,000,704 tokens, about 3.0 GiB).
 
 > **Benchmark caveat found by the validation:** a request with `temperature: 0` is accepted but silently clamped to `1.0`, the core's fixed sampling default (`sampling_ranges` are all null). The clamp counter increments on every request. Ten same-prompt, same-seed runs produced ten different outputs. The measurements in this repository therefore describe temperature-1 sampled generation, not greedy decoding; raw target logprobs in the drift test are unaffected. See the report for details.
+
+## Quality follow-up — 26.12.2026
+
+The missing quality comparison was implemented and run: corpus PPL, full-vocabulary KL over all 262,144 tokens, multi-sample task evals and staged cores against the official Mistral base. Full method and limits: [`experiments/quality_study/REPORT.md`](experiments/quality_study/REPORT.md) and [`quality_summary.json`](experiments/quality_study/summary/quality_summary.json).
+
+- **Reference:** official `mistralai/NemoChonk-Nano-95B-A7B-Preview` @ `001e8a39…`, served TP2. Mistral publishes no BF16 master; the official checkpoint is already FP8/MXFP4-quantized, so this is not an unquantized-BF16 comparison.
+- **PPL:** 3.321 for official TP2 on the fixed 2,048-token corpus. The four NVFP4-Spark-derived cores are 3.421–3.457, **+3.00 % to +4.09 %** relative PPL (paired block-bootstrap 95 % CIs exclude zero).
+- **Full-vocabulary KL:** 24 positions, six per domain; mean symmetric KL **0.143–0.173 nats** vs official TP2 (median 0.027–0.040; max 1.93–2.23; top-1 agreement 87.5 %). TP1-vs-TP2 control is 0.0187 nats / +0.59 % PPL.
+- **Attribution:** the gap is already present in `single-bf16-2258`; pairwise KL among the Spark cores is only 0.005–0.015 nats. The dominant difference is the NVFP4-Spark checkpoint/repack path, not the later target-head or dual-weight optimizations. See report for the unresolved split between third-party repack and local re-quantization.
+- **Tasks:** 82 prompts × 4 samples per variant. Aggregate pass 94.2–95.7 %; code and long-context are at ceiling. Borderline tool-call deficits for `2258` (−5.0 pp) and `dual-0036` (−3.8 pp) need a larger/harder benchmark; this suite alone cannot rule out real task-level harm.
+
+These data supersede the earlier Q3 statement that only limited quality evidence existed. Quality is still **not** signed off for every workload; the official FP8 base is the reference (no BF16 master exists), the slices are small, and the task suite is underpowered for small capability differences.
 
 ## Feature list — every active optimization
 
@@ -185,6 +197,7 @@ The three non-obvious choices are documented with their measurements:
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every accepted and rejected lever, with evidence and limits |
 | [`docs/BENCHMARKING.md`](docs/BENCHMARKING.md) | Measurement protocol, results, variability, gates |
 | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) | What is pinned by another pair, verified hashes, expected variance, remaining gaps |
+| [`experiments/quality_study/REPORT.md`](experiments/quality_study/REPORT.md) | 26.12. quality study: PPL, full-vocabulary KL, task evals, staged attribution |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Known failure modes and their fixes |
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | Terms: NVFP4/MXFP8, GDP, MTP, core, page, snapshot slot |
 | [`docs/LICENSES.md`](docs/LICENSES.md) | Licenses, attributions, what is not redistributed |
@@ -196,7 +209,7 @@ The three non-obvious choices are documented with their measurements:
 
 ## Known limits
 
-- Only quality smoke tests (6) and vision tests (7) were run. There is **no** perplexity or logits comparison against the BF16 model or the official checkpoint.
+- The 26.12. quality study adds PPL and full-vocabulary KL against the official FP8/MXFP4 checkpoint, plus 4-sample task evals; see [its report](experiments/quality_study/REPORT.md). There is still **no BF16-master comparison** (none is published), the measured slices are small, and tasks are at ceiling for code/long-context. Treat these as quality evidence, not a complete quality audit.
 - A 1M-target needle passed in the 25.12. recheck (952,244 actual prompt tokens, needle mid-context); the earlier ~30,344-token needle also passes. No long-running soak test yet.
 - The 10-run C1 mean is 118.3 tok/s; a single fresh-service run reached 122.9 tok/s. The first 1k prefill after a restart was 4,323 tok/s while four repeats gave a median of 5,497 tok/s. Report medians/series, not peaks.
 - The target head NVFP4 and GPU clock lock were introduced in the same core; their individual contributions were not isolated.

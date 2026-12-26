@@ -1,5 +1,13 @@
 # Changelog
 
+### 2026-12-26 — quality proof against the official base
+
+- Added `experiments/quality_study/`: fixed token corpus, teacher-forced PPL, full 262,144-token KL (24 positions via explicit token-ID chunks), 82-task × 4-sample evals, staged cores, raw measurements and report.
+- Reference is official `mistralai/NemoChonk-Nano-95B-A7B-Preview` @ `001e8a39…` served TP2 in the same Hyperflare build. No BF16 master is published; official base is FP8/MXFP4.
+- Result: NVFP4-Spark cores show **+3.00–4.09 % relative PPL** and **0.143–0.173 nats mean symmetric full-vocab KL** vs the official TP2 reference (top-1 agreement 87.5 %). TP1-vs-TP2 control 0.0187 nats / +0.59 % PPL.
+- Stage attribution: gap is already present in `single-bf16-2258`; pairwise KL among Spark cores is only 0.005–0.015 nats. Tasks show no broad collapse but a borderline tool-call deficit (2258 −5 pp, CT −3.80 pp) and are underpowered for small quality differences.
+- Updated README and docs to supersede the earlier "no KL/PPL" and "small drift" wording; Q3 remains valid only for the narrower 2310-vs-0036 comparison.
+
 ### 2026-12-25 — validation run merged, README updated
 
 - Merged `experiments/validation-run-20261225` (`2a18576`) into `main`: `experiments/validation_run/` has the Q1–Q5 validation report, raw measurements, telemetry, harness and summary CSVs.

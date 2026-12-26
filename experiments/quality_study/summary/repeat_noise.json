@@ -1,0 +1,10 @@
+{
+  "variant": "dual-bf16-1943",
+  "repeat2_file": "kl/fullvocab_dual-bf16-1943-repeat2.npz",
+  "n_positions": 24,
+  "mean_sym_kl_nats": 5.888971030332489e-14,
+  "median_sym_kl_nats": 1.3318437033037253e-14,
+  "max_sym_kl_nats": 3.6535801315650477e-13,
+  "max_abs_logprob_difference": 1.1444091796875e-05,
+  "top1_agreement": 1.0
+}

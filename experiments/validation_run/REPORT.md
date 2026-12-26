@@ -4,6 +4,8 @@ Date: 2026-12-25 (Europe/Berlin). Hosts: luna (rank 0) + anna (rank 1), 2× NVID
 
 This is a measurement report, not a product claim. Every number below comes from files under this directory. `summary/*.csv` has all per-run rows; `summary/summary.json` has the machine-readable aggregates.
 
+> **26.12.2026 follow-up:** [`experiments/quality_study/REPORT.md`](../quality_study/REPORT.md) adds the full-vocabulary KL and corpus PPL comparison that this run could not do. Against the official Mistral base it finds +3.00–4.09 % PPL and 0.143–0.173 nats mean symmetric KL for the NVFP4-Spark cores. This report's Q3 below is only the narrower `2310` vs `0036` comparison; its "small drift" reading must not be applied to official-base fidelity.
+
 ## Bottom line
 
 | Q | Question | What the measurements say | Verdict |
@@ -93,6 +95,8 @@ The NVFP4 target head is a clear net throughput win. It did **not** reduce accep
 I tested BF16 as the “MXFP8/BF16” hybrid head because it is the pre-2310 reference format. The dual + MXFP8-head point is not covered by this run.
 
 ## Q3 — numerical drift vs pure MXFP8
+
+**Update 26.12.:** The full-vocabulary comparison is now available against the official base in [`experiments/quality_study/REPORT.md`](../quality_study/REPORT.md). The Q3 results below remain a valid proxy comparison between the two Spark cores 2310 and 0036 only.
 
 Setup: the pure-MXFP8 2310 core generated one fixed 128-token reference continuation per prompt (`thinking_token_budget=32`); both cores then teacher-forced the **same token IDs** via `/v1/completions`. For each of the first 64 continuation positions I captured (a) natural top-20 raw full-vocab logprobs and (b) the exact reference-token logprob (`logprob_token_ids` when the token was outside the natural top-20). Prompt tokens are real chat-template token IDs returned by the API. KL below is a **coarsened KL proxy**: on the token set common to both top-20 lists, with all remaining vocabulary mass collapsed to one OTHER class; it is not a full-vocab KL. PPL is the conditional perplexity of the fixed reference-token continuation, excluding positions whose logprob is exactly 0 (forced control tokens); it is not a general corpus PPL.
 

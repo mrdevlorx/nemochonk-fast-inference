@@ -1,0 +1,15 @@
+{
+  "captured_utc": "2026-12-26T15:14:41Z",
+  "luna": {
+    "production_ref": "gb10-tp2-202612250036",
+    "service_active": "active",
+    "disk_free": "/dev/nvme0n1p2  938G  825G   66G  93% /"
+  },
+  "anna": {
+    "production_ref": "gb10-tp2-202612250037",
+    "service_active": "active",
+    "disk_free": "/dev/nvme0n1p2  938G  827G   64G  93% /"
+  },
+  "health_http": "200",
+  "model_id": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark"
+}

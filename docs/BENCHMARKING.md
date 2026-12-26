@@ -137,7 +137,7 @@ After the poster run the same live Core 0036 (uptime about 30,800 s) was checked
 - an extended needle with target 1,000,000 passed: **952,244 actual prompt tokens**, needle in the middle, answer `SILVER-OTTER-9137` (`benchmark/quality-needle-1m-recheck-20261225.json`). That request took 205.7 s wall and 114 completion tokens; `/health` was still 200 afterwards.
 - The same 1M run also repeated the six smoke tests: 6/6. The earlier 30,344-token needle test passed again before it.
 
-**Limits:** the smoke tests are still smoke gates, not statistical quality measurements. There is no perplexity or logit comparison and no multi-depth 1M evaluation; the target head and decode copies use a lower precision than the original. The 1M needle covers one mid-context retrieval point only. A long-duration soak test is still missing.
+**Limits:** the smoke tests are still smoke gates, not statistical quality measurements. The 26.12. [quality study](../experiments/quality_study/REPORT.md) adds corpus PPL, full-vocab KL, 4-sample task evals and staged attribution: against the official FP8/MXFP4 base the NVFP4-Spark cores show +3.00–4.09 % PPL and 0.143–0.173 nats mean symmetric KL. Its slices are small, there is no BF16 master, and task power is limited. The 1M needle covers one mid-context retrieval point only. A long-duration soak test is still missing.
 
 ## Clean-room replication (2026-12-25 13:22–13:30 CET)
 

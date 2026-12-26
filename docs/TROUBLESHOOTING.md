@@ -72,7 +72,7 @@ Tested and rejected: MTP-1/2/4, fixed MTP width 4, `--native-dense-activations`,
 
 ## Quality and safety
 
-The gates are six smoke tests and seven vision tests. They do not prove BF16 parity. The target logits and decode weights are quantised; do not treat the smoke passes as an extensive quality audit. Missing tests (perplexity, logits, 1M needle, long load) are listed as open in [`DECISIONS.md`](DECISIONS.md#open-questions-do-not-hide).
+The gates are six smoke tests and seven vision tests. They do not prove BF16 parity. The target logits and decode weights are quantised; do not treat the smoke passes as an extensive quality audit. The 26.12. [quality study](../experiments/quality_study/REPORT.md) adds PPL and full-vocab KL against the official FP8/MXFP4 checkpoint and finds a measurable gap (+3.00–4.09 % PPL); it uses small slices and no BF16 master exists. Longer-context depth and large task benchmarks remain open; see [`DECISIONS.md`](DECISIONS.md#open-questions-do-not-hide).
 
 The service has no API authentication by default. Bind to a private interface (`FLARE_HOST`) or configure an API-key file/proxy before exposing it. Do not put the rendezvous token file, API keys or Hugging Face tokens into Git.
 

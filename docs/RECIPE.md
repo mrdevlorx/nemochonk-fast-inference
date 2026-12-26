@@ -84,7 +84,7 @@ if manifest.config.dense_nvfp4_enabled:
     lm_head = nvfp4_draft_head(lm_head.contiguous(), rows_per_chunk=1024)
 ```
 
-Target logits/verification now use NVFP4. This was introduced in Core 2310 together with the GPU clock lock. There is no logit/perplexity comparison against the BF16 head; the gates are the six quality smoke tests and seven vision tests.
+Target logits/verification now use NVFP4. This was introduced in Core 2310 together with the GPU clock lock. The 26.12. [quality study](../experiments/quality_study/REPORT.md) now measures full-vocab KL and PPL: the head-only change 2258→2310 is small (symmetric KL 0.0150 nats, PPL −0.14 %), as is 0036 vs 1943 (0.0095 nats, PPL −0.25 %). The larger 0.143–0.173 nats gap vs the official base is already present at the single-MXFP8 BF16-head stage. See the report for limits; the six smoke and seven vision gates alone remain insufficient.
 
 ### Dual weights for decode/verify
 

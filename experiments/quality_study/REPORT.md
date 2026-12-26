@@ -2,6 +2,22 @@
 
 Date: 2026-12-26. Follow-up to the 25.12. [validation run](../validation_run/REPORT.md).
 
+This study adds important quality numbers and changes the earlier reading of Q3. It does **not** yet meet the full acceptance bar: see the strict-gap checklist below.
+
+## Strict acceptance checklist
+
+Assessed against the requirement: *full-vocabulary logits via a logit dump in the forward or engine instrumentation, held-out corpus PPL, multi-seed task evals, paired CIs with pre-defined abort margins, then a head decision.*
+
+| Requirement | Status after this study | What is still missing |
+| --- | --- | --- |
+| Full-vocab logits via forward/engine logit dump | **Not met in the strict sense.** 24 complete 262,144-entry log-probability vectors were reconstructed via 2,048 `logprob_token_ids` chunks per position. Mathematically this is full-vocabulary log-softmax data plus an additive constant, with integrity checks against natural top-20 and sum-exp=1. It is still a request-path reconstruction, not an independent raw-logit dump added to the engine forward. | A dedicated raw-logit dump or engine hook, used as an independent cross-check of the reconstruction. |
+| Held-out corpus PPL | **Method implemented on a fixed corpus, but small.** 2,048 tokens from WikiText-2, HumanEval canonical code, GSM8K worked answers and hand-authored JSON/tool schemas. Not self-generated targets. | Larger, documented held-out corpus and contamination/dedup audit; the JSON/tool portion is authored here, not an external held-out dataset. |
+| Task evals across seeds | **Implemented with a power limit.** 82 prompts × 4 seeds per variant; T=1 sampling handled by independent repeats, not by fixing the sampler. Code and long-context are at ceiling. | Larger/harder benchmarks and more seeds. Tool-call deficits are only borderline and cannot support an equivalence or default-switch decision. |
+| Staged attribution with paired CIs and pre-defined abort margins | **Paired CIs yes; pre-registration no.** Paired block-bootstrap CIs for PPL and position-bootstrap CIs for KL are recorded. No pass/fail margins or stopping rules were declared before the run; stage contrasts are descriptive/post-hoc. | A preregistered confirmatory run with pre-run success/abort margins and an independent sample. |
+| Decide NVFP4 head vs MXFP8 for tool-heavy workloads | **Not decided.** No dual-weight core with an MXFP8 target head was built or measured. Existing contrasts are NVFP4 vs BF16 heads only (single and dual), plus mixed checkpoint/head stages. | Build and measure the dual NVFP4-Spark + MXFP8-head core on the same corpus/task suite. Keep the current NVFP4 head as the runtime default because no positive evidence justifies a switch, not because this study cleared it. |
+
+The numeric results are real measurements and useful evidence, but until the gaps above are closed this is **not a complete acceptance-grade proof**, and it does not authorize a default-head switch.
+
 ## Verdict
 
 The missing quality evidence is now measured, and it changes the earlier reading of Q3.

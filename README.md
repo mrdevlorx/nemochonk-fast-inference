@@ -47,7 +47,7 @@ The missing quality comparison was implemented and run: corpus PPL, full-vocabul
 - **Attribution:** the gap is already present in `single-bf16-2258`; pairwise KL among the Spark cores is only 0.005–0.015 nats. The dominant difference is the NVFP4-Spark checkpoint/repack path, not the later target-head or dual-weight optimizations. See report for the unresolved split between third-party repack and local re-quantization.
 - **Tasks:** 82 prompts × 4 samples per variant. Aggregate pass 94.2–95.7 %; code and long-context are at ceiling. Borderline tool-call deficits for `2258` (−5.0 pp) and `dual-0036` (−3.8 pp) need a larger/harder benchmark; this suite alone cannot rule out real task-level harm.
 
-These data supersede the earlier Q3 statement that only limited quality evidence existed. Quality is still **not** signed off for every workload; the official FP8 base is the reference (no BF16 master exists), the slices are small, and the task suite is underpowered for small capability differences.
+These data supersede the earlier Q3 statement that only limited quality evidence existed. Quality is still **not** signed off for every workload; the official FP8 base is the reference (no BF16 master exists), the slices are small, and the task suite is underpowered for small capability differences. The full-vocab vectors are an exact request-path reconstruction via `logprob_token_ids`, not a new engine-level raw-logit dump; no pre-registered abort margins existed; no dual-weight + MXFP8-head core was measured. These strict gaps are recorded in the quality study report.
 
 ## Feature list — every active optimization
 

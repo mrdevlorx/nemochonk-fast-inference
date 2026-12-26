@@ -13,6 +13,8 @@ This follow-up to `experiments/validation_run/` implements the quality compariso
 - Sampling is T=1.0. This core clamps temperature=0 to 1.0 (shown in validation_run); seeds are not determinism guarantees. PPL/KL use raw logprobs and are unaffected by sampling.
 - 2,048 PPL tokens and 24 full-vocab positions are fixed diagnostic slices, not a large general benchmark.
 
+**Strict acceptance gaps:** the full-vocab vectors are an exact request-path reconstruction from `logprob_token_ids`, not a raw-logit dump from a new engine hook; no pre-registered abort margins existed; and no dual-weight + MXFP8-head core was measured. The report's "Strict acceptance checklist" records these as open. Do not treat the runtime NVFP4-head default as quality-approved for tool-heavy workloads.
+
 ## Contents
 
 | Path | What |

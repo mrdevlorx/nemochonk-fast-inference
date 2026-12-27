@@ -49,6 +49,15 @@ The missing quality comparison was implemented and run: corpus PPL, full-vocabul
 
 These data supersede the earlier Q3 statement that only limited quality evidence existed. Quality is still **not** signed off for every workload; the official FP8 base is the reference (no BF16 master exists), the slices are small, and the task suite is underpowered for small capability differences. The full-vocab vectors are an exact request-path reconstruction via `logprob_token_ids`, not a new engine-level raw-logit dump; no pre-registered abort margins existed; no dual-weight + MXFP8-head core was measured. These strict gaps are recorded in the quality study report.
 
+## Strict quality proof — 27.12.2026
+
+Follow-up with frozen preregistration, an independent held-out corpus and the missing head core: [`experiments/quality_proof/REPORT.md`](experiments/quality_proof/REPORT.md), [`confirmatory_summary.json`](experiments/quality_proof/summary/confirmatory_summary.json).
+
+- **Decision: retain the NVFP4 target head.** The new dual NVFP4-Spark core with MXFP8 head (`202612270540` / anna `202612270543`) passed the frozen non-inferiority gates but not the superiority gate. Pooled PPL over 8,192 held-out tokens: NVFP4 3.47387 vs MXFP8 3.46027, ratio 0.99609 [0.99097, 1.00119]. BFCL-simple tool success (400 prompts × 3 seeds): 92.333 % vs 92.167 %, −0.167 pp [−1.250, +0.833]. The frozen switch gate required ≥ +2.0 pp tool gain with the paired interval above zero, so no default change.
+- **Larger held-out corpus confirms the official gap.** Official TP1 base PPL 3.30216; NVFP4 head is **+5.20 %** [4.01, 6.43 %] and MXFP8 head **+4.79 %** [3.50, 6.12 %]. The task bank (BFCL simple 400, HumanEval 40, GSM8K 100 × 3 seeds; official reference also 1,620 generations) does not show a broad capability deficit: all-generation pass 93.33 % official vs 93.58 % NVFP4, BFCL difference +0.25 pp with interval including zero. This is a local frozen BFCL JSON protocol, not the official BFCL harness; it does not cancel the PPL warning.
+- **Engine-level raw logits captured.** 24 prompts × 262,144 float32 logits for official, NVFP4-head and MXFP8-head Spark via a diagnostic single-host graph-replay read of `PreparedMistral5Decoder.scratch.logits`; normalized sum-exp error < 9e-16 and 4/4 exact-context top-1 matches to API vectors. Raw NVFP4-vs-MXFP8 mean symmetric KL 0.01627, top-1 24/24. Scope: exploratory diagnostic, mostly suffix-context, not production TP2; see report and `experiments/quality_proof/patches/`.
+- **Remaining limits:** no official BF16 master, no production TP2 raw-logit dump, local BFCL scoring, high task accuracy limiting power, no MXFP8-head throughput benchmark because quality did not justify switching. Production refs restored to `0036`/`0037`, health 200. Old study erratum remains: core 2258 used MXFP8, not BF16.
+
 ## Feature list — every active optimization
 
 **Throughput and decode**

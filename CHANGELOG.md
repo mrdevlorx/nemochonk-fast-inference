@@ -1,5 +1,13 @@
 # Changelog
 
+### 2026-12-27 — strict quality proof and target-head decision
+
+- Added `experiments/quality_proof/`: frozen preregistration, independent 8,192-token four-domain PPL corpus, 540-task × 3-seed confirmatory bank, paired bootstrap intervals and predefined switch/retain/abort gates. Commit `fbd6fb0` froze the protocol before confirmatory requests.
+- Built dual NVFP4-Spark + MXFP8 target-head core (luna `gb10-tp2-202612270540` / anna `202612270543`) and compared it with dual NVFP4-head `0036/0037`. PPL ratio MXFP8/NVFP4 0.99609 [0.99097, 1.00119]; BFCL-simple 92.167 % vs 92.333 %, −0.167 pp [−1.250, +0.833]. Non-inferiority passed, superiority failed; **retain NVFP4 default**.
+- Independent corpus confirms official gap: official TP1 PPL 3.30216; NVFP4-head +5.20 %, MXFP8-head +4.79 %. Task pass on 1,620 samples: official 93.33 %, NVFP4 93.58 %, MXFP8 93.33 %; no detectable BFCL deficit (+0.25 pp, interval includes zero). Local BFCL protocol, not official leaderboard harness.
+- Captured genuine engine tensors (24 × 262,144 raw logits each for official/NVFP4/MXFP8) through diagnostic single-host graph replay. Raw head contrast mean symmetric KL 0.01627, top-1 24/24; on 4 exact full contexts raw-vs-API mean KL 0.00735/0.01127, top-1 4/4 each. Scope/limits recorded.
+- Fixed earlier core-label error: 2258 is MXFP8 target head, not BF16; old artifacts renamed and report/text corrected. Production refs restored; official ref restored; debug recipe flag removed.
+
 ### 2026-12-26 — quality proof against the official base
 
 - Added `experiments/quality_study/`: fixed token corpus, teacher-forced PPL, full 262,144-token KL (24 positions via explicit token-ID chunks), 82-task × 4-sample evals, staged cores, raw measurements and report.

@@ -1,0 +1,144 @@
+{
+  "ppl": {
+    "official-base-tp1": {
+      "targets": 8192,
+      "mean_nll": 1.1945768829900771,
+      "ppl": 3.3021602746886836
+    },
+    "dual-nvfp4-0036": {
+      "targets": 8192,
+      "mean_nll": 1.2452691149665043,
+      "ppl": 3.473869543840247
+    },
+    "dual-mxfp8-head": {
+      "targets": 8192,
+      "mean_nll": 1.2413474806817248,
+      "ppl": 3.460272975745445
+    }
+  },
+  "arms": {
+    "dual-nvfp4-0036": {
+      "ratio_ppl_arm_over_official": 1.0519990717796859,
+      "ratio_ci95": [
+        1.040086001453265,
+        1.0642543457612694
+      ],
+      "mean_nll_delta_arm_minus_official": 0.05069223197642714
+    },
+    "dual-mxfp8-head": {
+      "ratio_ppl_arm_over_official": 1.047881595048159,
+      "ratio_ci95": [
+        1.0349768177038776,
+        1.0612190780406847
+      ],
+      "mean_nll_delta_arm_minus_official": 0.04677059769164771
+    }
+  },
+  "domains": [
+    {
+      "domain": "bfcl_multiple",
+      "tokens": 2048,
+      "ppl_official-base-tp1": 2.3666902852893323,
+      "ppl_dual-nvfp4-0036": 2.437850633046369,
+      "ppl_dual-mxfp8-head": 2.414804711898365
+    },
+    {
+      "domain": "code",
+      "tokens": 2048,
+      "ppl_official-base-tp1": 1.4521687141289914,
+      "ppl_dual-nvfp4-0036": 1.5301263925164212,
+      "ppl_dual-mxfp8-head": 1.5351917279972147
+    },
+    {
+      "domain": "math",
+      "tokens": 2048,
+      "ppl_official-base-tp1": 1.5401453203060251,
+      "ppl_dual-nvfp4-0036": 1.6001149775375896,
+      "ppl_dual-mxfp8-head": 1.6009644043739928
+    },
+    {
+      "domain": "wiki",
+      "tokens": 2048,
+      "ppl_official-base-tp1": 22.46323959126015,
+      "ppl_dual-nvfp4-0036": 24.39879797488986,
+      "ppl_dual-mxfp8-head": 24.15544995519898
+    }
+  ],
+  "tasks": {
+    "bfcl_tool_call": {
+      "tasks": 400,
+      "n": 1200,
+      "pass_rate": {
+        "official-base-tp1": 0.9208333333333333,
+        "dual-nvfp4-0036": 0.9233333333333333,
+        "dual-mxfp8-head": 0.9216666666666666
+      },
+      "delta_dual-nvfp4-0036_minus_official": 0.0025,
+      "delta_dual-nvfp4-0036_minus_official_ci95": [
+        -0.010833333333333332,
+        0.01583333333333333
+      ],
+      "delta_dual-mxfp8-head_minus_official": 0.0008333333333333314,
+      "delta_dual-mxfp8-head_minus_official_ci95": [
+        -0.010000000000000002,
+        0.0125
+      ]
+    },
+    "code": {
+      "tasks": 40,
+      "n": 120,
+      "pass_rate": {
+        "official-base-tp1": 0.975,
+        "dual-nvfp4-0036": 0.975,
+        "dual-mxfp8-head": 0.9833333333333333
+      },
+      "delta_dual-nvfp4-0036_minus_official": 0.0,
+      "delta_dual-nvfp4-0036_minus_official_ci95": [
+        0.0,
+        0.0
+      ],
+      "delta_dual-mxfp8-head_minus_official": 0.008333333333333333,
+      "delta_dual-mxfp8-head_minus_official_ci95": [
+        0.0,
+        0.025
+      ]
+    },
+    "math": {
+      "tasks": 100,
+      "n": 300,
+      "pass_rate": {
+        "official-base-tp1": 0.9666666666666667,
+        "dual-nvfp4-0036": 0.97,
+        "dual-mxfp8-head": 0.96
+      },
+      "delta_dual-nvfp4-0036_minus_official": 0.0033333333333333335,
+      "delta_dual-nvfp4-0036_minus_official_ci95": [
+        -0.006666666666666667,
+        0.016666666666666666
+      ],
+      "delta_dual-mxfp8-head_minus_official": -0.006666666666666667,
+      "delta_dual-mxfp8-head_minus_official_ci95": [
+        -0.01666666666666667,
+        0.0
+      ]
+    },
+    "all": {
+      "n": 1620,
+      "pass_rate": {
+        "official-base-tp1": 0.9333333333333333,
+        "dual-nvfp4-0036": 0.9358024691358025,
+        "dual-mxfp8-head": 0.9333333333333333
+      },
+      "task_mean_delta_dual-nvfp4-0036_minus_official": 0.002469135802469136,
+      "task_mean_delta_dual-nvfp4-0036_minus_official_ci95": [
+        -0.007407407407407408,
+        0.012345679012345678
+      ],
+      "task_mean_delta_dual-mxfp8-head_minus_official": 0.0,
+      "task_mean_delta_dual-mxfp8-head_minus_official_ci95": [
+        -0.008641975308641976,
+        0.008641975308641974
+      ]
+    }
+  }
+}

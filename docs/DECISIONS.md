@@ -89,9 +89,17 @@ No rejected candidate was folded into the active core. `--native-dense-activatio
 - A measurement that is not reproducible in its own series is not evidence. Single-run spikes are reported as spikes, not as levels.
 - The 5 % prefill budget was an explicit acceptance gate for this project. A faster decode at the cost of prefill is not a win.
 
+## D12 — Retain NVFP4 target head after preregistered confirmation (27.12.2026)
+
+**Chosen:** keep NVFP4 as the target `lm_head`. The dual NVFP4-Spark + MXFP8 target-head core was built and measured (`202612270540` / `202612270543`), but does not replace NVFP4 `0036/0037`.
+
+**Evidence:** frozen protocol [`experiments/quality_proof/prereg/confirmatory.md`](../experiments/quality_proof/prereg/confirmatory.md), report [`experiments/quality_proof/REPORT.md`](../experiments/quality_proof/REPORT.md). Independent 8,192-token held-out PPL: NVFP4 3.47387 vs MXFP8 3.46027 (ratio 0.99609, 95 % CI 0.99097–1.00119). BFCL-simple 400 tasks × 3 seeds: 92.333 % vs 92.167 % (−0.167 pp, CI −1.250…+0.833). Code/math guard −0.476 pp (CI −1.429…+0.476). The predefined superiority rule required a BFCL gain ≥ +2.0 pp with the interval above zero and was not met; non-inferiority passed, so the tie-break retains lower-byte NVFP4. The task bank on official TP1 shows no detectable BFCL deficit; the PPL gap remains.
+
+**Scope:** the same larger corpus gives official TP1 PPL 3.30216, so NVFP4 and MXFP8 heads are +5.20 % and +4.79 % PPL vs official. This decision does not validate the quantized stack against official quality. Raw engine-level logits were captured for 24 prompts × three variants in a diagnostic single-host graph-replay path; scope and limitations are in the proof report. No throughput test of the MXFP8 head was needed because the quality gate failed.
+
 ## Open questions (do not hide)
 
-1. The 26.12. quality study measured PPL and full-vocab KL for the staged NVFP4-Spark cores against the official FP8/MXFP4 checkpoint: +3.00–4.09 % PPL, 0.143–0.173 nats mean symmetric KL, top-1 87.5 %. The gap is already present in single-mxfp8-2258; later head/dual changes contribute little. Remaining gaps: the official BF16 master is unavailable, slices are small (2,048 PPL tokens; 24 full-vocab positions), task power is limited, and long-context depth beyond the task retrieval set is not covered. See [`experiments/quality_study/REPORT.md`](../experiments/quality_study/REPORT.md).
+1. The 27.12. proof measured an independent 8,192-token held-out corpus: official TP1 PPL 3.30216, current NVFP4-head 3.47387 (+5.20 %), MXFP8-head 3.46027 (+4.79 %). The prior smaller study had a 3.25 % PPL gap for the current core. The quantized stack still has a real quality gap to the official FP8/MXFP4 checkpoint; no BF16 master is available, the corpus is still narrow, raw engine logits cover only 24 diagnostic prompts, the BFCL protocol is local rather than the official harness, and task accuracy is high enough to limit power. See [`experiments/quality_proof/REPORT.md`](../experiments/quality_proof/REPORT.md).
 2. A 1M-target needle passed on 25.12. 10:45 (952,244 actual prompt tokens, needle mid-context). There is no multi-depth 1M sweep and no general long-context qualitative evaluation beyond that.
 3. No long soak or 16-slot stress test; no long-running reliability data.
 4. Head NVFP4 and GPU clock lock were not isolated; a new run with one change at a time would be needed for attribution.

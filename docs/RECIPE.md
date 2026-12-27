@@ -84,7 +84,7 @@ if manifest.config.dense_nvfp4_enabled:
     lm_head = nvfp4_draft_head(lm_head.contiguous(), rows_per_chunk=1024)
 ```
 
-Target logits/verification now use NVFP4. This was introduced in Core 2310 together with the GPU clock lock. The 26.12. [quality study](../experiments/quality_study/REPORT.md) now measures full-vocab KL and PPL: the head-only change 2258→2310 is small (symmetric KL 0.0150 nats, PPL −0.14 %), as is 0036 vs 1943 (0.0095 nats, PPL −0.25 %). The larger 0.143–0.173 nats gap vs the official base is already present at the single-MXFP8 BF16-head stage. See the report for limits; the six smoke and seven vision gates alone remain insufficient.
+Target logits/verification now use NVFP4. This was introduced in Core 2310 together with the GPU clock lock. The 26.12. [quality study](../experiments/quality_study/REPORT.md) measures full-vocab KL and PPL: the single-weight head-only change 2258→2310 is small (symmetric KL 0.0150 nats, PPL −0.14 %), as is 0036 vs 1943 (0.0095 nats, PPL −0.25 %). Core 2258 was the MXFP8-target-head stage, not BF16 (erratum 27.12.). The larger 0.143–0.173 nats gap vs the official base is already present at the single-weight Spark stage. The 27.12. [preregistered proof](../experiments/quality_proof/REPORT.md) built the missing dual-weight + MXFP8-head core: it passed non-inferiority but not the frozen superiority gate, so NVFP4 remains the default. Its larger 8,192-token corpus also finds a 4.8–5.2 % PPL gap vs official TP1. See the reports for limits; the six smoke and seven vision gates alone remain insufficient.
 
 ### Dual weights for decode/verify
 

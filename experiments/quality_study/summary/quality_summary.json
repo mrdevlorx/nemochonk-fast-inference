@@ -11,8 +11,8 @@
       "description": "Mistral official base checkpoint; FP8 dense / MXFP4 routed; BF16 target head; TP1 (parallelism control)"
     },
     {
-      "id": "single-bf16-2258",
-      "description": "NVFP4-Spark checkpoint; single MXFP8 dense; BF16 target head; TP2"
+      "id": "single-mxfp8-2258",
+      "description": "NVFP4-Spark checkpoint; single MXFP8 dense; MXFP8 target head; TP2"
     },
     {
       "id": "single-nvfp4-2310",
@@ -173,7 +173,7 @@
       "ppl": 3.3404683798776675
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "wiki",
       "n_target": 512,
       "n_valid": 512,
@@ -181,7 +181,7 @@
       "ppl": 16.45300537810705
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "code",
       "n_target": 512,
       "n_valid": 512,
@@ -189,7 +189,7 @@
       "ppl": 1.553225174013199
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "math",
       "n_target": 512,
       "n_valid": 512,
@@ -197,7 +197,7 @@
       "ppl": 2.8091053749026647
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "json_tool",
       "n_target": 512,
       "n_valid": 512,
@@ -205,7 +205,7 @@
       "ppl": 1.9891265863723635
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "wiki",
       "n_target": 512,
       "n_valid": 512,
@@ -213,7 +213,7 @@
       "ppl": 16.45300537810705
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "code",
       "n_target": 512,
       "n_valid": 512,
@@ -221,7 +221,7 @@
       "ppl": 1.553225174013199
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "math",
       "n_target": 512,
       "n_valid": 512,
@@ -229,7 +229,7 @@
       "ppl": 2.8091053749026647
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "json_tool",
       "n_target": 512,
       "n_valid": 512,
@@ -237,7 +237,7 @@
       "ppl": 1.9891265863723635
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "all",
       "n_target": 2048,
       "n_valid": 2048,
@@ -513,7 +513,7 @@
       "block_boot95_high": 0.011353038251399994
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "wiki",
       "n_tokens": 512,
       "mean_nll_delta_nats": 0.05627265013754368,
@@ -523,7 +523,7 @@
       "block_boot95_high": 0.07753448747098446
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "code",
       "n_tokens": 512,
       "mean_nll_delta_nats": 0.049849819391965866,
@@ -533,7 +533,7 @@
       "block_boot95_high": 0.11324045434594154
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "math",
       "n_tokens": 512,
       "mean_nll_delta_nats": 0.04357470013201237,
@@ -543,7 +543,7 @@
       "block_boot95_high": 0.09208718314766884
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "json_tool",
       "n_tokens": 512,
       "mean_nll_delta_nats": 0.01078910380601883,
@@ -553,7 +553,7 @@
       "block_boot95_high": 0.03969099931418896
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "all",
       "n_tokens": 2048,
       "mean_nll_delta_nats": 0.040121568366885185,
@@ -728,7 +728,7 @@
     {
       "contrast": "repack + dense re-quant",
       "from": "official-base-tp2",
-      "to": "single-bf16-2258",
+      "to": "single-mxfp8-2258",
       "n_tokens": 2048,
       "mean_nll_delta_from_to": 0.040121568366885185,
       "ppl_ratio_to_from": 1.0409373115497573,
@@ -737,8 +737,8 @@
       "block_boot95_high": 0.06166001642122865
     },
     {
-      "contrast": "target head BF16 -> NVFP4 (single)",
-      "from": "single-bf16-2258",
+      "contrast": "target head MXFP8 -> NVFP4 (single)",
+      "from": "single-mxfp8-2258",
       "to": "single-nvfp4-2310",
       "n_tokens": 2048,
       "mean_nll_delta_from_to": -0.001448070164769888,
@@ -759,8 +759,8 @@
       "block_boot95_high": -0.0004295865073800087
     },
     {
-      "contrast": "add dual NVFP4 decode (BF16 head)",
-      "from": "single-bf16-2258",
+      "contrast": "single MXFP8 head -> dual BF16 head (confounded)",
+      "from": "single-mxfp8-2258",
       "to": "dual-bf16-1943",
       "n_tokens": 2048,
       "mean_nll_delta_from_to": -0.010571296559646726,
@@ -954,7 +954,7 @@
     },
     {
       "reference": "official-base-tp2",
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "wiki",
       "n_positions": 6,
       "mean_sym_kl_nats": 0.052747009882821994,
@@ -971,7 +971,7 @@
     },
     {
       "reference": "official-base-tp2",
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "code",
       "n_positions": 6,
       "mean_sym_kl_nats": 0.5258457823525697,
@@ -988,7 +988,7 @@
     },
     {
       "reference": "official-base-tp2",
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "math",
       "n_positions": 6,
       "mean_sym_kl_nats": 0.06402191542932302,
@@ -1005,7 +1005,7 @@
     },
     {
       "reference": "official-base-tp2",
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "json_tool",
       "n_positions": 6,
       "mean_sym_kl_nats": 0.048866907657069504,
@@ -1022,7 +1022,7 @@
     },
     {
       "reference": "official-base-tp2",
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "domain": "all",
       "n_positions": 24,
       "mean_sym_kl_nats": 0.17287040383044608,
@@ -1405,7 +1405,7 @@
       "boot95_high": 1.0
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "code",
       "n_tasks": 24,
       "n_samples": 96,
@@ -1416,7 +1416,7 @@
       "boot95_high": 1.0
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "math",
       "n_tasks": 24,
       "n_samples": 96,
@@ -1427,7 +1427,7 @@
       "boot95_high": 1.0
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "tool_call",
       "n_tasks": 20,
       "n_samples": 80,
@@ -1438,7 +1438,7 @@
       "boot95_high": 1.0
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "json_schema",
       "n_tasks": 8,
       "n_samples": 32,
@@ -1449,7 +1449,7 @@
       "boot95_high": 1.0
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "long_context",
       "n_tasks": 6,
       "n_samples": 24,
@@ -1667,7 +1667,7 @@
       "boot95_high": 0.0
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "code",
       "n_tasks": 24,
       "delta_pass_rate_vs_official": 0.0,
@@ -1675,7 +1675,7 @@
       "boot95_high": 0.0
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "math",
       "n_tasks": 24,
       "delta_pass_rate_vs_official": -0.010416666666666666,
@@ -1683,7 +1683,7 @@
       "boot95_high": 0.0
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "tool_call",
       "n_tasks": 20,
       "delta_pass_rate_vs_official": -0.05,
@@ -1691,7 +1691,7 @@
       "boot95_high": 0.0
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "json_schema",
       "n_tasks": 8,
       "delta_pass_rate_vs_official": 0.03125,
@@ -1699,7 +1699,7 @@
       "boot95_high": 0.09375
     },
     {
-      "variant": "single-bf16-2258",
+      "variant": "single-mxfp8-2258",
       "family": "long_context",
       "n_tasks": 6,
       "delta_pass_rate_vs_official": 0.0,

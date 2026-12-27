@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "variant": "single-bf16-2258",
+  "variant": "single-mxfp8-2258",
   "model_id": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
   "started_utc": "2026-12-26T14:06:10+00:00",
   "samples": 4,

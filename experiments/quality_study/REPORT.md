@@ -2,6 +2,8 @@
 
 Date: 2026-12-26. Follow-up to the 25.12. [validation run](../validation_run/REPORT.md).
 
+**Erratum 2026-12-27:** core 2258 is the single-weight MXFP8-target-head stage, not a BF16-head core. The 26.12. version mislabeled it as BF16. The files/data are unchanged physically apart from renaming `single-bf16-2258` to `single-mxfp8-2258`; analysis text and labels are corrected. Core 1550 (BF16 head) was not part of that study.
+
 This study adds important quality numbers and changes the earlier reading of Q3. It does **not** yet meet the full acceptance bar: see the strict-gap checklist below.
 
 ## Strict acceptance checklist
@@ -14,7 +16,7 @@ Assessed against the requirement: *full-vocabulary logits via a logit dump in th
 | Held-out corpus PPL | **Method implemented on a fixed corpus, but small.** 2,048 tokens from WikiText-2, HumanEval canonical code, GSM8K worked answers and hand-authored JSON/tool schemas. Not self-generated targets. | Larger, documented held-out corpus and contamination/dedup audit; the JSON/tool portion is authored here, not an external held-out dataset. |
 | Task evals across seeds | **Implemented with a power limit.** 82 prompts × 4 seeds per variant; T=1 sampling handled by independent repeats, not by fixing the sampler. Code and long-context are at ceiling. | Larger/harder benchmarks and more seeds. Tool-call deficits are only borderline and cannot support an equivalence or default-switch decision. |
 | Staged attribution with paired CIs and pre-defined abort margins | **Paired CIs yes; pre-registration no.** Paired block-bootstrap CIs for PPL and position-bootstrap CIs for KL are recorded. No pass/fail margins or stopping rules were declared before the run; stage contrasts are descriptive/post-hoc. | A preregistered confirmatory run with pre-run success/abort margins and an independent sample. |
-| Decide NVFP4 head vs MXFP8 for tool-heavy workloads | **Not decided.** No dual-weight core with an MXFP8 target head was built or measured. Existing contrasts are NVFP4 vs BF16 heads only (single and dual), plus mixed checkpoint/head stages. | Build and measure the dual NVFP4-Spark + MXFP8-head core on the same corpus/task suite. Keep the current NVFP4 head as the runtime default because no positive evidence justifies a switch, not because this study cleared it. |
+| Decide NVFP4 head vs MXFP8 for tool-heavy workloads | **Not decided.** No dual-weight core with an MXFP8 target head was built or measured. Existing contrasts are single-weight MXFP8 vs NVFP4 heads (2258 vs 2310) and dual BF16 vs NVFP4 heads (1943 vs 0036); no dual-weight MXFP8-head core exists. | Build and measure the dual NVFP4-Spark + MXFP8-head core on the same corpus/task suite. Keep the current NVFP4 head as the runtime default because no positive evidence justifies a switch, not because this study cleared it. |
 
 The numeric results are real measurements and useful evidence, but until the gaps above are closed this is **not a complete acceptance-grade proof**, and it does not authorize a default-head switch.
 
@@ -24,8 +26,8 @@ The missing quality evidence is now measured, and it changes the earlier reading
 
 - **Against the official Mistral base checkpoint, all NVFP4-Spark-derived cores show a clear, measurable distribution shift.** Full-vocabulary symmetric KL at 24 fixed positions is **0.143–0.173 nats on average** (mean; median 0.027–0.040, maximum 1.93–2.23). Top-1 agreement with the reference is **87.5 % (21/24)**.
 - **Corpus PPL on the same 2,048 target tokens is 3.421–3.457 vs 3.321 for the official base** — **+3.00 % to +4.09 %** relative PPL. Paired 64-token-block bootstrap 95 % intervals exclude zero for all four NVFP4-Spark-derived cores.
-- **The dominant gap is introduced before the later head/dual optimizations.** The single-MXFP8/BF16-head Spark core `2258` already has the full gap (PPL +4.09 %, sym KL 0.173). Relative to it, the NVFP4 target head and the dual NVFP4 decode/verify weights change PPL by −0.14 % and −0.66 %; pairwise full-vocab KL among all Spark variants is only 0.0053–0.0150 nats, top-1 always agrees. The common factor is the NVFP4-Spark repack and dense re-quantization path, which precedes the measured optimizations.
-- **Task results do not show a broad capability collapse.** Code and long-context retrieval are at ceiling (100 % for every variant), JSON/math are close to the reference, and the aggregate pass rate is 94.2–95.7 %. There is a borderline tool-call deficit for the BF16-head Spark core (85.0 % vs 90.0 %, −5.0 pp, task-block bootstrap CI −15.0 to 0.0 pp) and for dual-0036 (86.2 %, −3.8 pp, CI −11.2 to 0.0 pp). With 4 samples per 20 prompts and ceiling effects elsewhere, this suite is not powerful enough to declare equivalence or a broad quality regression.
+- **The dominant gap is introduced before the later head/dual optimizations.** The single-weight Spark core `2258` with MXFP8 dense weights and an MXFP8 target head already has the full gap (PPL +4.09 %, sym KL 0.173). Relative to it, the NVFP4 target head and the dual NVFP4 decode/verify weights change PPL by −0.14 % and −0.66 %; pairwise full-vocab KL among all Spark variants is only 0.0053–0.0150 nats, top-1 always agrees. The common factor is the NVFP4-Spark repack and dense re-quantization path, which precedes the measured optimizations.
+- **Task results do not show a broad capability collapse.** Code and long-context retrieval are at ceiling (100 % for every variant), JSON/math are close to the reference, and the aggregate pass rate is 94.2–95.7 %. There is a borderline tool-call deficit for the single-weight MXFP8-head Spark core 2258 (85.0 % vs 90.0 %, −5.0 pp, task-block bootstrap CI −15.0 to 0.0 pp) and for dual-0036 (86.2 %, −3.8 pp, CI −11.2 to 0.0 pp). With 4 samples per 20 prompts and ceiling effects elsewhere, this suite is not powerful enough to declare equivalence or a broad quality regression.
 
 **Bottom line:** the earlier Q3 statement "small drift" was true only for `2310 → 0036` (two Spark cores). It is **not** a statement about fidelity to the official model. Against the official checkpoint, the distribution shift and corpus PPL loss are real and larger. The Q2 quantization optimizations (NVFP4 target head, dual decode copies) are not where most of the gap appears in this study.
 
@@ -46,12 +48,12 @@ The official checkpoint's own quantization is part of the reference; the measure
 | --- | --- | --- | --- | --- | ---: | --- |
 | `official-base-tp2` | official Mistral base | FP8 E4M3 block32 | FP8 E4M3 block32 | BF16 | 2 | **reference** |
 | `official-base-tp1` | official Mistral base | FP8 E4M3 block32 | FP8 E4M3 block32 | BF16 | 1 | parallelism control |
-| `single-bf16-2258` | NVFP4-Spark | one MXFP8 set | same MXFP8 set | BF16 | 2 | Spark baseline before head quantization |
+| `single-mxfp8-2258` | NVFP4-Spark | one MXFP8 set | same MXFP8 set | MXFP8 | 2 | single-weight MXFP8-head stage (also includes the earlier MXFP8 target-head experiment) |
 | `single-nvfp4-2310` | NVFP4-Spark | MXFP8 | same MXFP8 set | NVFP4 | 2 | isolates target-head conversion |
 | `dual-bf16-1943` | NVFP4-Spark | MXFP8 | NVFP4 copies | BF16 | 2 | dual decode + BF16 head |
 | `dual-0036` | NVFP4-Spark | MXFP8 | NVFP4 copies | NVFP4 | 2 | production core, 25.12. (luna 0036 / anna 0037) |
 
-`2258` is the pre-2310 single-weight core; `2310` adds the NVFP4 target head; `0036` adds the dual NVFP4 dense decode/verify copies. `1943` is the laboratory BF16-head/dual core from the 25.12. study (its anna rank slice was hand-staged; provenance is flagged in the validation report). All are exported from the NVFP4-Spark checkpoint. Core inspect metadata is in `manifest/core_variants.json`; the official-base metadata is in `manifest/core_official-base-tp{1,2}_inspect.json`.
+`2258` is the pre-2310 single-weight core with an MXFP8 target head; `2310` changes the single-weight target head to NVFP4; `0036` adds the dual NVFP4 dense decode/verify copies. `1943` is the laboratory BF16-head/dual core from the 25.12. study (its anna rank slice was hand-staged; provenance is flagged in the validation report). All are exported from the NVFP4-Spark checkpoint. Core inspect metadata is in `manifest/core_variants.json`; the official-base metadata is in `manifest/core_official-base-tp{1,2}_inspect.json`.
 
 ## What was measured
 
@@ -105,7 +107,7 @@ Prompt envelopes: code 64, math 128, JSON/tool 32, long-context 32 thinking-toke
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | official-base-tp2 | 15.553 | 1.478 | 2.689 | 1.968 | **3.321** | reference |
 | official-base-tp1 | 15.801 | 1.486 | 2.685 | 1.976 | 3.340 | +0.59 % (+0.08 … +1.14 %) |
-| single-bf16-2258 | 16.453 | 1.553 | 2.809 | 1.989 | 3.457 | **+4.09 %** (+1.95 … +6.37 %) |
+| single-mxfp8-2258 | 16.453 | 1.553 | 2.809 | 1.989 | 3.457 | **+4.09 %** (+1.95 … +6.37 %) |
 | single-nvfp4-2310 | 16.586 | 1.539 | 2.801 | 1.985 | 3.452 | **+3.94 %** (+1.76 … +6.26 %) |
 | dual-bf16-1943 | 16.035 | 1.551 | 2.769 | 1.988 | 3.421 | **+3.00 %** (+0.88 … +5.21 %) |
 | dual-0036 | 16.295 | 1.553 | 2.771 | 1.971 | 3.429 | **+3.25 %** (+1.10 … +5.54 %) |
@@ -117,7 +119,7 @@ The difference is not confined to one domain: code and math are ~3–5 % higher 
 | Variant | mean symmetric KL | 95 % position-bootstrap CI | median | max | top-1 agreement |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | official-base-tp1 (TP control) | 0.0187 | 0.0026–0.0481 | 0.0022 | 0.340 | 95.8 % |
-| single-bf16-2258 | **0.1729** | 0.0406–0.3590 | 0.0274 | 1.933 | 87.5 % |
+| single-mxfp8-2258 | **0.1729** | 0.0406–0.3590 | 0.0274 | 1.933 | 87.5 % |
 | single-nvfp4-2310 | **0.1434** | 0.0358–0.3269 | 0.0302 | 2.027 | 87.5 % |
 | dual-bf16-1943 | **0.1614** | 0.0420–0.3513 | 0.0397 | 2.072 | 87.5 % |
 | dual-0036 | **0.1478** | 0.0324–0.3522 | 0.0336 | 2.233 | 87.5 % |
@@ -135,10 +137,10 @@ Pairwise staged evidence (`summary/kl_pairwise_all.csv`): among the four NVFP4-S
 | Contrast | Mean NLL delta (to − from) | PPL change | 95 % block CI (NLL) |
 | --- | ---: | ---: | ---: |
 | official TP2 → official TP1 (TP control) | +0.00588 | +0.59 % | +0.00066 … +0.01131 |
-| official TP2 → single-bf16-2258 (repack + dense re-quant) | +0.04012 | **+4.09 %** | +0.01884 … +0.06166 |
-| 2258 → 2310 (target head BF16→NVFP4) | −0.00145 | −0.14 % | −0.00887 … +0.00634 |
+| official TP2 → single-mxfp8-2258 (repack + dense re-quant) | +0.04012 | **+4.09 %** | +0.01884 … +0.06166 |
+| 2258 → 2310 (single-weight target head MXFP8→NVFP4) | −0.00145 | −0.14 % | −0.00887 … +0.00634 |
 | 2310 → 0036 (add dual NVFP4 decode) | −0.00665 | −0.66 % | −0.01277 … −0.00043 |
-| 2258 → 1943 (add dual NVFP4 decode, BF16 head) | −0.01057 | −1.05 % | −0.02000 … −0.00201 |
+| 2258 → 1943 (confounded: single MXFP8 head → dual BF16 head) | −0.01057 | −1.05 % | −0.02000 … −0.00201 |
 | 0036 → 1943 (NVFP4 head → BF16 head under dual) | −0.00247 | −0.25 % | −0.00993 … +0.00512 |
 
 These contrasts are observational on one fixed corpus; the head/dual deltas are small and some CIs exclude zero. They suggest the later optimizations do not add PPL damage relative to the Spark single-weight stage; they do **not** show these optimizations close the gap to official. The breakdown cannot separate the third-party NVFP4-Spark repack from the local NVFP4→BF16→MXFP8 repack without an intermediate core built from the official checkpoint.
@@ -149,7 +151,7 @@ These contrasts are observational on one fixed corpus; the head/dual deltas are 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | official-base-tp2 (ref) | 96/96 | 91/96 | 72/80 | 30/32 | 24/24 | 313/328 (95.4 %) |
 | official-base-tp1 | 96/96 | 92/96 | 71/80 | 31/32 | 24/24 | 314/328 (95.7 %) |
-| single-bf16-2258 | 96/96 | 90/96 | 68/80 | 31/32 | 24/24 | 309/328 (94.2 %) |
+| single-mxfp8-2258 | 96/96 | 90/96 | 68/80 | 31/32 | 24/24 | 309/328 (94.2 %) |
 | single-nvfp4-2310 | 96/96 | 93/96 | 70/80 | 31/32 | 24/24 | 314/328 (95.7 %) |
 | dual-bf16-1943 | 96/96 | 92/96 | 70/80 | 31/32 | 24/24 | 313/328 (95.4 %) |
 | dual-0036 | 96/96 | 89/96 | 69/80 | 32/32 | 24/24 | 310/328 (94.5 %) |
@@ -166,7 +168,7 @@ Task-block bootstrap (resampling prompts, not responses) for the quantized varia
 - **Task suite is small, partly hand-authored and at ceiling for code/long-context.** It does not cover real agent traces, repository-level SWE, tool-call schemas beyond 20 prompts, or security-sensitive outputs. The tool-call signal merits replication on a larger established benchmark before decisions.
 - **No BF16 master comparison.** The gap from official base includes the publisher's own FP8/MXFP4 quantization; it is not a measure of "loss vs full precision training".
 - **No long-context 64k/256k full-vocabulary KL in this study** (the previous Q3 had six top-20 slices up to 256k; the new full-vocab assay uses short 128–639-token prefixes). Long-context quality against the official model remains under-sampled.
-- **The staged design cannot isolate the third-party repack from the local dense re-quantization.** `single-bf16-2258` is already after NVFP4-Spark. The measured gap belongs to that prefix path; attributing it further needs an official-base core with only one extra step.
+- **The staged design cannot isolate the third-party repack from the local dense re-quantization.** `single-mxfp8-2258` is already after NVFP4-Spark. The measured gap belongs to that prefix path; attributing it further needs an official-base core with only one extra step.
 
 ## Reproduction and artifacts
 

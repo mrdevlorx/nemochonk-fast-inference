@@ -4,11 +4,11 @@ official-base-tp1,math,24,0.010416666666666666,-0.03125,0.0625
 official-base-tp1,tool_call,20,-0.0125,-0.0375,0.0
 official-base-tp1,json_schema,8,0.03125,0.0,0.09375
 official-base-tp1,long_context,6,0.0,0.0,0.0
-single-bf16-2258,code,24,0.0,0.0,0.0
-single-bf16-2258,math,24,-0.010416666666666666,-0.03125,0.0
-single-bf16-2258,tool_call,20,-0.05,-0.15,0.0
-single-bf16-2258,json_schema,8,0.03125,0.0,0.09375
-single-bf16-2258,long_context,6,0.0,0.0,0.0
+single-mxfp8-2258,code,24,0.0,0.0,0.0
+single-mxfp8-2258,math,24,-0.010416666666666666,-0.03125,0.0
+single-mxfp8-2258,tool_call,20,-0.05,-0.15,0.0
+single-mxfp8-2258,json_schema,8,0.03125,0.0,0.09375
+single-mxfp8-2258,long_context,6,0.0,0.0,0.0
 single-nvfp4-2310,code,24,0.0,0.0,0.0
 single-nvfp4-2310,math,24,0.020833333333333332,0.0,0.0625
 single-nvfp4-2310,tool_call,20,-0.025,-0.075,0.0

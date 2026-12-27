@@ -91,7 +91,7 @@ No rejected candidate was folded into the active core. `--native-dense-activatio
 
 ## Open questions (do not hide)
 
-1. The 26.12. quality study measured PPL and full-vocab KL for the staged NVFP4-Spark cores against the official FP8/MXFP4 checkpoint: +3.00–4.09 % PPL, 0.143–0.173 nats mean symmetric KL, top-1 87.5 %. The gap is already present in single-bf16-2258; later head/dual changes contribute little. Remaining gaps: the official BF16 master is unavailable, slices are small (2,048 PPL tokens; 24 full-vocab positions), task power is limited, and long-context depth beyond the task retrieval set is not covered. See [`experiments/quality_study/REPORT.md`](../experiments/quality_study/REPORT.md).
+1. The 26.12. quality study measured PPL and full-vocab KL for the staged NVFP4-Spark cores against the official FP8/MXFP4 checkpoint: +3.00–4.09 % PPL, 0.143–0.173 nats mean symmetric KL, top-1 87.5 %. The gap is already present in single-mxfp8-2258; later head/dual changes contribute little. Remaining gaps: the official BF16 master is unavailable, slices are small (2,048 PPL tokens; 24 full-vocab positions), task power is limited, and long-context depth beyond the task retrieval set is not covered. See [`experiments/quality_study/REPORT.md`](../experiments/quality_study/REPORT.md).
 2. A 1M-target needle passed on 25.12. 10:45 (952,244 actual prompt tokens, needle mid-context). There is no multi-depth 1M sweep and no general long-context qualitative evaluation beyond that.
 3. No long soak or 16-slot stress test; no long-running reliability data.
 4. Head NVFP4 and GPU clock lock were not isolated; a new run with one change at a time would be needed for attribution.

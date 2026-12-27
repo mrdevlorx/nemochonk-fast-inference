@@ -24,7 +24,7 @@ REFERENCE = "official-base-tp2"
 VARIANTS = [
     ("official-base-tp2", "Mistral official base checkpoint; FP8 dense / MXFP4 routed; BF16 target head; TP2 (reference)"),
     ("official-base-tp1", "Mistral official base checkpoint; FP8 dense / MXFP4 routed; BF16 target head; TP1 (parallelism control)"),
-    ("single-bf16-2258", "NVFP4-Spark checkpoint; single MXFP8 dense; BF16 target head; TP2"),
+    ("single-mxfp8-2258", "NVFP4-Spark checkpoint; single MXFP8 dense; MXFP8 target head; TP2"),
     ("single-nvfp4-2310", "NVFP4-Spark checkpoint; single MXFP8 dense; NVFP4 target head; TP2"),
     ("dual-bf16-1943", "NVFP4-Spark checkpoint; dual NVFP4 dense decode/verify; BF16 target head; TP2"),
     ("dual-0036", "NVFP4-Spark checkpoint; dual NVFP4 dense decode/verify; NVFP4 target head; TP2"),
@@ -151,10 +151,10 @@ def analyze_stage_effects():
     """Paired PPL delta between selected consecutive/contrast stages."""
     pairs = [
         ("tp control", "official-base-tp2", "official-base-tp1"),
-        ("repack + dense re-quant", "official-base-tp2", "single-bf16-2258"),
-        ("target head BF16 -> NVFP4 (single)", "single-bf16-2258", "single-nvfp4-2310"),
+        ("repack + dense re-quant", "official-base-tp2", "single-mxfp8-2258"),
+        ("target head MXFP8 -> NVFP4 (single)", "single-mxfp8-2258", "single-nvfp4-2310"),
         ("add dual NVFP4 decode (NVFP4 head)", "single-nvfp4-2310", "dual-0036"),
-        ("add dual NVFP4 decode (BF16 head)", "single-bf16-2258", "dual-bf16-1943"),
+        ("single MXFP8 head -> dual BF16 head (confounded)", "single-mxfp8-2258", "dual-bf16-1943"),
         ("target head NVFP4 -> BF16 (dual)", "dual-0036", "dual-bf16-1943"),
     ]
     cache = {}

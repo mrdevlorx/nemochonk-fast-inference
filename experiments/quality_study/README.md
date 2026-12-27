@@ -8,7 +8,7 @@ This follow-up to `experiments/validation_run/` implements the quality compariso
 
 - Reference = [`mistralai/NemoChonk-Nano-95B-A7B-Preview`](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) @ `001e8a39c5a0559a4da5683056bcc5547f0a2a18`, served TP2. **Mistral publishes no BF16 master**; the official checkpoint is FP8 dense + MXFP4 routed. This is the public official reference, not an "unquantized" model.
 - Headline: vs official TP2, corpus PPL is **+3.00 % to +4.09 %** for the four NVFP4-Spark-derived cores, and 24-position full-vocab symmetric KL is **0.143–0.173 nats** (median 0.027–0.040; top-1 agreement 87.5 %). The TP1-vs-TP2 control is 0.0187 nats / +0.59 % PPL.
-- The gap is already present in the single-MXFP8/BF16-head Spark core; later target-head/dual optimizations add little and pairwise Spark KL is 0.005–0.015 nats. See the report for attribution limits.
+- The gap is already present in the single-weight Spark core 2258 (MXFP8 dense + MXFP8 target head; an earlier version mislabeled it BF16); later target-head/dual optimizations add little and pairwise Spark KL is 0.005–0.015 nats. See the report for attribution limits.
 - Tasks: aggregate 94.2–95.7 % pass; code and long-context at ceiling. Borderline tool-call deficits (2258 −5 pp; dual-0036 −3.8 pp, task bootstrap CIs touching zero) need a larger/harder benchmark before a regression call.
 - Sampling is T=1.0. This core clamps temperature=0 to 1.0 (shown in validation_run); seeds are not determinism guarantees. PPL/KL use raw logprobs and are unaffected by sampling.
 - 2,048 PPL tokens and 24 full-vocab positions are fixed diagnostic slices, not a large general benchmark.
@@ -37,7 +37,7 @@ This follow-up to `experiments/validation_run/` implements the quality compariso
 | --- | --- |
 | `official-base-tp2` | Official Mistral base checkpoint, TP2 — reference |
 | `official-base-tp1` | Same checkpoint, TP1 — parallelism control |
-| `single-bf16-2258` | NVFP4-Spark, single MXFP8 dense set, BF16 target head |
+| `single-mxfp8-2258` | NVFP4-Spark, single MXFP8 dense set, MXFP8 target head (erratum: previously mislabeled BF16) |
 | `single-nvfp4-2310` | NVFP4-Spark, single MXFP8 dense set, NVFP4 target head |
 | `dual-bf16-1943` | NVFP4-Spark, dual NVFP4 decode/verify dense weights, BF16 target head |
 | `dual-0036` | NVFP4-Spark, dual NVFP4 decode/verify dense weights, NVFP4 target head (production) |

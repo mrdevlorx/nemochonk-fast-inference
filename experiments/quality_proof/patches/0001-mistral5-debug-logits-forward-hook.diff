@@ -1,0 +1,49 @@
+--- /tmp/decoder.py.orig	2026-12-27 06:09:40.053079368 +0100
++++ recipes/hyperflare_recipes/recipes/mistral5/decoder.py	2026-12-27 06:10:40.897041911 +0100
+@@ -111,6 +111,38 @@
+         return total
+ 
+ 
++def _quality_maybe_dump_logits(decoder, logits):
++    """Quality-study-only forward hook: dump raw full-vocabulary logits on demand.
++
++    Active only when NEMOCHONK_QUALITY_LOGIT_DUMP names a directory containing
++    an ENABLE marker file. Never runs during CUDA graph capture. This is a
++    diagnostic path, not used by production serving cores.
++    """
++    import os, time, uuid
++    import numpy as np
++    directory = os.environ.get("NEMOCHONK_QUALITY_LOGIT_DUMP")
++    if not directory or not os.path.exists(os.path.join(directory, "ENABLE")):
++        return
++    if torch.cuda.is_current_stream_capturing():
++        return
++    try:
++        meta = decoder.metadata
++        row_indices = meta.logit_row_indices
++        rec = {
++            "pid": os.getpid(), "time_ns": time.time_ns(), "mode": getattr(decoder, "mode", "?"),
++            "logits": logits.detach().to("cpu", torch.float32).numpy(),
++            "token_ids": meta.token_ids.detach().to("cpu").numpy().astype("int32"),
++            "logit_row_indices": None if row_indices is None else row_indices.detach().to("cpu").numpy().astype("int64"),
++        }
++        name = "dump_%d_%d_%s.npz" % (os.getpid(), time.time_ns(), uuid.uuid4().hex[:8])
++        np.savez_compressed(os.path.join(directory, name), **rec)
++    except Exception as exc:
++        try:
++            with open(os.path.join(directory, "dump_errors.log"), "a") as fh:
++                fh.write(repr(exc) + "\n")
++        except Exception:
++            pass
++
+ @dataclass(frozen=True)
+ class Mistral5Metadata:
+     """Fixed-address device metadata for one Mistral 5 decoder pass."""
+@@ -1370,6 +1402,7 @@
+             logits = self.lm_head(scratch.selected_hidden)
+         else:
+             logits = self.lm_head(final_hidden)
++        _quality_maybe_dump_logits(self, logits)
+         return logits, final_hidden
+ 
+     def close(self) -> None:

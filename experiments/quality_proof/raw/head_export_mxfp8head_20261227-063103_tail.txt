@@ -1,0 +1,24 @@
+--- luna ---
+[ STARTED  ] Wait for tensor-parallel hosts.
+
+--- anna ---
+Traceback (most recent call last):
+  File "/home/dev/.local/share/eurokitty/engines/hyperflare/core/.venv/bin/ignition", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/cli.py", line 15, in main
+    return ignition_main(
+           ^^^^^^^^^^^^^^
+  File "/home/dev/.local/share/eurokitty/engines/hyperflare/core/ignition/cli/__init__.py", line 639, in main
+    return args.handler(args) or 0
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.local/share/eurokitty/engines/hyperflare/core/ignition/cli/serve.py", line 1445, in join
+    control, executor, b12x_environment = knock(
+                                          ^^^^^^
+  File "/home/dev/.local/share/eurokitty/engines/hyperflare/core/ignition/preparation/host_ranks.py", line 1514, in knock
+    control, reply = connect(
+                     ^^^^^^^^
+  File "/home/dev/.local/share/eurokitty/engines/hyperflare/core/ignition/preparation/host_ranks.py", line 1466, in connect
+    raise RuntimeError(f"rank zero rejected rank {rank}: {challenge.get('reason')}")
+RuntimeError: rank zero rejected rank 1: source identity differs from rank zero's; every host must run the same checkout
+

@@ -1,0 +1,24 @@
+--- /home/dev/nemochonk-validation/weights.py.before_mxfp8head_20261227	2026-12-27 06:30:32.203009324 +0100
++++ /home/dev/.local/share/eurokitty/engines/hyperflare/recipes/hyperflare_recipes/recipes/mistral5/weights.py	2026-12-27 06:30:40.541365661 +0100
+@@ -609,12 +609,15 @@
+             if manifest.config.dense_nvfp4_enabled:
+                 # The NVFP4-Spark checkpoint stores the 262k vocabulary head in
+                 # group-16 NVFP4. After the NVFP4 draft head has been derived
+-                # from the BF16 shard, quantize the target head to NVFP4 as
+-                # well: the verification projection then streams half the
+-                # MXFP8 bytes (~805 MB/rank of BF16 before the first repack).
+-                from hyperflare_recipes.components.vocabulary import nvfp4_draft_head
+-
+-                lm_head = nvfp4_draft_head(lm_head.contiguous(), rows_per_chunk=1024)
++                # from the BF16 shard, quantize the target head as selected.
++                # Quality-study flag: NEMOCHONK_TARGET_HEAD_MXFP8=1 keeps the
++                # target head in MXFP8; default remains NVFP4.
++                import os
++                from hyperflare_recipes.components.vocabulary import mxfp8_draft_head, nvfp4_draft_head
++                if os.environ.get("NEMOCHONK_TARGET_HEAD_MXFP8") == "1":
++                    lm_head = mxfp8_draft_head(lm_head.contiguous(), rows_per_chunk=1024)
++                else:
++                    lm_head = nvfp4_draft_head(lm_head.contiguous(), rows_per_chunk=1024)
+         steering = (
+             SteeringSidecarV2.load(
+                 steering_sidecar,

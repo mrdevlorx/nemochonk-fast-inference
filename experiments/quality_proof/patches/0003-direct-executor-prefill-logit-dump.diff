@@ -1,0 +1,32 @@
+--- /tmp/direct_executor.py.orig	2026-12-27 06:14:03.819254904 +0100
++++ core/ignition/direct/executor.py	2026-12-27 06:17:48.161473571 +0100
+@@ -154,6 +154,29 @@
+                 self.model.graphs[name].replay()
+             self.finished.record(self.stream)
+         self.finished.synchronize()
++        import os, time
++        _qdir = os.environ.get("NEMOCHONK_QUALITY_LOGIT_DUMP")
++        if _qdir and os.path.exists(os.path.join(_qdir, "ENABLE")):
++            with open(os.path.join(_qdir, "resource_probe.txt"), "a") as _fp:
++                _fp.write("STEP graph=%r model=%r resources=%d\n" % (name, type(self.model), len(self.model.resources)))
++                if name.startswith("prefill"):
++                    import numpy as np
++                    for _ri, _r in enumerate(self.model.resources):
++                        _vals = list(_r.values()) if isinstance(_r, dict) else [_r]
++                        for _v in _vals:
++                            _parts = _v if isinstance(_v, tuple) else (_v,)
++                            for _o in _parts:
++                                if type(_o).__name__ != "PreparedMistral5Decoder":
++                                    continue
++                                _scr = getattr(_o, "scratch", None)
++                                _lg = getattr(_scr, "logits", None) if _scr is not None else None
++                                if _lg is None or getattr(_o, "mode", None) != "prefill":
++                                    continue
++                                _fn = os.path.join(_qdir, "logits_%s_%d.npz" % (name, time.time_ns()))
++                                np.savez_compressed(_fn, logits=_lg.detach().to("cpu", torch.float32).numpy().copy(),
++                                    token_ids=_o.metadata.token_ids.detach().to("cpu").numpy().copy(),
++                                    graph=np.array(name))
++                                _fp.write("  dumped decoder res=%d mode=%r logits=%r file=%s\n" % (_ri, getattr(_o, "mode", None), tuple(_lg.shape), _fn))
+         for runtime in self.health:
+             runtime.check_health()
+         # Helios rounds the event interval to nanoseconds half away from zero.

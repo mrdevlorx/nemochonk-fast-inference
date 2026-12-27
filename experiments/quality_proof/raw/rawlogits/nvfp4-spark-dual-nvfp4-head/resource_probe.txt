@@ -1,0 +1,96 @@
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348915704087747.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348915939491479.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348916196132701.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348916429386965.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348946962334206.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348947184927224.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348947407912689.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348947644767991.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348947876496932.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348948133369566.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348948382761539.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348948636294643.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348948879104465.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348949131740994.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348949370254870.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348949602376020.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348949855137925.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348950096331846.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348950348466057.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348950579482408.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348950819028780.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348951044162148.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348951272113449.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='init1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+STEP graph='prefill128' model=<class 'ignition.preparation.model.PreparedModel'> resources=31
+  dumped decoder res=27 mode='prefill' logits=(1, 262144) file=/home/dev/nemochonk-validation/qlogit_dual/logits_prefill128_1798348951519869490.npz
+STEP graph='snapshot1' model=<class 'ignition.preparation.model.PreparedModel'> resources=31

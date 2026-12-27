@@ -1,0 +1,94 @@
+--- /tmp/direct_server.py.orig	2026-12-27 06:12:36.932314462 +0100
++++ core/ignition/direct/server.py	2026-12-27 06:16:03.989308003 +0100
+@@ -48,8 +48,18 @@
+     def __init__(self, server_config):
+         from transformers import PreTrainedTokenizerFast
+ 
+-        directory = Path(server_config["assets"]["tokenizer"]["path"]).parent
+-        self.tokenizer = PreTrainedTokenizerFast.from_pretrained(directory, local_files_only=True)
++        tokenizer_asset = server_config["assets"]["tokenizer"]
++        if "path" in tokenizer_asset:
++            directory = Path(tokenizer_asset["path"]).parent
++            self.tokenizer = PreTrainedTokenizerFast.from_pretrained(directory, local_files_only=True)
++        else:
++            from tokenizers import Tokenizer
++
++            raw = Tokenizer.from_str(tokenizer_asset["text"])
++            self.tokenizer = PreTrainedTokenizerFast(tokenizer_object=raw)
++            template_asset = server_config["assets"].get("chat_template") or {}
++            if template_asset.get("text") is not None:
++                self.tokenizer.chat_template = template_asset["text"]
+         self.eos = set(server_config["frontend"]["eos_token_ids"])
+ 
+     def render(self, body):
+@@ -188,10 +198,13 @@
+             def do_POST(self):
+                 length = int(self.headers.get("Content-Length") or 0)
+                 body = self.rfile.read(length)
+-                if self.path != "/v1/chat/completions":
++                if self.path == "/v1/chat/completions":
++                    status, payload = server.chat(body)
++                elif self.path == "/v1/completions":
++                    status, payload = server.complete(body)
++                else:
+                     self._send(404, {"error": {"message": f"no route {self.path}", "type": "not_found"}})
+                     return
+-                status, payload = server.chat(body)
+                 self._send(status, payload)
+ 
+         return Handler
+@@ -247,6 +260,54 @@
+                      "choices": [{"index": 0, "message": message, "finish_reason": request.finish_reason}],
+                      "usage": usage, "flare_direct": diagnostics}
+ 
++    def complete(self, raw):
++        """Minimal non-streaming completion route for diagnostic raw-token prompts."""
++        try:
++            body = json.loads(raw)
++            if not isinstance(body, dict):
++                raise AdmissionError("the request body must be a JSON object")
++            if body.get("stream"):
++                raise AdmissionError("direct diagnostic serving answers non-streaming requests only")
++            if body.get("n", 1) != 1:
++                raise AdmissionError("direct diagnostic serving returns one choice")
++            prompt_raw = body.get("prompt")
++            if isinstance(prompt_raw, list) and all(isinstance(x, int) and not isinstance(x, bool) for x in prompt_raw):
++                prompt = [int(x) for x in prompt_raw]
++            elif isinstance(prompt_raw, str):
++                prompt = [int(x) for x in self.frontend.tokenizer.encode(prompt_raw, add_special_tokens=False)]
++            else:
++                raise AdmissionError("prompt must be a token-ID list or string")
++            limit = body.get("max_tokens", body.get("max_completion_tokens"))
++            if limit is None:
++                limit = 1
++            if isinstance(limit, bool) or not isinstance(limit, int):
++                raise AdmissionError("the output limit must be an integer")
++            request = Request(
++                next(self.identities), prompt, limit, _sampling(body, self.defaults),
++                ignore_eos=bool(body.get("ignore_eos", False)))
++            self.scheduler.validate(request)
++        except (AdmissionError, ValueError, TypeError) as error:
++            return 400, {"error": {"message": str(error), "type": "invalid_request_error"}}
++        if self.failure is not None:
++            return 503, {"error": {"message": f"direct execution stopped: {self.failure}", "type": "unavailable"}}
++        submission = _Submission(request)
++        self.inbox.put(submission)
++        submission.done.wait()
++        request = submission.request
++        usage = {"prompt_tokens": len(prompt), "completion_tokens": len(request.generated),
++                 "total_tokens": len(prompt) + len(request.generated)}
++        diagnostics = {"execution": "eager" if self.eager else "graph replay", "request": request.ident,
++                       "speculative_rounds": request.rounds, "reused_tokens": request.reused}
++        if request.error is not None:
++            return 500, {"error": {"message": str(request.error), "type": "execution_error"},
++                         "usage": usage, "flare_direct": diagnostics}
++        text = self.frontend.tokenizer.decode([t for t in request.generated if t not in self.frontend.eos],
++                                              skip_special_tokens=False)
++        return 200, {"id": f"cmpl-direct-{request.ident}", "object": "text_completion",
++                     "created": int(time.time()), "model": body.get("model") or self.served_names[0],
++                     "choices": [{"text": text, "index": 0, "finish_reason": request.finish_reason}],
++                     "usage": usage, "flare_direct": diagnostics}
++
+     def metrics(self):
+         s = self.scheduler
+         with self.lock:

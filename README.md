@@ -58,6 +58,10 @@ Follow-up with frozen preregistration, an independent held-out corpus and the mi
 - **Engine-level raw logits captured.** 24 prompts × 262,144 float32 logits for official, NVFP4-head and MXFP8-head Spark via a diagnostic single-host graph-replay read of `PreparedMistral5Decoder.scratch.logits`; normalized sum-exp error < 9e-16 and 4/4 exact-context top-1 matches to API vectors. Raw NVFP4-vs-MXFP8 mean symmetric KL 0.01627, top-1 24/24. Scope: exploratory diagnostic, mostly suffix-context, not production TP2; see report and `experiments/quality_proof/patches/`.
 - **Remaining limits:** no official BF16 master, no production TP2 raw-logit dump, local BFCL scoring, high task accuracy limiting power, no MXFP8-head throughput benchmark because quality did not justify switching. Production refs restored to `0036`/`0037`, health 200. Old study erratum remains: core 2258 used MXFP8, not BF16.
 
+### Intelligence follow-up — 29.12.2026
+
+Harder public reasoning/knowledge test to check whether the 5.2 % PPL gap shows up as a capability gap: [MMLU-Pro follow-up](experiments/intelligence_test_20261229/REPORT.md). Fixed stratified sample of **420 questions × 3 seeds per arm** (14 categories, public MMLU-Pro test split). Current NVFP4-head core scored **72.381 %** vs official TP1 **73.968 %**, paired task-bootstrap difference **−1.587 pp** 95 % CI **−4.048 … +0.794**. Point estimate is lower, but no statistically clear general deficit; CI also does not establish equality. One of 14 unadjusted category comparisons (psychology −8.89 pp) excludes zero and is only a replication candidate. All 1,260 requests per arm returned HTTP 200, zero parse failures. This is a benchmark, not an IQ score; limits and protocol are in the report.
+
 ## Feature list — every active optimization
 
 **Throughput and decode**

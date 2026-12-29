@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "protocol": "PROTOCOL.md",
+  "sample_sha256": "ea599838411f82b54238e5c0ce713914dfd8753fb4a8f0b636102a64a5ee6eff",
+  "arms": {
+    "current-nvfp4-0036": {
+      "results": 1260,
+      "http_non200": 0,
+      "invalid_parse": 0,
+      "passed": 912,
+      "accuracy": 0.7238095238095238,
+      "seeds": [
+        8101,
+        8102,
+        8103
+      ]
+    },
+    "official-base-tp1": {
+      "results": 1260,
+      "http_non200": 0,
+      "invalid_parse": 0,
+      "passed": 932,
+      "accuracy": 0.7396825396825397,
+      "seeds": [
+        8101,
+        8102,
+        8103
+      ]
+    }
+  },
+  "paired": {
+    "current_minus_official": -0.015873015873015872,
+    "ci95": [
+      -0.04047619047619048,
+      0.007936507936507938
+    ],
+    "bootstrap": 20000,
+    "cluster": "420 tasks with replacement, three seed results per sampled task"
+  },
+  "per_seed": [
+    {
+      "seed": 8101,
+      "accuracy_current-nvfp4-0036": 0.7357142857142858,
+      "accuracy_official-base-tp1": 0.7333333333333333
+    },
+    {
+      "seed": 8102,
+      "accuracy_current-nvfp4-0036": 0.7238095238095238,
+      "accuracy_official-base-tp1": 0.7404761904761905
+    },
+    {
+      "seed": 8103,
+      "accuracy_current-nvfp4-0036": 0.7119047619047619,
+      "accuracy_official-base-tp1": 0.7452380952380953
+    }
+  ],
+  "categories": [
+    {
+      "category": "biology",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.9333333333333333,
+      "official_accuracy": 0.9,
+      "delta_current_minus_official_pp": 3.3333333333333335,
+      "delta_ci95_pp": [
+        0.0,
+        8.88888888888889
+      ]
+    },
+    {
+      "category": "business",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.7222222222222221,
+      "official_accuracy": 0.7333333333333333,
+      "delta_current_minus_official_pp": -1.1111111111111116,
+      "delta_ci95_pp": [
+        -10.0,
+        6.666666666666668
+      ]
+    },
+    {
+      "category": "chemistry",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.7444444444444446,
+      "official_accuracy": 0.7222222222222221,
+      "delta_current_minus_official_pp": 2.222222222222222,
+      "delta_ci95_pp": [
+        -5.555555555555556,
+        10.000000000000002
+      ]
+    },
+    {
+      "category": "computer science",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.7555555555555554,
+      "official_accuracy": 0.7555555555555554,
+      "delta_current_minus_official_pp": 0.0,
+      "delta_ci95_pp": [
+        -8.888888888888888,
+        6.666666666666667
+      ]
+    },
+    {
+      "category": "economics",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.8555555555555555,
+      "official_accuracy": 0.8333333333333334,
+      "delta_current_minus_official_pp": 2.222222222222223,
+      "delta_ci95_pp": [
+        -5.555555555555555,
+        11.111111111111112
+      ]
+    },
+    {
+      "category": "engineering",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.5888888888888888,
+      "official_accuracy": 0.6111111111111112,
+      "delta_current_minus_official_pp": -2.2222222222222223,
+      "delta_ci95_pp": [
+        -10.0,
+        5.555555555555555
+      ]
+    },
+    {
+      "category": "health",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.7888888888888889,
+      "official_accuracy": 0.8333333333333334,
+      "delta_current_minus_official_pp": -4.444444444444446,
+      "delta_ci95_pp": [
+        -15.555555555555554,
+        5.5555555555555545
+      ]
+    },
+    {
+      "category": "history",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.5,
+      "official_accuracy": 0.5444444444444444,
+      "delta_current_minus_official_pp": -4.444444444444443,
+      "delta_ci95_pp": [
+        -15.555555555555554,
+        5.555555555555556
+      ]
+    },
+    {
+      "category": "law",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.6666666666666665,
+      "official_accuracy": 0.7222222222222222,
+      "delta_current_minus_official_pp": -5.555555555555556,
+      "delta_ci95_pp": [
+        -17.77777777777778,
+        6.666666666666668
+      ]
+    },
+    {
+      "category": "math",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.7777777777777776,
+      "official_accuracy": 0.8333333333333334,
+      "delta_current_minus_official_pp": -5.555555555555556,
+      "delta_ci95_pp": [
+        -15.555555555555555,
+        3.3333333333333335
+      ]
+    },
+    {
+      "category": "other",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.711111111111111,
+      "official_accuracy": 0.6555555555555557,
+      "delta_current_minus_official_pp": 5.555555555555555,
+      "delta_ci95_pp": [
+        -2.222222222222221,
+        12.222222222222223
+      ]
+    },
+    {
+      "category": "philosophy",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.8222222222222223,
+      "official_accuracy": 0.8333333333333334,
+      "delta_current_minus_official_pp": -1.1111111111111107,
+      "delta_ci95_pp": [
+        -7.777777777777778,
+        4.444444444444446
+      ]
+    },
+    {
+      "category": "physics",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.611111111111111,
+      "official_accuracy": 0.6333333333333333,
+      "delta_current_minus_official_pp": -2.2222222222222223,
+      "delta_ci95_pp": [
+        -14.444444444444446,
+        10.0
+      ]
+    },
+    {
+      "category": "psychology",
+      "tasks": 30,
+      "seeds": 3,
+      "current_accuracy": 0.6555555555555554,
+      "official_accuracy": 0.7444444444444442,
+      "delta_current_minus_official_pp": -8.888888888888888,
+      "delta_ci95_pp": [
+        -16.666666666666664,
+        -2.2222222222222214
+      ]
+    }
+  ],
+  "interpretation": "Exploratory capability check, not a formal IQ score or confirmatory production gate."
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+### 2026-12-29 — MMLU-Pro intelligence follow-up
+
+- Added `experiments/intelligence_test_20261229/`: frozen MMLU-Pro protocol, 420-question stratified sample × seeds 8101/8102/8103, raw responses for current NVFP4-head production and official TP1.
+- Current 912/1,260 = **72.381 %**; official 932/1,260 = **73.968 %**; paired −1.587 pp, task-bootstrap 95 % CI −4.048…+0.794. No clear general deficit, but no equivalence proof; one of 14 unadjusted categories (`psychology` −8.89 pp) excludes zero.
+- All 1,260 requests per arm HTTP 200, zero invalid parses. Production restored to `0036/0037`, `/health` 200.
+
 ### 2026-12-27 — strict quality proof and target-head decision
 
 - Added `experiments/quality_proof/`: frozen preregistration, independent 8,192-token four-domain PPL corpus, 540-task × 3-seed confirmatory bank, paired bootstrap intervals and predefined switch/retain/abort gates. Commit `fbd6fb0` froze the protocol before confirmatory requests.

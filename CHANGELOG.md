@@ -1,5 +1,12 @@
 # Changelog
 
+### 2026-12-29 — container runtime migration
+
+- Added `deploy/docker/`: Ubuntu 24.04 runtime Dockerfile, host-binary image builder, and rank 0/1 container launcher (host networking, GPUs, RDMA devices, cache/config bind mounts, UID 1000, `unless-stopped`).
+- Production on luna and anna now runs as Docker container `nemochonk-hyperflare`; host systemd user units are stopped and disabled. Both containers passed health, model ID and chat generation checks. A full reboot auto-started both containers and `/health` returned 200.
+- Fixed blocker caused by unattended upgrade: nodes had booted kernel `7.0.0-1027-nvidia` module `580.196.07` while userspace was `580.196.11`; rebooted both to `7.0.0-1028-nvidia` / driver `580.196.11`. Revalidated `nvidia-smi`, `nvidia-persistenced`, and `docker run --gpus all`.
+- Added container migration report and raw Docker evidence under `experiments/container_runtime_20261229/`.
+
 ### 2026-12-29 — MMLU-Pro intelligence follow-up
 
 - Added `experiments/intelligence_test_20261229/`: frozen MMLU-Pro protocol, 420-question stratified sample × seeds 8101/8102/8103, raw responses for current NVFP4-head production and official TP1.

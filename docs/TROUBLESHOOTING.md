@@ -28,6 +28,10 @@ Export compiles and tunes a new core; it is not a cheap load. Ensure the units a
 
 ## Serving fails or picks the wrong core
 
+### Container fails: `open /run/nvidia-persistenced/socket: no such file or directory`; host `nvidia-smi` says `Driver/library version mismatch`
+
+An unattended `apt full-upgrade` can install a new kernel module and userspace NVIDIA libraries while the host is still running the old kernel. In the lab this happened on 29.12.2026: booted kernel `7.0.0-1027-nvidia` had module `580.196.07`, while `/usr/lib/.../libcuda.so.580.196.11` and `libnvidia-ml.so.580.196.11` were installed. An already-running `flare` process kept the deleted `.07` libraries mapped, so it still served; new Docker containers and `nvidia-smi` failed because new processes resolved the mismatched `.11` libraries and `nvidia-persistenced` had stopped. Reboot both nodes to the installed new kernel (`7.0.0-1028-nvidia`), then verify `nvidia-smi`, `systemctl is-active nvidia-persistenced` and `docker run --rm --gpus all ... nvidia-smi` before starting containers. Do not debug the container while host driver/library versions disagree.
+
 ### `model entry … is not published`
 
 The core ref on one host points to a core name that is not in the local core directory. `~/.cache/flare/cores/refs/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark` must contain the same core name on luna and anna, and that directory must exist below `~/.cache/flare/cores/models/…`. After a manual move/copy, fix the ref; do not rely on the latest timestamp if you moved an old core.

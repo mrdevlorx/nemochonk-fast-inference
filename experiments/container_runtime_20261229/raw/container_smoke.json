@@ -1,0 +1,137 @@
+[
+  {
+    "wall_s": 0.8759477138519287,
+    "status": 200,
+    "response": {
+      "id": "chatcmpl-f85d9f86cecffd53-4",
+      "object": "chat.completion",
+      "created": 1798578200,
+      "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The sky is blue because air molecules scatter shorter wavelengths of sunlight\u2014especially blue and violet\u2014more strongly than longer wavelengths like red. This is called **Rayleigh scattering**. Although some violet is scattered, our eyes are less sensitive to it and some is absorbed in the upper atmosphere, so the sky appears blue.",
+            "reasoning_content": "I need respond concise explanation why sky blue. Should formulate accurate: sunlight contains all colors; atmosphere molecules scatter shorter wavelengths more strongly via Rayleigh scattering, proportional"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 96,
+        "total_tokens": 122,
+        "prompt_tokens_details": {
+          "cached_tokens": 26
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      },
+      "timings": {
+        "cache_n": 26,
+        "prompt_n": 0,
+        "prompt_ms": 3.015394,
+        "prompt_per_token_ms": 0.0,
+        "prompt_per_second": 0.0,
+        "predicted_n": 96,
+        "predicted_ms": 825.378998,
+        "predicted_per_token_ms": 8.688199978947369,
+        "predicted_per_second": 115.09863981297958,
+        "draft_n": 69,
+        "draft_n_accepted": 44
+      }
+    }
+  },
+  {
+    "wall_s": 1.091081142425537,
+    "status": 200,
+    "response": {
+      "id": "chatcmpl-f85d9f86cecffd53-5",
+      "object": "chat.completion",
+      "created": 1798578200,
+      "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Sunlight contains all visible colors. As it passes through Earth\u2019s atmosphere, tiny gas molecules scatter shorter wavelengths\u2014especially blue and violet\u2014much more strongly than longer wavelengths like red. This is called **Rayleigh scattering**. Blue light is scattered across the sky toward your eyes, while violet is scattered even more but is less visible to human eyes and some is absorbed in the upper atmosphere, so the sky appears blue.",
+            "reasoning_content": "I need respond concise explanation why sky blue. Should formulate accurate: Rayleigh scattering sunlight by air molecules, shorter wavelengths blue/violet scatter more strongly (~1"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 117,
+        "total_tokens": 143,
+        "prompt_tokens_details": {
+          "cached_tokens": 26
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      },
+      "timings": {
+        "cache_n": 26,
+        "prompt_n": 0,
+        "prompt_ms": 2.935857,
+        "prompt_per_token_ms": 0.0,
+        "prompt_per_second": 0.0,
+        "predicted_n": 117,
+        "predicted_ms": 1058.353574,
+        "predicted_per_token_ms": 9.123737706896552,
+        "predicted_per_second": 109.6042030279004,
+        "draft_n": 90,
+        "draft_n_accepted": 48
+      }
+    }
+  },
+  {
+    "wall_s": 0.8102419376373291,
+    "status": 200,
+    "response": {
+      "id": "chatcmpl-f85d9f86cecffd53-6",
+      "object": "chat.completion",
+      "created": 1798578202,
+      "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The sky is blue because air molecules scatter sunlight through **Rayleigh scattering**. Shorter wavelengths, especially blue and violet light, are scattered much more strongly than longer red wavelengths. We mostly see blue because our eyes are less sensitive to violet, and some violet is absorbed in the upper atmosphere.",
+            "reasoning_content": "I need respond concise explanation why sky blue. I'll formulate. Rayleigh scattering: sunlight interacts with air molecules much smaller than wavelength, scattering shorter wavelengths more"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 93,
+        "total_tokens": 119,
+        "prompt_tokens_details": {
+          "cached_tokens": 26
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        }
+      },
+      "timings": {
+        "cache_n": 26,
+        "prompt_n": 0,
+        "prompt_ms": 2.7092,
+        "prompt_per_token_ms": 0.0,
+        "prompt_per_second": 0.0,
+        "predicted_n": 93,
+        "predicted_ms": 777.183702,
+        "predicted_per_token_ms": 8.44764893478261,
+        "predicted_per_second": 118.37613136154005,
+        "draft_n": 74,
+        "draft_n_accepted": 46
+      }
+    }
+  }
+]

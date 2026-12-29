@@ -236,6 +236,8 @@ Put the 64-character hex value into `FLARE_DEV_FINGERPRINT` in the env file on b
 
 ## 6. Install and start the units
 
+**Lab migration 29.12.2026:** current production uses Docker containers on both hosts instead of these user units. The user units are stopped/disabled and retained for rollback. Use [`deploy/docker/README.md`](../deploy/docker/README.md) for the container build/run commands and [`experiments/container_runtime_20261229/REPORT.md`](../experiments/container_runtime_20261229/REPORT.md) for the evidence. The clock unit remains active. Both hosts now boot `7.0.0-1028-nvidia` with driver `580.196.11`, not the historical `1027/.07` combination in the prerequisites table. The rest of this section is the original host-unit procedure.
+
 On both hosts:
 
 ```bash

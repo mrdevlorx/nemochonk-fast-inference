@@ -1,0 +1,64 @@
+[
+    {
+        "Id": "sha256:27be3635121af86dbe923c6a384ed9f3dafdfab063d6bfdb5c77a99747089460",
+        "RepoTags": [
+            "nemochonk-hyperflare-runtime:20261229"
+        ],
+        "RepoDigests": [
+            "nemochonk-hyperflare-runtime@sha256:27be3635121af86dbe923c6a384ed9f3dafdfab063d6bfdb5c77a99747089460"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-29T21:58:46.165537554+01:00",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive",
+                "HOME=/home/dev",
+                "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+                "NVIDIA_VISIBLE_DEVICES=all",
+                "NVIDIA_DRIVER_CAPABILITIES=compute,utility"
+            ],
+            "Entrypoint": [
+                "/opt/nemochonk/bin/flare"
+            ],
+            "WorkingDir": "/home/dev/.local/share/eurokitty",
+            "Labels": {
+                "org.opencontainers.image.revision": "unknown",
+                "org.opencontainers.image.source": "https://github.com/mrdevlorx/nemochonk-fast-inference",
+                "org.opencontainers.image.title": "NemoChonk Hyperflare runtime",
+                "org.opencontainers.image.version": "24.04"
+            }
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 53415137,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:93bb92b1d7d14f0b2945b4a1bc21a15e87da69aef1297b9f5bc3de72e72e8791",
+                "sha256:ada6069350b28448b3f86fd30ba7ab45e35c4a30f626155e7452cb555d183ec1",
+                "sha256:d9eb04b4b7dc8ed1bea8373a2a3a3eee3cc86e718614b7b0f91b9ed289c4503a",
+                "sha256:130c8120465e7b56eaf1a1382fff12c969d4c63a522b65d549505e6f5e56882b",
+                "sha256:ea9f1a5d0ea423e4f1a6522e88ce20782e087a07ca4ed74b80471ba1121a73b4",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-29T20:58:47.483709524Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:27be3635121af86dbe923c6a384ed9f3dafdfab063d6bfdb5c77a99747089460",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "dotynarar31n2p4w4ccxyadk1",
+                    "CreatedAt": "2026-12-29T21:58:47.793920246+01:00"
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,165 @@
+{
+  "luna": {
+    "id": "335d038dda150a94f4620b62f4431b63699b1d1b84079092d1771badff477cd2",
+    "image": "sha256:27be3635121af86dbe923c6a384ed9f3dafdfab063d6bfdb5c77a99747089460",
+    "name": "/nemochonk-hyperflare",
+    "user": "1000:1000",
+    "cmd": [
+      "run",
+      "NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+      "--served-model-name",
+      "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+      "--host",
+      "100.64.0.7",
+      "--port",
+      "8000",
+      "--no-advertise",
+      "--offline",
+      "--dangerously-approve-key",
+      "2206cdcb48940d6ae08182d3abd00c84c82a8b4e3748a66d77d7b6f7dae47b65",
+      "--dangerously-accept-publisher",
+      "local-development",
+      "--rank",
+      "0",
+      "--rendezvous",
+      "10.10.10.2:29800",
+      "--tensor-parallel",
+      "2",
+      "--roce-ring",
+      "--rendezvous-token-file",
+      "/home/dev/.config/flare/rendezvous.token",
+      "--max-concurrency",
+      "16",
+      "--mtp-draft-tokens",
+      "3",
+      "--memory-limit",
+      "-8G"
+    ],
+    "started_at": "2026-12-29T21:04:13.510339744Z",
+    "restart_policy": "unless-stopped",
+    "network_mode": "host",
+    "runtime": "runc",
+    "mounts": [
+      [
+        "/home/dev/.cache/flare",
+        "/home/dev/.cache/flare",
+        true
+      ],
+      [
+        "/home/dev/.config/flare",
+        "/home/dev/.config/flare",
+        true
+      ]
+    ],
+    "devices": [
+      {
+        "PathOnHost": "/dev/infiniband",
+        "PathInContainer": "/dev/infiniband",
+        "CgroupPermissions": "rwm"
+      }
+    ],
+    "device_requests": [
+      {
+        "Driver": "",
+        "Count": -1,
+        "DeviceIDs": null,
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": {}
+      }
+    ],
+    "cap_add": [
+      "CAP_IPC_LOCK"
+    ],
+    "ulimits": [
+      {
+        "Name": "memlock",
+        "Hard": -1,
+        "Soft": -1
+      },
+      {
+        "Name": "nofile",
+        "Hard": 524288,
+        "Soft": 524288
+      }
+    ]
+  },
+  "anna": {
+    "id": "e4d7170945e584b96a32ecb570f4cf16c0a7cfd6b9a7666de309e80487080d5f",
+    "image": "sha256:3647e37c95a1ea0ae117afec9937a958baf34a62739119c76ab5d188c9cb7d85",
+    "name": "/nemochonk-hyperflare",
+    "user": "1000:1000",
+    "cmd": [
+      "run",
+      "--rank",
+      "1",
+      "--rendezvous",
+      "10.10.10.2:29800",
+      "--tensor-parallel",
+      "2",
+      "--roce-ring",
+      "--rendezvous-token-file",
+      "/home/dev/.config/flare/rendezvous.token",
+      "--max-concurrency",
+      "16",
+      "--mtp-draft-tokens",
+      "3",
+      "--memory-limit",
+      "-8G"
+    ],
+    "started_at": "2026-12-29T21:04:12.792343856Z",
+    "restart_policy": "unless-stopped",
+    "network_mode": "host",
+    "runtime": "runc",
+    "mounts": [
+      [
+        "/home/dev/.cache/flare",
+        "/home/dev/.cache/flare",
+        true
+      ],
+      [
+        "/home/dev/.config/flare",
+        "/home/dev/.config/flare",
+        true
+      ]
+    ],
+    "devices": [
+      {
+        "PathOnHost": "/dev/infiniband",
+        "PathInContainer": "/dev/infiniband",
+        "CgroupPermissions": "rwm"
+      }
+    ],
+    "device_requests": [
+      {
+        "Driver": "",
+        "Count": -1,
+        "DeviceIDs": null,
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": {}
+      }
+    ],
+    "cap_add": [
+      "CAP_IPC_LOCK"
+    ],
+    "ulimits": [
+      {
+        "Name": "memlock",
+        "Hard": -1,
+        "Soft": -1
+      },
+      {
+        "Name": "nofile",
+        "Hard": 524288,
+        "Soft": 524288
+      }
+    ]
+  }
+}

@@ -25,6 +25,12 @@ Full-size poster: [`benchmark/poster-2688x2076.png`](benchmark/poster-2688x2076.
 
 **Performance claim scope:** "fast" refers to the measurements in this repository on the described 2× DGX Spark setup. No head-to-head benchmark against vLLM, TensorRT-LLM, llama.cpp or another NemoChonk deployment was run, so this repository does **not** claim "fastest on the market".
 
+## Current runtime — Docker on both Sparks (29.12.2026)
+
+Production now runs in one container per TP2 rank: `nemochonk-hyperflare` on luna (rank 0) and anna (rank 1), image `nemochonk-hyperflare-runtime:20261229`. The old host systemd user units are disabled. Container settings, build/run scripts and rollback: [`deploy/docker/README.md`](deploy/docker/README.md). Migration evidence: [`experiments/container_runtime_20261229/REPORT.md`](experiments/container_runtime_20261229/REPORT.md).
+
+Both hosts were rebooted onto the already-installed `7.0.0-1028-nvidia` kernel and NVIDIA `580.196.11` (the previous boot still had module `580.196.07` versus new userspace libraries). After reboot, Docker GPU injection and `/run/nvidia-persistenced/socket` worked. The containers use host networking, `--gpus all`, `/dev/infiniband`, UID 1000, bind-mounted `~/.cache/flare` and `~/.config/flare`, and `--restart unless-stopped`; a full reboot auto-started both and `/health` returned 200. These are current-runtime facts; the performance numbers above were measured earlier on the host path and have not been re-benchmarked inside the container.
+
 ## Validation run — 25.12.2026
 
 Five follow-up questions were tested with new A/B runs, host telemetry and a report. Full data, method and limitations: [`experiments/validation_run/REPORT.md`](experiments/validation_run/REPORT.md) and [`summary.json`](experiments/validation_run/summary/summary.json).

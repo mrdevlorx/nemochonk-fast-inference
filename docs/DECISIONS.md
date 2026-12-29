@@ -97,6 +97,14 @@ No rejected candidate was folded into the active core. `--native-dense-activatio
 
 **Scope:** the same larger corpus gives official TP1 PPL 3.30216, so NVFP4 and MXFP8 heads are +5.20 % and +4.79 % PPL vs official. This decision does not validate the quantized stack against official quality. Raw engine-level logits were captured for 24 prompts × three variants in a diagnostic single-host graph-replay path; scope and limitations are in the proof report. No throughput test of the MXFP8 head was needed because the quality gate failed.
 
+## D13 — Serve in Docker containers on both Sparks (29.12.2026)
+
+**Chosen:** one Docker container per TP2 rank, with the validated `flare` binary baked into an Ubuntu 24.04 runtime image and host core/config directories bind-mounted. Host systemd user serving units are disabled; the GPU-clock root unit remains. Build/run details: [`deploy/docker/README.md`](../deploy/docker/README.md); migration evidence: [`experiments/container_runtime_20261229/REPORT.md`](../experiments/container_runtime_20261229/REPORT.md).
+
+**Why:** the serving stack is isolated in a container on both luna and anna. The container uses `--network host`, `--gpus all`, `/dev/infiniband`, `IPC_LOCK`/memlock, UID 1000 and read-write mounts for the host core cache and Flare config. No model weights are copied into the image.
+
+**Verified:** both containers passed `/health` 200, model-ID and chat checks. A full reboot of both nodes auto-started both containers under `--restart unless-stopped`, and `/health` returned 200. The unattended 29.12. apt upgrade had advanced kernel/userspace NVIDIA libraries ahead of the running boot; both hosts were rebooted to `7.0.0-1028-nvidia` and driver `580.196.11`, which also restored host `nvidia-smi` and GPU Docker injection. A full throughput benchmark has not yet been repeated after the driver/container change.
+
 ## Open questions (do not hide)
 
 1. The 27.12. proof measured an independent 8,192-token held-out corpus: official TP1 PPL 3.30216, current NVFP4-head 3.47387 (+5.20 %), MXFP8-head 3.46027 (+4.79 %). The prior smaller study had a 3.25 % PPL gap for the current core. The quantized stack still has a real quality gap to the official FP8/MXFP4 checkpoint; no BF16 master is available, the corpus is still narrow, raw engine logits cover only 24 diagnostic prompts, the BFCL protocol is local rather than the official harness, and task accuracy is high enough to limit power. See [`experiments/quality_proof/REPORT.md`](../experiments/quality_proof/REPORT.md).

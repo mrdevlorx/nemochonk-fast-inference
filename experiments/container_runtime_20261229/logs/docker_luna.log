@@ -1,0 +1,149 @@
+[ PENDING  ] Verify core.  0.0s
+[    OK    ] Verify core.  4 signatures · gb10-tp2-cluster (resident)  0.4s
+[ PENDING  ] Verify stored data.  0.0s
+[    OK    ] Verify stored data.  3.3 GiB  3.6s
+[ PENDING  ] Wait for tensor-parallel hosts.  0.0s
+[    OK    ] Wait for tensor-parallel hosts.  1 peer ranks  0.1s
+[ PENDING  ] Distribute rank cores over CX7.  0.0s
+[    OK    ] Distribute rank cores over CX7.  all rank cores verified  1.1s
+[ PENDING  ] Prepare model.  0.0s
+[    OK    ] Prepare model.  1 rank  0.0s
+[ PENDING  ] Initialize GPU.  0.0s
+[    OK    ] Initialize GPU.  GPU 0 · SM121  0.8s
+[ PENDING  ] Allocate model memory.  0.0s
+[    OK    ] Allocate model memory.  34.6 GiB GPU · 0.2 GiB host (overlapping)  1.2s
+[ PENDING  ] Load weights.  0.0s
+[ PENDING  ] Load weights.  29.4 / 30.3 GiB  10.0s
+[    OK    ] Load weights.  30.3 GiB  10.4s
+[ PENDING  ] Prepare kernels.  0.0s
+[    OK    ] Prepare kernels.  1164 kernels · stack 32 B (max 8 B, recorded 1024 B)  0.4s
+[ PENDING  ] Prepare execution.  0.0s
+[    OK    ] Prepare execution.  concurrency 16 · 60 graphs uploaded  0.4s
+[ PENDING  ] Plan cache.  0.0s
+[    OK    ] Plan cache.  per GPU: 36.38 GiB loaded · 72.70 GiB cache budget · reserve 8GiB · 188544 KV pages · 3785 shared snapshot slots · MemFree 80.43 GiB / MemAvailable 80.77 GiB / Cached 1.31 GiB  0.0s
+[ PENDING  ] Allocate cache.  0.0s
+[    OK    ] Allocate cache.  72.6 GiB · 24133632 KV tokens · 3785 shared snapshot slots · limited by memory  5.0s
+[ PENDING  ] Read model configuration.  0.0s
+[    OK    ] Read model configuration.  NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark  0.0s
+[ PENDING  ] Load tokenizer.  0.0s
+[ PENDING  ] Connect RoCE transport.  0.0s
+[    OK    ] Connect RoCE transport.  2 rails per peer (experimental hardware-hairpin ring): rank 1 rocep1s0f1,roceP2p1s0f1  0.1s
+[ PENDING  ] Join host prefix stores.  0.0s
+[    OK    ] Join host prefix stores.  none  0.0s
+[    OK    ] Load tokenizer.  262144 token vocabulary  0.9s
+[ PENDING  ] Start server.  0.0s
+[    OK    ] Start server.  http://100.64.0.7:8000 · 1048576 tokens/request  1.3s
+[    OK    ] Startup complete.  25.4s
+[ PENDING  ] Shut down server.  0.0s
+[  FAILED  ] Shut down server.  0.0s
+Error: native replay did not drain: tensor-parallel peer disconnected
+[ PENDING  ] Verify core.  0.0s
+[    OK    ] Verify core.  4 signatures · gb10-tp2-cluster (resident)  0.2s
+[ PENDING  ] Verify stored data.  0.0s
+[    OK    ] Verify stored data.  3.3 GiB  3.7s
+[ PENDING  ] Wait for tensor-parallel hosts.  0.0s
+[    OK    ] Wait for tensor-parallel hosts.  1 peer ranks  0.0s
+[ PENDING  ] Distribute rank cores over CX7.  0.0s
+[    OK    ] Distribute rank cores over CX7.  all rank cores verified  1.1s
+[ PENDING  ] Prepare model.  0.0s
+[    OK    ] Prepare model.  1 rank  0.0s
+[ PENDING  ] Initialize GPU.  0.0s
+[    OK    ] Initialize GPU.  GPU 0 · SM121  0.7s
+[ PENDING  ] Allocate model memory.  0.0s
+[    OK    ] Allocate model memory.  34.6 GiB GPU · 0.2 GiB host (overlapping)  1.2s
+[ PENDING  ] Load weights.  0.0s
+[ PENDING  ] Load weights.  29.2 / 30.3 GiB  10.0s
+[    OK    ] Load weights.  30.3 GiB  10.5s
+[ PENDING  ] Prepare kernels.  0.0s
+[    OK    ] Prepare kernels.  1164 kernels · stack 32 B (max 8 B, recorded 1024 B)  0.4s
+[ PENDING  ] Prepare execution.  0.0s
+[    OK    ] Prepare execution.  concurrency 16 · 60 graphs uploaded  0.4s
+[ PENDING  ] Plan cache.  0.0s
+[    OK    ] Plan cache.  per GPU: 36.44 GiB loaded · 72.70 GiB cache budget · reserve 8GiB · 188608 KV pages · 3788 shared snapshot slots · MemFree 80.42 GiB / MemAvailable 80.77 GiB / Cached 1.31 GiB  0.0s
+[ PENDING  ] Allocate cache.  0.0s
+[    OK    ] Allocate cache.  72.7 GiB · 24141824 KV tokens · 3788 shared snapshot slots · limited by memory  4.9s
+[ PENDING  ] Read model configuration.  0.0s
+[    OK    ] Read model configuration.  NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark  0.0s
+[ PENDING  ] Load tokenizer.  0.0s
+[ PENDING  ] Connect RoCE transport.  0.0s
+[    OK    ] Connect RoCE transport.  2 rails per peer (experimental hardware-hairpin ring): rank 1 rocep1s0f1,roceP2p1s0f1  0.1s
+[ PENDING  ] Join host prefix stores.  0.0s
+[    OK    ] Join host prefix stores.  none  0.0s
+[    OK    ] Load tokenizer.  262144 token vocabulary  0.9s
+[ PENDING  ] Start server.  0.0s
+[    OK    ] Start server.  http://100.64.0.7:8000 · 1048576 tokens/request  1.3s
+[    OK    ] Startup complete.  25.3s
+[ PENDING  ] Verify core.  0.0s
+[    OK    ] Verify core.  4 signatures · gb10-tp2-cluster (resident)  0.2s
+[ PENDING  ] Verify stored data.  0.0s
+[    OK    ] Verify stored data.  3.3 GiB  3.4s
+[ PENDING  ] Wait for tensor-parallel hosts.  0.0s
+[    OK    ] Wait for tensor-parallel hosts.  1 peer ranks  0.1s
+[ PENDING  ] Distribute rank cores over CX7.  0.0s
+[    OK    ] Distribute rank cores over CX7.  all rank cores verified  1.0s
+[ PENDING  ] Prepare model.  0.0s
+[    OK    ] Prepare model.  1 rank  0.0s
+[ PENDING  ] Initialize GPU.  0.0s
+[    OK    ] Initialize GPU.  GPU 0 · SM121  0.7s
+[ PENDING  ] Allocate model memory.  0.0s
+[    OK    ] Allocate model memory.  34.6 GiB GPU · 0.2 GiB host (overlapping)  1.4s
+[ PENDING  ] Load weights.  0.0s
+[ PENDING  ] Load weights.  29.1 / 30.3 GiB  10.0s
+[    OK    ] Load weights.  30.3 GiB  10.5s
+[ PENDING  ] Prepare kernels.  0.0s
+[    OK    ] Prepare kernels.  1164 kernels · stack 32 B (max 8 B, recorded 1024 B)  0.4s
+[ PENDING  ] Prepare execution.  0.0s
+[    OK    ] Prepare execution.  concurrency 16 · 60 graphs uploaded  0.4s
+[ PENDING  ] Plan cache.  0.0s
+[    OK    ] Plan cache.  per GPU: 36.48 GiB loaded · 72.62 GiB cache budget · reserve 8GiB · 188416 KV pages · 3783 shared snapshot slots · MemFree 80.35 GiB / MemAvailable 80.69 GiB / Cached 1.31 GiB  0.0s
+[ PENDING  ] Allocate cache.  0.0s
+[    OK    ] Allocate cache.  72.5 GiB · 24117248 KV tokens · 3783 shared snapshot slots · limited by memory  5.0s
+[ PENDING  ] Read model configuration.  0.0s
+[    OK    ] Read model configuration.  NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark  0.0s
+[ PENDING  ] Load tokenizer.  0.0s
+[ PENDING  ] Connect RoCE transport.  0.0s
+[    OK    ] Connect RoCE transport.  2 rails per peer (experimental hardware-hairpin ring): rank 1 rocep1s0f1,roceP2p1s0f1  0.1s
+[ PENDING  ] Join host prefix stores.  0.0s
+[    OK    ] Join host prefix stores.  none  0.0s
+[    OK    ] Load tokenizer.  262144 token vocabulary  0.8s
+[ PENDING  ] Start server.  0.0s
+[    OK    ] Start server.  http://100.64.0.7:8000 · 1048576 tokens/request  1.3s
+[    OK    ] Startup complete.  25.4s
+[ PENDING  ] Shut down server.  0.0s
+[    OK    ] Shut down server.  3.7s
+[ PENDING  ] Verify core.  0.0s
+[    OK    ] Verify core.  4 signatures · gb10-tp2-cluster (resident)  0.4s
+[ PENDING  ] Verify stored data.  0.0s
+[    OK    ] Verify stored data.  3.3 GiB  3.1s
+[ PENDING  ] Wait for tensor-parallel hosts.  0.0s
+[    OK    ] Wait for tensor-parallel hosts.  1 peer ranks  0.1s
+[ PENDING  ] Distribute rank cores over CX7.  0.0s
+[    OK    ] Distribute rank cores over CX7.  all rank cores verified  1.1s
+[ PENDING  ] Prepare model.  0.0s
+[    OK    ] Prepare model.  1 rank  0.0s
+[ PENDING  ] Initialize GPU.  0.0s
+[    OK    ] Initialize GPU.  GPU 0 · SM121  0.7s
+[ PENDING  ] Allocate model memory.  0.0s
+[    OK    ] Allocate model memory.  34.6 GiB GPU · 0.2 GiB host (overlapping)  1.2s
+[ PENDING  ] Load weights.  0.0s
+[ PENDING  ] Load weights.  29.2 / 30.3 GiB  10.0s
+[    OK    ] Load weights.  30.3 GiB  10.4s
+[ PENDING  ] Prepare kernels.  0.0s
+[    OK    ] Prepare kernels.  1164 kernels · stack 32 B (max 8 B, recorded 1024 B)  0.4s
+[ PENDING  ] Prepare execution.  0.0s
+[    OK    ] Prepare execution.  concurrency 16 · 60 graphs uploaded  0.4s
+[ PENDING  ] Plan cache.  0.0s
+[    OK    ] Plan cache.  per GPU: 36.24 GiB loaded · 72.55 GiB cache budget · reserve 8GiB · 188288 KV pages · 3780 shared snapshot slots · MemFree 80.60 GiB / MemAvailable 80.63 GiB / Cached 1.01 GiB  0.0s
+[ PENDING  ] Allocate cache.  0.0s
+[    OK    ] Allocate cache.  72.5 GiB · 24100864 KV tokens · 3780 shared snapshot slots · limited by memory  5.0s
+[ PENDING  ] Read model configuration.  0.0s
+[    OK    ] Read model configuration.  NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark  0.0s
+[ PENDING  ] Load tokenizer.  0.0s
+[ PENDING  ] Connect RoCE transport.  0.0s
+[    OK    ] Connect RoCE transport.  2 rails per peer (experimental hardware-hairpin ring): rank 1 rocep1s0f1,roceP2p1s0f1  0.1s
+[ PENDING  ] Join host prefix stores.  0.0s
+[    OK    ] Join host prefix stores.  none  0.0s
+[    OK    ] Load tokenizer.  262144 token vocabulary  0.9s
+[ PENDING  ] Start server.  0.0s
+[    OK    ] Start server.  http://100.64.0.7:8000 · 1048576 tokens/request  1.3s
+[    OK    ] Startup complete.  25.1s

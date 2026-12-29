@@ -1,0 +1,300 @@
+[
+    {
+        "Id": "e4d7170945e584b96a32ecb570f4cf16c0a7cfd6b9a7666de309e80487080d5f",
+        "Created": "2026-12-29T20:58:56.497186974Z",
+        "Path": "/opt/nemochonk/bin/flare",
+        "Args": [
+            "run",
+            "--rank",
+            "1",
+            "--rendezvous",
+            "10.10.10.2:29800",
+            "--tensor-parallel",
+            "2",
+            "--roce-ring",
+            "--rendezvous-token-file",
+            "/home/dev/.config/flare/rendezvous.token",
+            "--max-concurrency",
+            "16",
+            "--mtp-draft-tokens",
+            "3",
+            "--memory-limit",
+            "-8G"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2991,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-29T21:04:12.792343856Z",
+            "FinishedAt": "2026-12-29T21:03:37.827028866Z"
+        },
+        "Image": "sha256:3647e37c95a1ea0ae117afec9937a958baf34a62739119c76ab5d188c9cb7d85",
+        "ResolvConfPath": "/var/lib/docker/containers/e4d7170945e584b96a32ecb570f4cf16c0a7cfd6b9a7666de309e80487080d5f/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/e4d7170945e584b96a32ecb570f4cf16c0a7cfd6b9a7666de309e80487080d5f/hostname",
+        "HostsPath": "/var/lib/docker/containers/e4d7170945e584b96a32ecb570f4cf16c0a7cfd6b9a7666de309e80487080d5f/hosts",
+        "LogPath": "/var/lib/docker/containers/e4d7170945e584b96a32ecb570f4cf16c0a7cfd6b9a7666de309e80487080d5f/e4d7170945e584b96a32ecb570f4cf16c0a7cfd6b9a7666de309e80487080d5f-json.log",
+        "Name": "/nemochonk-hyperflare",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "3",
+                    "max-size": "50m"
+                }
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_IPC_LOCK"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [
+                {
+                    "PathOnHost": "/dev/infiniband",
+                    "PathInContainer": "/dev/infiniband",
+                    "CgroupPermissions": "rwm"
+                }
+            ],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": [
+                {
+                    "Driver": "",
+                    "Count": -1,
+                    "DeviceIDs": null,
+                    "Capabilities": [
+                        [
+                            "gpu"
+                        ]
+                    ],
+                    "Options": {}
+                }
+            ],
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [
+                {
+                    "Name": "memlock",
+                    "Hard": -1,
+                    "Soft": -1
+                },
+                {
+                    "Name": "nofile",
+                    "Hard": 524288,
+                    "Soft": 524288
+                }
+            ],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "/home/dev/.cache/flare",
+                    "Target": "/home/dev/.cache/flare"
+                },
+                {
+                    "Type": "bind",
+                    "Source": "/home/dev/.config/flare",
+                    "Target": "/home/dev/.config/flare"
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/home/dev/.cache/flare",
+                "Destination": "/home/dev/.cache/flare",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/dev/.config/flare",
+                "Destination": "/home/dev/.config/flare",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "anna",
+            "Domainname": "",
+            "User": "1000:1000",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CUDA_DEVICE_ORDER=PCI_BUS_ID",
+                "HOME=/home/dev",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "DEBIAN_FRONTEND=noninteractive",
+                "NVIDIA_VISIBLE_DEVICES=all",
+                "NVIDIA_DRIVER_CAPABILITIES=compute,utility"
+            ],
+            "Cmd": [
+                "run",
+                "--rank",
+                "1",
+                "--rendezvous",
+                "10.10.10.2:29800",
+                "--tensor-parallel",
+                "2",
+                "--roce-ring",
+                "--rendezvous-token-file",
+                "/home/dev/.config/flare/rendezvous.token",
+                "--max-concurrency",
+                "16",
+                "--mtp-draft-tokens",
+                "3",
+                "--memory-limit",
+                "-8G"
+            ],
+            "Image": "nemochonk-hyperflare-runtime:20261229",
+            "Volumes": null,
+            "WorkingDir": "/home/dev/.local/share/eurokitty",
+            "Entrypoint": [
+                "/opt/nemochonk/bin/flare"
+            ],
+            "Labels": {
+                "com.nemochonk.image": "nemochonk-hyperflare-runtime:20261229",
+                "com.nemochonk.role": "rank1",
+                "org.opencontainers.image.revision": "unknown",
+                "org.opencontainers.image.source": "https://github.com/mrdevlorx/nemochonk-fast-inference",
+                "org.opencontainers.image.title": "NemoChonk Hyperflare runtime",
+                "org.opencontainers.image.version": "24.04"
+            },
+            "StopTimeout": 60
+        },
+        "NetworkSettings": {
+            "SandboxID": "c839f699f11b99913701442eb8c27921fbb7678cf40d681e49f6a19e731d8698",
+            "SandboxKey": "/var/run/docker/netns/default",
+            "Ports": {},
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6411ab1ddd14512e436ab21cfaecee3acbe8090ef316848ddcbec7358762f245",
+                    "EndpointID": "8c27bbf4201f4928ad576436414a93a9834336ccc5d62ded873b3ddd15d11d20",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:5e82cc0fc1469fe789f4130031551cee98404f1676977e1040d6bcee0a06f514",
+            "size": 1618,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    }
+]

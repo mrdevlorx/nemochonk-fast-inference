@@ -1,0 +1,41 @@
+{
+  "id": "chatcmpl-5d8b9084e33a7cde-1",
+  "object": "chat.completion",
+  "created": 1798578296,
+  "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "CONTAINER_OK",
+        "reasoning_content": "I will respond with exactly CONTAINER_OK. Should comply. No extra."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 22,
+    "completion_tokens": 21,
+    "total_tokens": 43,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 22,
+    "prompt_ms": 98.069036,
+    "prompt_per_token_ms": 4.457683454545454,
+    "prompt_per_second": 224.33176563497577,
+    "predicted_n": 21,
+    "predicted_ms": 168.67148,
+    "predicted_per_token_ms": 8.433574,
+    "predicted_per_second": 118.57369129624048,
+    "draft_n": 13,
+    "draft_n_accepted": 10
+  }
+}

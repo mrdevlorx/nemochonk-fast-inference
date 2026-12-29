@@ -1,5 +1,7 @@
 # Deployment units
 
+**Current lab runtime (29.12.2026): Docker containers on both nodes.** The systemd user units below are stopped/disabled and retained for rollback. See [`docker/README.md`](docker/README.md) for the active build, launch, verification and rollback commands; the GPU clock root unit remains in use.
+
 These are systemd **user** units for the two serving ranks plus one **root** unit for the persistent GPU clock setting. They are examples from the validated lab (`luna` = rank 0, `anna` = rank 1). They contain `%h` for the user home and env variables from `flare.env`.
 
 ## Files

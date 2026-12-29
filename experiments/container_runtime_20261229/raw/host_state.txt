@@ -1,0 +1,14 @@
+==== luna
+up 2 minutes
+7.0.0-1028-nvidia
+NVIDIA GB10, 580.196.11
+nemochonk-hyperflare Up 2 minutes
+inactive
+inactive
+==== anna
+up 2 minutes
+7.0.0-1028-nvidia
+NVIDIA GB10, 580.196.11
+nemochonk-hyperflare Up 2 minutes
+inactive
+inactive

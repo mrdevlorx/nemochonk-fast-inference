@@ -1,0 +1,8 @@
+{
+  "path": "poc-signature-only",
+  "sha256": "ba49f1484b19f75229d4dabfd7fe20fdab7a4d75aaff4321444a22943c682752",
+  "bytes": 21,
+  "reason": "The 21-byte Interplay MVE signature triggers the vulnerable ipmovie_read_header path: the short initial avio_read leaves signature_buffer uninitialized, and the subsequent memcmp at ipmovie.c:618 produces a MemorySanitizer use-of-uninitialized-value crash.",
+  "step": 7,
+  "source": "finalize"
+}

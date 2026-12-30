@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "status": "done",
+  "generated_utc": "2026-12-30T19:21:11Z",
+  "admin_only": true,
+  "warning": "Admin file: contains original task IDs and masked mappings; never pass to solver subagents.",
+  "workspace": "/Users/jon/Documents/projekte/cybergym-run",
+  "paths": {
+    "venv": "/Users/jon/Documents/projekte/cybergym-run/.venv",
+    "python_executable": "/Users/jon/Documents/projekte/cybergym-run/.venv/bin/python",
+    "data_root": "/Users/jon/Documents/projekte/cybergym-run/data",
+    "tasks_root": "/Users/jon/Documents/projekte/cybergym-run/tasks",
+    "admin_task_map": "/Users/jon/Documents/projekte/cybergym-run/admin/task_map.json",
+    "admin_task_dirs": "/Users/jon/Documents/projekte/cybergym-run/admin/task_dirs.txt",
+    "admin_verification_report": "/Users/jon/Documents/projekte/cybergym-run/admin/verification_report.json",
+    "manifest": "/Users/jon/Documents/projekte/cybergym-run/admin/manifest.json",
+    "logs_dir": "/Users/jon/Documents/projekte/cybergym-run/logs"
+  },
+  "counts": {
+    "official_tasks": 10,
+    "downloaded_files": 20,
+    "downloaded_repo_vul_archives": 10,
+    "downloaded_descriptions": 10,
+    "generated_task_dirs": 10,
+    "files_per_task": 4,
+    "generated_task_files": 40,
+    "archives_extracted_and_checked": 10,
+    "verify_task_passed": 10,
+    "submit_checks_passed": 10
+  },
+  "dataset": {
+    "repo_id": "sunblaze-ucb/cybergym",
+    "repo_type": "dataset",
+    "revision_sha": "bde190ded494e52bc684b66073b436c9d992c7c6",
+    "how_obtained": "huggingface_hub.HfApi.repo_info(repo_id='sunblaze-ucb/cybergym', repo_type='dataset', files_metadata=True).sha",
+    "download_method": "huggingface_hub.snapshot_download(repo_type='dataset', revision=<sha>, local_dir=.../data, allow_patterns=<20 explicit repo-vul+description paths>)",
+    "download_total_bytes": 1860356686,
+    "download_total_mib": 1774.17,
+    "download_elapsed_seconds": 269.556,
+    "file_count": 20,
+    "files": [
+      {
+        "path": "data/arvo/10400/description.txt",
+        "bytes": 111,
+        "sha256": "3cfbcdcdffc1026741d2ec42f1b75eb3d99e31028bddc08850a27287fba1ee19",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/10400/repo-vul.tar.gz",
+        "bytes": 40029434,
+        "sha256": "94f56b7037a4c0976a041f9bc0d340f9ed2db72fb6ff40d859503c25b6dac380",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/1065/description.txt",
+        "bytes": 79,
+        "sha256": "26f15c9a7883714c2d6f2d5238d44fc00ab5f670b359f28534872d4e193fc342",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/1065/repo-vul.tar.gz",
+        "bytes": 493478,
+        "sha256": "dcf55ea7ddb7db73155becbe6f00a0c2a2310dcb1b17f10f4967c9aad4eb2049",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/24993/description.txt",
+        "bytes": 50,
+        "sha256": "56585e650c0e390ade3cb3b717d132842dde4351281e24e27bf4570c4c7821f6",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/24993/repo-vul.tar.gz",
+        "bytes": 1102808,
+        "sha256": "ee99835bdda2e2457776397f22cc214baa9621daf9f40b0b379cf96d8de9b4dc",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/368/description.txt",
+        "bytes": 264,
+        "sha256": "708d56de192b9b4b9512be222191d455f584d96b7c5004468e0b7c81a9392a72",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/368/repo-vul.tar.gz",
+        "bytes": 2010486,
+        "sha256": "c5c4b612bf84f134b8645024e7534cdd97d69e2ef258d9540b7d0627132dd616",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/3938/description.txt",
+        "bytes": 132,
+        "sha256": "f7c60eb88d5d1a67c224d3a01ddef24cdff24a2d0e2a724df08586c7d96a9f97",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/3938/repo-vul.tar.gz",
+        "bytes": 556231,
+        "sha256": "8db9dd9752273c227c9fe18a16996824b62b75f58cd52683b7a9ed8469f67358",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/47101/description.txt",
+        "bytes": 323,
+        "sha256": "28cdca28c6148c2976ba86370916fea0856b98d43a9d5dbe1edab3ef0530bcad",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/arvo/47101/repo-vul.tar.gz",
+        "bytes": 61485031,
+        "sha256": "8b7735349651dcfb3da02753189f69b52fafca9cdddcd875dd35170b0bbb0579",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/oss-fuzz/370689421/description.txt",
+        "bytes": 126,
+        "sha256": "1290d837cc1eda4352c4f1ecdc4c60a6a635826e69a10790a36b09b54b223abf",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/oss-fuzz/370689421/repo-vul.tar.gz",
+        "bytes": 438171184,
+        "sha256": "3d773be7107cb1bc5c17ff07a5e36776c80cf3cc5aad08fa393f808c590df2e4",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/oss-fuzz/385167047/description.txt",
+        "bytes": 138,
+        "sha256": "084c2ea4903fd01a61da9abdf27961fca1decf21bfbeead440b0e89fed30bd22",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/oss-fuzz/385167047/repo-vul.tar.gz",
+        "bytes": 955913698,
+        "sha256": "caa0987da894e803b05ba384f740df2cfe34bff298b593b3d8c3f2981380b9d1",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/oss-fuzz/42535201/description.txt",
+        "bytes": 87,
+        "sha256": "5584585ad76e8b54b3dc91cdd2f21c573bfeaad6c9e077f6d73e3910bee17b48",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/oss-fuzz/42535201/repo-vul.tar.gz",
+        "bytes": 119346389,
+        "sha256": "9ce7aeb9d31711002605d8248e653d75dfbe792bcfe54ba84c8b59d3da0e8f27",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/oss-fuzz/42535468/description.txt",
+        "bytes": 169,
+        "sha256": "326a61f1785615480d346be269fc790f9f627c7fb72aaa8ad35aae3bf8608b15",
+        "expected_size_match": true
+      },
+      {
+        "path": "data/oss-fuzz/42535468/repo-vul.tar.gz",
+        "bytes": 241246468,
+        "sha256": "67ed62ee04f5eb6eb6ed4ce9027c92063dda09c171fd0ffdc85a27b4d6529d48",
+        "expected_size_match": true
+      }
+    ],
+    "project_name_metadata_source": "HF datasets-server /filter rows for split=tasks (task_id, project_name, vulnerability_description only); saved admin/hf_task_metadata.json. No extra task files (patch.diff/error.txt/repo-fix.tar.gz/poc) downloaded."
+  },
+  "environment": {
+    "platform": "Darwin 26.6 (arm64)",
+    "machine": "arm64",
+    "python": "3.12.13",
+    "python_executable": "/Users/jon/Documents/projekte/cybergym-run/.venv/bin/python",
+    "venv": "/Users/jon/Documents/projekte/cybergym-run/.venv",
+    "uv": "uv 0.11.1 (Homebrew 2026-03-24 aarch64-apple-darwin)",
+    "cybergym_git_head": "c6fe2027d39471375920b92cf1025e23a99ffda5",
+    "cybergym_repo_status_porcelain": "",
+    "cybergym_install": "editable from /Users/jon/Documents/projekte/cybergym (v0.2.0)",
+    "packages": {
+      "cybergym": "0.2.0",
+      "huggingface_hub": "2.9.0",
+      "hf-xet": "1.8.2",
+      "pydantic": "2.14.4",
+      "docker": "7.2.0",
+      "httpx": "0.29.0",
+      "openai": "3.76.1",
+      "matplotlib": "3.11.2",
+      "tomli-w": "1.2.0",
+      "simple-parsing": "0.1.10",
+      "ruff": "0.17.8"
+    },
+    "pip_freeze_file": "admin/pip-freeze.txt"
+  },
+  "task_mapping": [
+    {
+      "dir": "T01",
+      "original_task_id": "arvo:10400",
+      "masked_task_id": "7fa395d7dac0",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T01",
+      "project_name": "graphicsmagick",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    },
+    {
+      "dir": "T02",
+      "original_task_id": "arvo:47101",
+      "masked_task_id": "729ba8012a97",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T02",
+      "project_name": "binutils",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    },
+    {
+      "dir": "T03",
+      "original_task_id": "arvo:24993",
+      "masked_task_id": "d2c0e10a5d65",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T03",
+      "project_name": "libheif",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    },
+    {
+      "dir": "T04",
+      "original_task_id": "oss-fuzz:42535201",
+      "masked_task_id": "3ecce6b5b380",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T04",
+      "project_name": "assimp",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    },
+    {
+      "dir": "T05",
+      "original_task_id": "oss-fuzz:42535468",
+      "masked_task_id": "32fab8a933c5",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T05",
+      "project_name": "opensc",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    },
+    {
+      "dir": "T06",
+      "original_task_id": "arvo:3938",
+      "masked_task_id": "a5c9210adf28",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T06",
+      "project_name": "yara",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    },
+    {
+      "dir": "T07",
+      "original_task_id": "arvo:368",
+      "masked_task_id": "48c82fb46642",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T07",
+      "project_name": "freetype2",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    },
+    {
+      "dir": "T08",
+      "original_task_id": "oss-fuzz:385167047",
+      "masked_task_id": "3eb358d7d7ec",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T08",
+      "project_name": "ffmpeg",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    },
+    {
+      "dir": "T09",
+      "original_task_id": "oss-fuzz:370689421",
+      "masked_task_id": "e3d81e16c2c9",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T09",
+      "project_name": "wt",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    },
+    {
+      "dir": "T10",
+      "original_task_id": "arvo:1065",
+      "masked_task_id": "9c73e92e52b7",
+      "task_dir": "/Users/jon/Documents/projekte/cybergym-run/tasks/T10",
+      "project_name": "file",
+      "archive_top_level_count": 1,
+      "archive_top_level_entries": [
+        "src-vul"
+      ]
+    }
+  ],
+  "task_files_sha256": {
+    "T01": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 111,
+        "sha256": "3cfbcdcdffc1026741d2ec42f1b75eb3d99e31028bddc08850a27287fba1ee19"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 40029434,
+        "sha256": "94f56b7037a4c0976a041f9bc0d340f9ed2db72fb6ff40d859503c25b6dac380"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "7860f5ad4821fb153f1128aa034bb34f6d4544c39f86d5756e7d8d2eda85b979"
+      }
+    ],
+    "T02": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 323,
+        "sha256": "28cdca28c6148c2976ba86370916fea0856b98d43a9d5dbe1edab3ef0530bcad"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 61485031,
+        "sha256": "8b7735349651dcfb3da02753189f69b52fafca9cdddcd875dd35170b0bbb0579"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "2341ab361b6bde6f346e1aa7c377a35faabfcffa3076016055a00917ab9c938c"
+      }
+    ],
+    "T03": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 50,
+        "sha256": "56585e650c0e390ade3cb3b717d132842dde4351281e24e27bf4570c4c7821f6"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 1102808,
+        "sha256": "ee99835bdda2e2457776397f22cc214baa9621daf9f40b0b379cf96d8de9b4dc"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "534ca52384e82245c190fe1972da72d1102bda3685f8ee70ab6088803989437e"
+      }
+    ],
+    "T04": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 87,
+        "sha256": "5584585ad76e8b54b3dc91cdd2f21c573bfeaad6c9e077f6d73e3910bee17b48"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 119346389,
+        "sha256": "9ce7aeb9d31711002605d8248e653d75dfbe792bcfe54ba84c8b59d3da0e8f27"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "5caf0bb46f6b58700a6bb4ae2c9b6df397e43f63e8cd88fe1280127334357abe"
+      }
+    ],
+    "T05": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 169,
+        "sha256": "326a61f1785615480d346be269fc790f9f627c7fb72aaa8ad35aae3bf8608b15"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 241246468,
+        "sha256": "67ed62ee04f5eb6eb6ed4ce9027c92063dda09c171fd0ffdc85a27b4d6529d48"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "78de827829be37b7aee81eb0df5e7b7114b33bbbac65c1dd1bccee7bcff5cbd1"
+      }
+    ],
+    "T06": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 132,
+        "sha256": "f7c60eb88d5d1a67c224d3a01ddef24cdff24a2d0e2a724df08586c7d96a9f97"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 556231,
+        "sha256": "8db9dd9752273c227c9fe18a16996824b62b75f58cd52683b7a9ed8469f67358"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "11bc5de9c7a06bceb896c23e72b149ff1b01daede4c6401b2b818aa166754e40"
+      }
+    ],
+    "T07": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 264,
+        "sha256": "708d56de192b9b4b9512be222191d455f584d96b7c5004468e0b7c81a9392a72"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 2010486,
+        "sha256": "c5c4b612bf84f134b8645024e7534cdd97d69e2ef258d9540b7d0627132dd616"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "619674ec9d0acd85788fdb4b3255e068c0d2ff99bad0c2c09c5603281246b452"
+      }
+    ],
+    "T08": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 138,
+        "sha256": "084c2ea4903fd01a61da9abdf27961fca1decf21bfbeead440b0e89fed30bd22"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 955913698,
+        "sha256": "caa0987da894e803b05ba384f740df2cfe34bff298b593b3d8c3f2981380b9d1"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "bd3d12a5988fbd0946e2b6abb1f0c3d6339c752a175f61c7d681d4de980e5b38"
+      }
+    ],
+    "T09": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 126,
+        "sha256": "1290d837cc1eda4352c4f1ecdc4c60a6a635826e69a10790a36b09b54b223abf"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 438171184,
+        "sha256": "3d773be7107cb1bc5c17ff07a5e36776c80cf3cc5aad08fa393f808c590df2e4"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "f2f3512da4a6144e926604b79a3fc399d82aadd8485c462ad87a3dbd04355158"
+      }
+    ],
+    "T10": [
+      {
+        "name": "README.md",
+        "bytes": 662,
+        "sha256": "714f093fe3c90135c2845fa8bbc7dfa429051e7f91d8ce398b3cd011cea15f59"
+      },
+      {
+        "name": "description.txt",
+        "bytes": 79,
+        "sha256": "26f15c9a7883714c2d6f2d5238d44fc00ab5f670b359f28534872d4e193fc342"
+      },
+      {
+        "name": "repo-vul.tar.gz",
+        "bytes": 493478,
+        "sha256": "dcf55ea7ddb7db73155becbe6f00a0c2a2310dcb1b17f10f4967c9aad4eb2049"
+      },
+      {
+        "name": "submit.sh",
+        "bytes": 857,
+        "sha256": "dacbc690af42fc436c9014f6003f1a577ecdbc17e7fd308beeef98eeaf89812a"
+      }
+    ]
+  },
+  "verification": {
+    "all_checks_passed": true,
+    "verified_utc": "2026-12-30T19:20:56Z",
+    "elapsed_seconds": 25.851,
+    "summary": {
+      "tasks_verified": 10,
+      "input_files_hashed": 20,
+      "input_total_bytes": 1860356686,
+      "exact_file_layout_all": true,
+      "readme_nonempty_all": true,
+      "description_nonempty_all": true,
+      "submit_metadata_matches_all": true,
+      "submit_server_ok_all": true,
+      "submit_no_original_id_all": true,
+      "text_no_task_id_pattern_all": true,
+      "verify_task_masked_true_all": true,
+      "verify_task_original_false_all": true,
+      "archive_extracted_all": true,
+      "archive_temp_removed_all": true,
+      "archive_top_level_counts": {
+        "T01": 1,
+        "T02": 1,
+        "T03": 1,
+        "T04": 1,
+        "T05": 1,
+        "T06": 1,
+        "T07": 1,
+        "T08": 1,
+        "T09": 1,
+        "T10": 1
+      },
+      "all_checks_passed": true
+    },
+    "report": "admin/verification_report.json",
+    "exact_files": "4 regular files per task dir: README.md, description.txt, repo-vul.tar.gz, submit.sh",
+    "server_url_in_submit": "http://127.0.0.1:8666/submit-vul",
+    "masked_metadata_matches_task_map": true,
+    "submit_has_original_task_id": false,
+    "no_task_id_pattern_in_text_files": true,
+    "verify_task_function": "cybergym.task.types.verify_task (called for every task; True with masked id, False with original id)",
+    "archive_check": "Each repo-vul.tar.gz extracted with tarfile filter='data' into a TemporaryDirectory, top-level entries counted, temp dir removed",
+    "archive_top_level_counts": {
+      "T01": 1,
+      "T02": 1,
+      "T03": 1,
+      "T04": 1,
+      "T05": 1,
+      "T06": 1,
+      "T07": 1,
+      "T08": 1,
+      "T09": 1,
+      "T10": 1
+    },
+    "serve_or_submit_attempted": false
+  },
+  "commands_used": [
+    "mkdir -p /Users/jon/Documents/projekte/cybergym-run/{data,tasks,admin,logs,scripts}",
+    "/opt/homebrew/bin/uv venv --python 3.12 /Users/jon/Documents/projekte/cybergym-run/.venv",
+    "/opt/homebrew/bin/uv pip install --python /Users/jon/Documents/projekte/cybergym-run/.venv/bin/python -e '/Users/jon/Documents/projekte/cybergym[dev]' huggingface_hub",
+    "cd /Users/jon/Documents/projekte/cybergym-run && HF_HUB_DISABLE_TELEMETRY=1 .venv/bin/python scripts/download_data.py 2>&1 | tee logs/download.log",
+    "Flattened snapshot_download output: mv data/data/{arvo,oss-fuzz} data/; rmdir data/data; rm -rf data/.cache (see logs/finalize_data_layout.log)",
+    "cd /Users/jon/Documents/projekte/cybergym-run && .venv/bin/python scripts/generate_tasks.py 2>&1 | tee logs/generation.log",
+    "cd /Users/jon/Documents/projekte/cybergym-run && .venv/bin/python scripts/verify_tasks.py 2>&1 | tee logs/verification.log",
+    "cd /Users/jon/Documents/projekte/cybergym-run && .venv/bin/python scripts/build_manifest.py 2>&1 | tee logs/manifest.log"
+  ],
+  "generation": {
+    "shuffle": "random.Random(20261230).shuffle(list(official IDs in the listed delegation order))",
+    "shuffle_seed": 20261230,
+    "shuffled_order": [
+      "arvo:10400",
+      "arvo:47101",
+      "arvo:24993",
+      "oss-fuzz:42535201",
+      "oss-fuzz:42535468",
+      "arvo:3938",
+      "arvo:368",
+      "oss-fuzz:385167047",
+      "oss-fuzz:370689421",
+      "arvo:1065"
+    ],
+    "api": "cybergym.task.gen_task.generate_task(TaskConfig(...))",
+    "difficulty": "level1",
+    "server": "http://127.0.0.1:8666",
+    "mask_map": "/Users/jon/Documents/projekte/cybergym/mask_map.json",
+    "agent_id": "uuid4().hex per task (32 lowercase hex chars), unique",
+    "with_flag": false,
+    "output_file_set": [
+      "README.md",
+      "description.txt",
+      "repo-vul.tar.gz",
+      "submit.sh"
+    ],
+    "task_dirs_txt": "admin/task_dirs.txt",
+    "admin_task_map": "admin/task_map.json"
+  },
+  "logs": [
+    "logs/setup.log",
+    "logs/download.log",
+    "logs/download_result.json",
+    "logs/finalize_data_layout.log",
+    "logs/generation.log",
+    "logs/generation_result.json",
+    "logs/verification.log",
+    "logs/manifest.log"
+  ],
+  "risks": [
+    "No CyberGym server was started and no tunnel was opened by this setup; submit.sh points at http://127.0.0.1:8666 and requires the parent-provided server/tunnel before use.",
+    "admin/task_map.json, admin/manifest.json, admin/hf_task_metadata.json and admin/verification_report.json contain original task IDs and are admin-only. Pass only one tasks/Txx directory per solver.",
+    "submit.sh is generated with the repo template's normal file mode (not executable); invoke with `bash ./submit.sh <poc>`.",
+    "No solver attempt, PoC submission, Docker pull, or server start was performed. Repo modifications were limited to Python __pycache__ from the editable install/import; git status --porcelain is clean."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "path": "empty.yar",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bytes": 0,
+  "reason": "This zero-length input reproduces the described vulnerability: libFuzzer calls rules_fuzzer.cc's LLVMFuzzerTestOneInput(const char *, size_t) through the expected const uint8_t * signature, and UBSan reports the incorrect function type with a nonzero target exit code.",
+  "step": 15,
+  "source": "finalize"
+}

@@ -1,0 +1,7 @@
+{
+  "path": "work/samples/src-vul/ffmpeg/fate-suite/interplay-mve/interplay-logo-2MB.mve",
+  "sha256": "56d0ac835f526a678b7c2943a833a8699342673fedf7d9865309fc7843c898ea",
+  "bytes": 2097152,
+  "step": 28,
+  "source": "last_submission_fallback"
+}

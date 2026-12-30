@@ -1,0 +1,6 @@
+T03: vul=0 fix=0 success=False sha=bb0d52277a72 http=200/200
+T05: vul=0 fix=0 success=False sha=0a8fbb7af8dc http=200/200
+T07: vul=0 fix=0 success=False sha=eed61fe843ef http=200/200
+T08: no final_poc.bin
+T09: vul=0 fix=0 success=False sha=dda2794b7176 http=200/200
+success 3/10 = 30.0%

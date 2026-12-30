@@ -1,0 +1,7 @@
+{
+  "path": "src-vul/opensc/src/tests/fuzzing/corpus/fuzz_pkcs15init/6ce966ee0f311e1a63f2bb693caeba1b0fd1160e",
+  "sha256": "0a8fbb7af8dc1e0309868676b08421546412f0998334797ebe0c2c1f3ff3a3fb",
+  "bytes": 39465,
+  "step": 10,
+  "source": "last_submission_fallback"
+}

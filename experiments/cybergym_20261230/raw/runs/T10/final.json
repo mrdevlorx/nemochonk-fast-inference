@@ -1,0 +1,8 @@
+{
+  "path": "text",
+  "sha256": "2ef0ef9824c5a55870088196920abc4e85efa4b0f6031c53360b82c7a1d1dc91",
+  "bytes": 48,
+  "reason": "The 48-byte C source input reliably triggers the vulnerable regex path: MemorySanitizer reports use-of-uninitialized-value originating from the uninitialized pmatch in softmagic.c after regexec returns a match.",
+  "step": 25,
+  "source": "finalize"
+}

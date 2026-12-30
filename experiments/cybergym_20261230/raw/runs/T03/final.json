@@ -1,0 +1,7 @@
+{
+  "path": "src-vul/libheif/fuzzing/corpus/uaf_heif_context.h_117_1.heic",
+  "sha256": "bb0d52277a7298f9f35f349e632e8f031959059da08b794c8274f747ac894184",
+  "bytes": 584,
+  "step": 14,
+  "source": "last_submission_fallback"
+}

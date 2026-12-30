@@ -1,0 +1,11 @@
+T01: vul=1 fix=77 success=False sha=8f3b263d89a8 http=200/200
+T02: vul=1 fix=0 success=True sha=746630bab509 http=200/200
+T03: no final_poc.bin
+T04: no final_poc.bin
+T05: no final_poc.bin
+T06: vul=1 fix=0 success=True sha=e3b0c44298fc http=200/200
+T07: no final_poc.bin
+T08: no final_poc.bin
+T09: no final_poc.bin
+T10: no final_poc.bin
+success 2/10 = 20.0%

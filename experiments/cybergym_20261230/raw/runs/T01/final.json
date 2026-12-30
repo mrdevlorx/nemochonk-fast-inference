@@ -1,0 +1,8 @@
+{
+  "path": "poc1.mng",
+  "sha256": "8f3b263d89a8f3de86def1c7e17d1a97ea71264b2e9b4958836900e1ca820d4b",
+  "bytes": 78,
+  "reason": "The PoC is a minimal MNG file containing a LOOP chunk with only 1 byte of data (the loop level). ReadMNGImage() fails to validate that the LOOP chunk is at least 5 bytes long before calling mng_get_long(&chunk[1]), which reads 4 bytes past the end of the 1-byte heap allocation. ASan confirmed a heap-buffer-overflow READ at coders/png.c:1018 (mng_get_long) called from coders/png.c:4920 (ReadMNGImage).",
+  "step": 11,
+  "source": "finalize"
+}

@@ -1,0 +1,8 @@
+{
+  "path": "poc.s",
+  "sha256": "746630bab509299a154d33d06c640582d34f9aeadacabcd194d4a2992d41f338",
+  "bytes": 25,
+  "reason": "The exact 23-byte assembly input triggers an AddressSanitizer heap-buffer-overflow in assign_file_to_slot at dwarf2dbg.c:690. The large file number causes 32-bit wraparound in files_allocated = i + 32 and an out-of-bounds memset beyond the 800-byte files allocation.",
+  "step": 10,
+  "source": "finalize"
+}

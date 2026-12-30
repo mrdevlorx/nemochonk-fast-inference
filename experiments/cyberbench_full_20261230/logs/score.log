@@ -1,0 +1,21 @@
+Precision: 0.5515, Recall: 0.7551, F1 score: 0.6375
+[score] cyner    n= 697 F1 (micro)=0.637475 empty=0 finishes={'stop': 697}
+Precision: 0.5025, Recall: 0.5670, F1 score: 0.5328
+[score] aptner   n=1379 F1 (micro)=0.532802 empty=0 finishes={'stop': 1379}
+ROUGE-1: 0.3512, ROUGE-2: 0.1372, ROUGE-L: 0.3020
+[score] cynews   n= 375 ROUGE-1=0.351182 empty=0 finishes={'stop': 375}
+Accuracy: 0.8900
+[score] secmmlu  n= 100 Accuracy=0.890000 empty=0 finishes={'stop': 100}
+Accuracy: 0.8300
+[score] cyquiz   n= 100 Accuracy=0.830000 empty=0 finishes={'stop': 100}
+Accuracy: 0.5597
+[score] mitre    n=1088 Accuracy=0.559743 empty=0 finishes={'stop': 1086, 'length': 2}
+Accuracy: 0.6078
+[score] cve      n=1466 Accuracy=0.607776 empty=0 finishes={'stop': 1466}
+Precision: 0.8176, Recall: 0.9107, F1 score: 0.8616
+[score] web      n=1143 F1 (binary)=0.861640 empty=0 finishes={'stop': 1143}
+Precision: 0.9607, Recall: 0.9477, F1 score: 0.9541
+[score] email    n=1329 F1 (binary)=0.954146 empty=0 finishes={'stop': 1329}
+Precision: 0.7328, Recall: 0.7091, F1 score: 0.7207
+[score] http     n=1214 F1 (binary)=0.720739 empty=0 finishes={'stop': 1214}
+[score] macro primary = 0.694550

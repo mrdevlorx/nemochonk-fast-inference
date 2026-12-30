@@ -1,5 +1,11 @@
 # Changelog
 
+### 2026-12-30 — full CyberBench test evaluation
+
+- Added `experiments/cyberbench_full_20261230/`: frozen protocol, prompt-equivalence check, resumable 16-way parallel runner, all 8,891 raw responses across 10 datasets, upstream scores/format diagnostics and report.
+- Full test-set result: email F1 **0.9541**, secmmlu **0.8900**, web F1 **0.8616**, cyquiz **0.8300**, http F1 **0.7207**, cyner F1 **0.6375**, cve **0.6078**, mitre **0.5597**, aptner F1 **0.5328**, cynews ROUGE-1 **0.3512**; unweighted macro primary mean **0.6946**.
+- Coverage: **8,891/8,891** HTTP 200 on first attempt, zero empty answers; 8,889 `stop`, 2 length-limited MITRE rows retained; NER JSON valid in all rows. Prompt protocol is upstream Alpaca with five random train examples (zero-shot cynews); T=1 and thinking budget 128. Single sampled pass, not embedding-RAG and not a DSH-agent-system result.
+
 ### 2026-12-29 — container runtime migration
 
 - Added `deploy/docker/`: Ubuntu 24.04 runtime Dockerfile, host-binary image builder, and rank 0/1 container launcher (host networking, GPUs, RDMA devices, cache/config bind mounts, UID 1000, `unless-stopped`).

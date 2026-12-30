@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "benchmark": "JPMorgan Chase CyberBench \u2014 full official test split",
+  "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+  "endpoint": "http://100.64.0.7:8000",
+  "data_csv_sha256": "db06e340bece4c624e3601a62e5af5d0f1674d1af3a67a923b644271aea95d28",
+  "n_items": 8891,
+  "metrics": {
+    "cyner": {
+      "precision": 0.5515418502202644,
+      "recall": 0.7551266586248492,
+      "f1_score": 0.6374745417515275
+    },
+    "aptner": {
+      "precision": 0.5025062656641605,
+      "recall": 0.5669848002827854,
+      "f1_score": 0.5328018601561203
+    },
+    "cynews": {
+      "rouge1": 0.351182333009337,
+      "rouge2": 0.13717537595557433,
+      "rougeL": 0.30204857461489565,
+      "rougeLsum": 0.3017186755926764
+    },
+    "secmmlu": {
+      "accuracy": 0.89
+    },
+    "cyquiz": {
+      "accuracy": 0.83
+    },
+    "mitre": {
+      "accuracy": 0.5597426470588235
+    },
+    "cve": {
+      "accuracy": 0.6077762619372442
+    },
+    "web": {
+      "precision": 0.8176100628930818,
+      "recall": 0.9106830122591943,
+      "f1_score": 0.8616404308202155
+    },
+    "email": {
+      "precision": 0.9607072691552063,
+      "recall": 0.9476744186046512,
+      "f1_score": 0.9541463414634146
+    },
+    "http": {
+      "precision": 0.732776617954071,
+      "recall": 0.7090909090909091,
+      "f1_score": 0.7207392197125256
+    }
+  },
+  "primary_metrics": {
+    "cyner": {
+      "metric": "f1_score",
+      "label": "F1 (micro)",
+      "value": 0.6374745417515275
+    },
+    "aptner": {
+      "metric": "f1_score",
+      "label": "F1 (micro)",
+      "value": 0.5328018601561203
+    },
+    "cynews": {
+      "metric": "rouge1",
+      "label": "ROUGE-1",
+      "value": 0.351182333009337
+    },
+    "secmmlu": {
+      "metric": "accuracy",
+      "label": "Accuracy",
+      "value": 0.89
+    },
+    "cyquiz": {
+      "metric": "accuracy",
+      "label": "Accuracy",
+      "value": 0.83
+    },
+    "mitre": {
+      "metric": "accuracy",
+      "label": "Accuracy",
+      "value": 0.5597426470588235
+    },
+    "cve": {
+      "metric": "accuracy",
+      "label": "Accuracy",
+      "value": 0.6077762619372442
+    },
+    "web": {
+      "metric": "f1_score",
+      "label": "F1 (binary)",
+      "value": 0.8616404308202155
+    },
+    "email": {
+      "metric": "f1_score",
+      "label": "F1 (binary)",
+      "value": 0.9541463414634146
+    },
+    "http": {
+      "metric": "f1_score",
+      "label": "F1 (binary)",
+      "value": 0.7207392197125256
+    }
+  },
+  "macro_primary_unweighted": 0.6945503635909208,
+  "coverage": {
+    "cyner": {
+      "n": 697,
+      "nonempty": 697,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 697
+      },
+      "prompt_tokens": 371224,
+      "completion_tokens": 96168,
+      "reasoning_tokens": 84496,
+      "mean_prompt_tokens": 532.6025824964132,
+      "mean_completion_tokens": 137.974175035868,
+      "mean_reasoning_tokens": 121.22812051649929,
+      "mean_elapsed_s": 7.267230184955878
+    },
+    "aptner": {
+      "n": 1379,
+      "nonempty": 1379,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 1379
+      },
+      "prompt_tokens": 830492,
+      "completion_tokens": 202905,
+      "reasoning_tokens": 172941,
+      "mean_prompt_tokens": 602.2422044960116,
+      "mean_completion_tokens": 147.13923132704858,
+      "mean_reasoning_tokens": 125.41044234952864,
+      "mean_elapsed_s": 8.059839395245982
+    },
+    "cynews": {
+      "n": 375,
+      "nonempty": 375,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 375
+      },
+      "prompt_tokens": 249371,
+      "completion_tokens": 55850,
+      "reasoning_tokens": 47218,
+      "mean_prompt_tokens": 664.9893333333333,
+      "mean_completion_tokens": 148.93333333333334,
+      "mean_reasoning_tokens": 125.91466666666666,
+      "mean_elapsed_s": 8.507812034799407
+    },
+    "secmmlu": {
+      "n": 100,
+      "nonempty": 100,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 100
+      },
+      "prompt_tokens": 44816,
+      "completion_tokens": 9630,
+      "reasoning_tokens": 9330,
+      "mean_prompt_tokens": 448.16,
+      "mean_completion_tokens": 96.3,
+      "mean_reasoning_tokens": 93.3,
+      "mean_elapsed_s": 5.546843867925927
+    },
+    "cyquiz": {
+      "n": 100,
+      "nonempty": 100,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 100
+      },
+      "prompt_tokens": 47959,
+      "completion_tokens": 10375,
+      "reasoning_tokens": 10057,
+      "mean_prompt_tokens": 479.59,
+      "mean_completion_tokens": 103.75,
+      "mean_reasoning_tokens": 100.57,
+      "mean_elapsed_s": 5.568480243301019
+    },
+    "mitre": {
+      "n": 1088,
+      "nonempty": 1088,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 1086,
+        "length": 2
+      },
+      "prompt_tokens": 293021,
+      "completion_tokens": 150377,
+      "reasoning_tokens": 135505,
+      "mean_prompt_tokens": 269.32077205882354,
+      "mean_completion_tokens": 138.2141544117647,
+      "mean_reasoning_tokens": 124.54503676470588,
+      "mean_elapsed_s": 6.630933762775813
+    },
+    "cve": {
+      "n": 1466,
+      "nonempty": 1466,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 1466
+      },
+      "prompt_tokens": 820433,
+      "completion_tokens": 189577,
+      "reasoning_tokens": 185179,
+      "mean_prompt_tokens": 559.6405184174624,
+      "mean_completion_tokens": 129.31582537517053,
+      "mean_reasoning_tokens": 126.31582537517053,
+      "mean_elapsed_s": 7.378142805623289
+    },
+    "web": {
+      "n": 1143,
+      "nonempty": 1143,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 1143
+      },
+      "prompt_tokens": 286280,
+      "completion_tokens": 128773,
+      "reasoning_tokens": 123694,
+      "mean_prompt_tokens": 250.4636920384952,
+      "mean_completion_tokens": 112.66229221347332,
+      "mean_reasoning_tokens": 108.21872265966753,
+      "mean_elapsed_s": 5.4159316888013045
+    },
+    "email": {
+      "n": 1329,
+      "nonempty": 1329,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 1329
+      },
+      "prompt_tokens": 1712434,
+      "completion_tokens": 135528,
+      "reasoning_tokens": 131032,
+      "mean_prompt_tokens": 1288.5131677953348,
+      "mean_completion_tokens": 101.97742663656885,
+      "mean_reasoning_tokens": 98.59443190368698,
+      "mean_elapsed_s": 8.132240486678516
+    },
+    "http": {
+      "n": 1214,
+      "nonempty": 1214,
+      "empty": 0,
+      "finish_reasons": {
+        "stop": 1214
+      },
+      "prompt_tokens": 1742603,
+      "completion_tokens": 144642,
+      "reasoning_tokens": 140042,
+      "mean_prompt_tokens": 1435.4225700164745,
+      "mean_completion_tokens": 119.14497528830313,
+      "mean_reasoning_tokens": 115.35584843492586,
+      "mean_elapsed_s": 9.4426067084967
+    }
+  },
+  "totals": {
+    "n_items": 8891,
+    "http_200": 8891,
+    "attempts_gt_1": 0,
+    "empty_content": 0,
+    "finish_stop": 8889,
+    "finish_length": 2,
+    "prompt_tokens": 6398633,
+    "completion_tokens": 1123825,
+    "reasoning_tokens": 1039494,
+    "content_tokens": 84331,
+    "mean_latency_s": 7.532789927711774,
+    "median_latency_s": 7.43345991615206,
+    "p95_latency_s": 10.532752625178546,
+    "wall_elapsed_s": 4188,
+    "requests_per_s": 2.1229703915950333
+  },
+  "protocol": {
+    "schema_version": 1,
+    "protocol": "PROTOCOL.md",
+    "date_local": "2026-12-30",
+    "cyberbench_dir": "/Users/jon/Documents/projekte/redteam-harness/CyberBench",
+    "data_csv_sha256": "db06e340bece4c624e3601a62e5af5d0f1674d1af3a67a923b644271aea95d28",
+    "data_rows": 80343,
+    "test_rows_available": 8891,
+    "test_rows_selected": 8891,
+    "datasets": [
+      "cyner",
+      "aptner",
+      "cynews",
+      "secmmlu",
+      "cyquiz",
+      "mitre",
+      "cve",
+      "web",
+      "email",
+      "http"
+    ],
+    "shots": 5,
+    "example_seed": 0,
+    "example_selection": "upstream RandomExampleSelector semantics (numpy legacy RNG)",
+    "prompt_template": "upstream alpaca single-item template",
+    "prompts_file": "/Users/jon/Documents/projekte/nemochonk-hyperflare/experiments/cyberbench_full_20261230/raw/prompts.jsonl.gz",
+    "model": "elisepaul/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Spark",
+    "base": "http://100.64.0.7:8000",
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "seed": 20261230,
+    "max_tokens": 1024,
+    "thinking_token_budget": 128,
+    "stream": false,
+    "stop": null,
+    "concurrency": 16,
+    "per_dataset_counts": {
+      "cyner": 697,
+      "aptner": 1379,
+      "cynews": 375,
+      "secmmlu": 100,
+      "cyquiz": 100,
+      "mitre": 1088,
+      "cve": 1466,
+      "web": 1143,
+      "email": 1329,
+      "http": 1214
+    }
+  },
+  "notes": [
+    "All 8891 test items were run once; no subsetting or item filtering.",
+    "T=1 sampling because the serving core clamps T=0 to 1.0.",
+    "Scores are the upstream evaluate_responses() metrics."
+  ]
+}

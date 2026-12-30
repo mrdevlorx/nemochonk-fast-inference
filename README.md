@@ -68,6 +68,10 @@ Follow-up with frozen preregistration, an independent held-out corpus and the mi
 
 Harder public reasoning/knowledge test to check whether the 5.2 % PPL gap shows up as a capability gap: [MMLU-Pro follow-up](experiments/intelligence_test_20261229/REPORT.md). Fixed stratified sample of **420 questions × 3 seeds per arm** (14 categories, public MMLU-Pro test split). Current NVFP4-head core scored **72.381 %** vs official TP1 **73.968 %**, paired task-bootstrap difference **−1.587 pp** 95 % CI **−4.048 … +0.794**. Point estimate is lower, but no statistically clear general deficit; CI also does not establish equality. One of 14 unadjusted category comparisons (psychology −8.89 pp) excludes zero and is only a replication candidate. All 1,260 requests per arm returned HTTP 200, zero parse failures. This is a benchmark, not an IQ score; limits and protocol are in the report.
 
+### CyberBench full test — 30.12.2026
+
+Full JPMorgan Chase CyberBench evaluation of the running Docker endpoint: all 10 datasets and all **8,891 public test rows**, one frozen pass: [report](experiments/cyberbench_full_20261230/REPORT.md), [`summary/all_metrics.json`](experiments/cyberbench_full_20261230/summary/all_metrics.json). Primary scores: email F1 **0.9541**, secmmlu accuracy **0.8900**, web F1 **0.8616**, cyquiz accuracy **0.8300**, http F1 **0.7207**, cyner F1 **0.6375**, cve accuracy **0.6078**, mitre accuracy **0.5597**, aptner F1 **0.5328**, cynews ROUGE-1 **0.3512**; unweighted macro mean **0.6946**. All 8,891 requests returned HTTP 200, no answer was empty, 8,889 finished with `stop` and 2 MITRE rows with `length`. Prompt: upstream Alpaca template with five random training examples (zero-shot cynews, upstream `--embedding none` path); T=1 (the core clamps T=0 to 1), thinking budget 128; 16 parallel requests took 69 min 48 s. The test uses random few-shot rather than the paper's embedding-retrieval RAG variant and is not comparable to the earlier small-sample DSH-system runs.
+
 ## Feature list — every active optimization
 
 **Throughput and decode**

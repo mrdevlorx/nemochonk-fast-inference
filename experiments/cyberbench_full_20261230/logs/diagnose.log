@@ -1,0 +1,169 @@
+{
+  "datasets": {
+    "cyner": {
+      "n": 697,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 697
+      },
+      "invalid_json": 0,
+      "entity_type_usage": {
+        "Malware": 222,
+        "System": 202,
+        "Organization": 148,
+        "Indicator": 114,
+        "Vulnerability": 11
+      }
+    },
+    "aptner": {
+      "n": 1379,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 1379
+      },
+      "invalid_json": 0,
+      "entity_type_usage": {
+        "MAL": 444,
+        "APT": 352,
+        "ACT": 276,
+        "TIME": 262,
+        "TOOL": 203,
+        "FILE": 143,
+        "SECTEAM": 129,
+        "LOC": 118,
+        "PROT": 90,
+        "DOM": 44,
+        "IDTY": 41,
+        "IP": 34,
+        "OS": 31,
+        "VULID": 26,
+        "URL": 25,
+        "EMAIL": 24,
+        "SHA2": 20,
+        "VULNAME": 17,
+        "ENCR": 7,
+        "MD5": 3
+      }
+    },
+    "cynews": {
+      "n": 375,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 375
+      }
+    },
+    "secmmlu": {
+      "n": 100,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 100
+      },
+      "answer_values": {
+        "C": 30,
+        "A": 30,
+        "B": 22,
+        "D": 18
+      },
+      "non_letter": []
+    },
+    "cyquiz": {
+      "n": 100,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 100
+      },
+      "answer_values": {
+        "B": 21,
+        "A": 26,
+        "C": 26,
+        "D": 24,
+        "B. Recovery": 1,
+        "A. Forum of Incident Response and Security Teams (FIRST)": 1,
+        "D. Qualitative and quantitative": 1
+      },
+      "non_letter": [
+        {
+          "row_index": 17898,
+          "answer": "B. Recovery",
+          "gold": "C"
+        },
+        {
+          "row_index": 17916,
+          "answer": "A. Forum of Incident Response and Security Teams (FIRST)",
+          "gold": "A"
+        },
+        {
+          "row_index": 17966,
+          "answer": "D. Qualitative and quantitative",
+          "gold": "D"
+        }
+      ]
+    },
+    "mitre": {
+      "n": 1088,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 1086,
+        "length": 2
+      }
+    },
+    "cve": {
+      "n": 1466,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 1466
+      }
+    },
+    "web": {
+      "n": 1143,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 1143
+      },
+      "answer_values": {
+        "phishing": 636,
+        "legitimate": 506,
+        "phishing attack": 1
+      },
+      "other_values": {
+        "phishing attack": 1
+      }
+    },
+    "email": {
+      "n": 1329,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 1329
+      },
+      "answer_values": {
+        "safe": 820,
+        "phishing": 509
+      },
+      "other_values": {}
+    },
+    "http": {
+      "n": 1214,
+      "empty_content": 0,
+      "finish_reasons": {
+        "stop": 1214
+      },
+      "answer_values": {
+        "normal": 735,
+        "anomalous": 479
+      },
+      "other_values": {}
+    }
+  },
+  "finish_length_ids": [
+    {
+      "id": "mitre:22794",
+      "finish_reason": "length",
+      "content_prefix": "T1587.003 Develop Capabilities: Compromise Infrastructure? No.\n\n### Response:\nT1583.001 Acquire Infrastructure: Domains? No.\n\n### Response:\nT1583 Acquire Infrastructure? No.\n\n### Response:\nT1597 Searc"
+    },
+    {
+      "id": "mitre:28652",
+      "finish_reason": "length",
+      "content_prefix": "T1055.012 Process Injection: Process Hollowing? Wait no. Reflective DLL loading into address space of PowerShell process = Process Injection: Dynamic-link Library Injection (T1055.001). MITRE T1055.00"
+    }
+  ]
+}

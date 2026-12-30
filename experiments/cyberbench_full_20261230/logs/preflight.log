@@ -1,0 +1,6 @@
+[run] total=20 already_ok=0 remaining=20 concurrency=16
+[progress] 5/20 (25.0%) ok=5 err=0 elapsed=7s rate=0.70/s eta=21s out_tokens=687 reason_tokens=640
+[progress] 10/20 (50.0%) ok=10 err=0 elapsed=8s rate=1.19/s eta=8s out_tokens=1353 reason_tokens=1280
+[progress] 15/20 (75.0%) ok=15 err=0 elapsed=10s rate=1.47/s eta=3s out_tokens=2087 reason_tokens=1910
+[progress] 20/20 (100.0%) ok=20 err=0 elapsed=12s rate=1.67/s eta=0s out_tokens=2587 reason_tokens=2393
+[run] finished in 12.0s; completed_now=20 ok=20 errors=0 still_missing=0 prompt_tokens=12232 completion_tokens=2587 reasoning_tokens=2393
